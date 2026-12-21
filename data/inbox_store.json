@@ -1,0 +1,315 @@
+{
+  "seededOfficialDraft": true,
+  "seededAiUsageWarning": true,
+  "seededMaintenanceAnnouncement": true,
+  "seededMajor4PackagesAnnouncement": true,
+  "seededFridayMaintenance20261127": true,
+  "seededLegendaryUpdate2026": true,
+  "seededNavidad2026Theme": true,
+  "announcements": [
+    {
+      "id": "official-stability-improvements-2027",
+      "title": "HABLAMOS — Stability & Technical Improvements",
+      "content": "¡Hola! 👋\n\nWe have worked on improving the technical stability of HABLAMOS.\n\nThis update focuses on Android compatibility, application startup, resource loading, security configuration, and overall reliability.\n\nOur goal is to provide a smoother and more dependable learning experience while preserving your existing learning content and progress.\n\nThank you for trusting HABLAMOS! ❤️",
+      "status": "published",
+      "category": "Stability & Improvements",
+      "priority": "important",
+      "icon": "✨",
+      "language": "en",
+      "publishAt": 1797691492252,
+      "createdAt": 1797691492252,
+      "updatedAt": 1797691492252,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "ann_mxi2u9tw_26531ccc",
+      "title": "HABLAMOS 2027 — ¡Una nueva experiencia con nuestra identidad original! 💙✨",
+      "content": "HABLAMOS recupera su identidad original en azul oscuro y dorado, con una nueva pantalla de inicio inspirada en nuestro icono oficial.\n\nDescubre la nueva Biblioteca de Lectura y practica tu comprensión del español desde A1 hasta C2.\n\nAhora también puedes compartir HABLAMOS fácilmente con tus amigos y familiares.\n\n¡Seguimos mejorando tu experiencia de aprendizaje!",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "✨",
+      "actionLabel": "📖 Biblioteca de Lectura",
+      "actionUrl": "app://reading-library",
+      "language": "multi",
+      "translations": {
+        "en": {
+          "title": "HABLAMOS 2027 — A New Experience with Our Original Identity! 💙✨",
+          "content": "HABLAMOS is back to its original dark blue and gold identity, featuring a new startup screen inspired by our official app icon.\n\nDiscover the new Reading Library and improve your Spanish reading comprehension from A1 to C2.\n\nYou can also easily share HABLAMOS with your friends and family.\n\nWe continue working to improve your learning experience!"
+        },
+        "es": {
+          "title": "HABLAMOS 2027 — ¡Una nueva experiencia con nuestra identidad original! 💙✨",
+          "content": "HABLAMOS recupera su identidad original en azul oscuro y dorado, con una nueva pantalla de inicio inspirada en nuestro icono oficial.\n\nDescubre la nueva Biblioteca de Lectura y practica tu comprensión del español desde A1 hasta C2.\n\nAhora también puedes compartir HABLAMOS fácilmente con tus amigos y familiares.\n\n¡Seguimos mejorando tu experiencia de aprendizaje!"
+        },
+        "ar": {
+          "title": "HABLAMOS 2027 — تجربة جديدة بهوية متجددة! 💙✨",
+          "content": "عاد HABLAMOS إلى هويته الأصلية بالأزرق الداكن والذهبي، مع شاشة بداية جديدة مستوحاة من شعار التطبيق.\n\nاكتشفوا مكتبة القراءة الجديدة، وتدرّبوا على فهم النصوص الإسبانية من المستوى A1 إلى C2.\n\nيمكنكم الآن أيضًا مشاركة HABLAMOS بسهولة مع أصدقائكم وعائلاتكم.\n\nنواصل تطوير التطبيق لتحسين تجربتكم التعليمية!"
+        }
+      },
+      "publishAt": 1796938590020,
+      "createdAt": 1796938590020,
+      "updatedAt": 1796938590020,
+      "createdBy": "owner_admin"
+    },
+    {
+      "id": "ann_mxga4io0_c02a05a4",
+      "title": "¡HABLAMOS recupera su identidad original! 💙📚",
+      "content": "La campaña de Navidad ha terminado y HABLAMOS vuelve a sus colores originales: azul oscuro y dorado.\n\nAdemás, presentamos la nueva Biblioteca de Lectura, con textos e historias en español desde A1 hasta C2, ejercicios de comprensión y nuevo vocabulario.\n\nUna nueva experiencia educativa basada completamente en la lectura, sin necesidad de audio.",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "📚",
+      "actionLabel": "📖 Biblioteca de Lectura",
+      "actionUrl": "app://reading-library",
+      "language": "multi",
+      "translations": {
+        "en": {
+          "title": "HABLAMOS returns to its original identity! 💙📚",
+          "content": "The Navidad campaign has ended, and HABLAMOS is back to its original dark blue and gold colors.\n\nWe also introduce the new Reading Library, featuring Spanish texts and stories from A1 to C2, reading comprehension exercises and new vocabulary.\n\nA completely text-based learning experience, with no audio required."
+        },
+        "es": {
+          "title": "¡HABLAMOS recupera su identidad original! 💙📚",
+          "content": "La campaña de Navidad ha terminado y HABLAMOS vuelve a sus colores originales: azul oscuro y dorado.\n\nAdemás, presentamos la nueva Biblioteca de Lectura, con textos e historias en español desde A1 hasta C2, ejercicios de comprensión y nuevo vocabulario.\n\nUna nueva experiencia educativa basada completamente en la lectura, sin necesidad de audio."
+        },
+        "ar": {
+          "title": "HABLAMOS يعود إلى هويته الأصلية! 💙📚",
+          "content": "انتهت حملة Navidad، وعادت ألوان HABLAMOS الأصلية بالأزرق الداكن والذهبي!\n\nنقدم لكم أيضًا مكتبة القراءة الجديدة (Biblioteca de Lectura)، حيث يمكنكم اكتشاف نصوص وقصص إسبانية متدرجة من A1 إلى C2، واختبار فهمكم، واكتساب مفردات جديدة بطريقة ممتعة.\n\nتجربة تعليمية جديدة بالكامل، تعتمد على القراءة والتفاعل دون الحاجة إلى الصوت."
+        }
+      },
+      "publishAt": 1796829892992,
+      "createdAt": 1796829892992,
+      "updatedAt": 1796829892992,
+      "createdBy": "owner_admin"
+    },
+    {
+      "id": "ann_mx98ctzm_543345f6",
+      "title": "🌍 ¡Actualización Mundial HABLAMOS: Pasaporte Mundial, Retos y Don Mateo 2.0 (0€)!",
+      "content": "¡Ya está disponible la gran actualización HABLAMOS Worldwide para llevar tu español a todo el mundo hispanohablante!\n\nNovedades principales:\n🗺️ Pasaporte Mundial: mapa interactivo con 8 países (España, México, Argentina, Colombia, Chile, Perú, Cuba y Uruguay), cultura auténtica, vocabulario y acentos regionales, desbloqueados con tu progreso sin pagos.\n🏆 Desafío Global: retos semanales adaptados a tu nivel CEFR y clasificación real verificada con opción de privacidad anónima.\n🤖 Don Mateo 2.0 y Retorno Inteligente: práctica de conversación, pronunciación, gramática, roleplay y bienvenida personalizada tras días de pausa, sin bloquear nunca tus clases.\n🎁 Recompensas y Misiones Diarias: calendario diario (hora Europe/Madrid), 3 misiones diarias, palabra/expresión del día y rachas reales de 7, 14, 30 y 100 días.\n📊 Informe Semanal y Recordatorios: resumen real de progreso semanal y recordatorios diarios opcionales configurables y desactivables en cualquier momento.\n\nTus 7 paquetes gratuitos (140 lecciones) y todo el progreso siguen protegidos y 100% gratis (0€).",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "🌍",
+      "actionLabel": "🌍 Worldwide Hub",
+      "actionUrl": "app://worldwide",
+      "language": "multi",
+      "translations": {
+        "en": {
+          "title": "🌍 HABLAMOS Worldwide Update: World Passport, Global Challenge & Don Mateo 2.0!",
+          "content": "Welcome to the HABLAMOS Worldwide Update — transforming HABLAMOS into a global Spanish-learning platform while staying 100% free (0€)!\n\nWhat is new:\n🗺️ World Passport: Interactive learning map covering 8 Spanish-speaking countries (Spain, Mexico, Argentina, Colombia, Chile, Peru, Cuba, and Uruguay) with culture, regional vocabulary, accents, and dialogues unlocked purely through learning progress.\n🏆 Global Challenge: Weekly CEFR-adaptive international challenges and a verified real leaderboard with optional anonymous privacy mode.\n🤖 Don Mateo 2.0 & Smart Return: Conversation, pronunciation, grammar, roleplay, and level-based teaching plus personalized return welcomes that never lock lessons or chat.\n🎁 Daily Rewards, Missions & Genuine Streaks: Daily Europe/Madrid calendar rewards, 3 daily missions, daily word/expression quiz, and real learning streaks (7, 14, 30, 100 days).\n📊 Weekly Progress Report & Smart Reminders: Track real weekly words, lessons, quiz trends, and optional gentle reminders you can turn off anytime.\n\nAll 7 free packages (140 lessons), accounts, and progress remain fully intact and 0€ forever."
+        },
+        "es": {
+          "title": "🌍 ¡Actualización Mundial HABLAMOS: Pasaporte Mundial, Retos y Don Mateo 2.0 (0€)!",
+          "content": "¡Ya está disponible la gran actualización HABLAMOS Worldwide para llevar tu español a todo el mundo hispanohablante!\n\nNovedades principales:\n🗺️ Pasaporte Mundial: mapa interactivo con 8 países (España, México, Argentina, Colombia, Chile, Perú, Cuba y Uruguay), cultura auténtica, vocabulario y acentos regionales, desbloqueados con tu progreso sin pagos.\n🏆 Desafío Global: retos semanales adaptados a tu nivel CEFR y clasificación real verificada con opción de privacidad anónima.\n🤖 Don Mateo 2.0 y Retorno Inteligente: práctica de conversación, pronunciación, gramática, roleplay y bienvenida personalizada tras días de pausa, sin bloquear nunca tus clases.\n🎁 Recompensas y Misiones Diarias: calendario diario (hora Europe/Madrid), 3 misiones diarias, palabra/expresión del día y rachas reales de 7, 14, 30 y 100 días.\n📊 Informe Semanal y Recordatorios: resumen real de progreso semanal y recordatorios diarios opcionales configurables y desactivables en cualquier momento.\n\nTus 7 paquetes gratuitos (140 lecciones) y todo el progreso siguen protegidos y 100% gratis (0€)."
+        },
+        "ar": {
+          "title": "🌍 تحديث HABLAMOS العالمي: جواز السفر العالمي وتحديات ومكافآت يومية مجاناً 100%!",
+          "content": "أهلاً بكم في التحديث العالمي الكبير لـ HABLAMOS — نحو منصة عالمية متكاملة لتعلم الإسبانية مجاناً (0€)!\n\nما الجديد في تحديث HABLAMOS Worldwide؟\n🗺️ جواز السفر العالمي (World Passport): خريطة تفاعلية عبر 8 دول ناطقة بالإسبانية (إسبانيا، المكسيك، الأرجنتين، كولومبيا، تشيلي، بيرو، كوبا وأوروغواي) مع الثقافة، المفردات الإقليمية، النطق باللهجات، وحوارات واقعية تُفتح عبر التقدم الدراسي مجاناً.\n🏆 التحدي العالمي (Global Challenge): تحديات أسبوعية مكيّفة حسب مستواك في CEFR ولوحة متصدرين حقيقية مع خيار إخفاء الهوية.\n🤖 دون ماتيو 2.0 والعودة الذكية: أوضاع المحادثة، النطق، القواعد، لعب الأدوار، ودروس المستوى، مع ترحيب مخصص عند عودتك دون إغلاق أي درس أو محادثة أبداً.\n🎁 المكافآت والمهام اليومية وسلاسل الإنجاز: مكافأة يومية بتوقيت مدريد، 3 مهام يومية، كلمة وتعبير واختبار سريع، وشارات إنجاز حقيقية لـ 7 و14 و30 و100 يوم تعلم متواصل.\n📊 التقرير الأسبوعي والتنبيهات الذكية: إحصائيات تقدم أسبوعية حقيقية وتذكيرات يومية اختيارية يمكنك إيقافها في أي وقت.\n\nجميع الباقات السبع المجانية (140 درساً) وكافة مزايا التحديث العالمي مجانية بالكامل للجميع."
+        }
+      },
+      "publishAt": 1796403658450,
+      "createdAt": 1796403658450,
+      "updatedAt": 1796403658450,
+      "createdBy": "owner_admin"
+    },
+    {
+      "id": "official-navidad-2026-theme-update",
+      "title": "🎄 Tema Temporal de Navidad 2026 y Mejoras de Temporada en HABLAMOS",
+      "content": "Querida comunidad de HABLAMOS:\n\nNos alegra presentar el tema temporal especial de Navidad 2026 en toda la aplicación, manteniendo intactos vuestros cursos, cuentas, progreso y el diseño funcional de siempre.\n\n🎨 Nueva paleta navideña temporal:\n• Verde pino profundo (#123B35) en fondos, tarjetas y menús.\n• Rojo rubí (#C62838) en botones principales y avisos destacados.\n• Oro cálido (#D9B66F) en navegación, títulos, iconos y bordes.\n• Marfil (#F4EFE4) para garantizar una lectura cómoda, nítida y accesible en cualquier pantalla Android.\n\n⏳ Activación y restauración automática:\n• La activación y finalización del evento se controlan desde el servidor con horario de España (Europe/Madrid), activo durante Navidad 2026 hasta el 6 de enero de 2027.\n• Al terminar la temporada, HABLAMOS restaurará automáticamente y con total precisión los colores originales guardados, sin alterar ningún dato ni progreso.\n\n✨ Mejoras de temporada y estabilidad:\n• Coherencia visual completa en todas las vistas, ejercicios, lector y Noticias/Inbox, con detalles navideños sutiles y sin animaciones molestas.\n• Los 7 paquetes educativos (140 lecciones de A1 a C2), el Centro de Aprendizaje y el Tutor IA siguen siendo 100% gratuitos (0€).",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "🎄",
+      "actionLabel": "Explorar HABLAMOS 🎄",
+      "actionUrl": "app://home",
+      "language": "multi",
+      "translations": {
+        "ar": {
+          "title": "🎄 ثيم عيد الميلاد المؤقت 2026 وتحسينات الموسم في HABLAMOS",
+          "content": "أهلاً بعائلة HABLAMOS الأعزاء،\n\nيسعدنا إطلاق التحديث الموسمي لثيم عيد الميلاد المؤقت (Navidad 2026) في جميع أنحاء التطبيق، مع الحفاظ الكامل على جميع الدروس والميزات وحساباتكم وتقدمكم التعليمي.\n\n🎨 المظهر المؤقت لعيد الميلاد (Navidad 2026):\n• الأخضر الصنوبري الداكن (#123B35) للخلفيات والبطاقات والقوائم بتباين مريح للعين.\n• الأحمر الياقوتي (#C62838) للأزرار والإشعارات والعناصر المميزة.\n• الذهبي الدافئ (#D9B66F) للعناوين والأيقونات والحدود وشريط التنقل.\n• العاجي (#F4EFE4) لنصوص واضحة وسهلة القراءة على جميع الشاشات وهواتف أندرويد.\n\n⏳ التوقيت والاستعادة التلقائية:\n• يتم التحكم بتفعيل الثيم وانتهائه تلقائياً من الخادم وفق توقيت إسبانيا (Europe/Madrid)، وهو نشط خلال فترة عيد الميلاد 2026 وحتى 6 يناير 2027.\n• عند انتهاء الحدث الموسمي، سيعود التطبيق تلقائياً وبشكل كامل إلى ألوان HABLAMOS الأصلية المحفوظة بأمان دون أي فقدان للبيانات.\n\n✨ تحسينات موسمية وتجربة مستقرة:\n• توحيد الألوان والتباين في جميع الصفحات والتمارين وصندوق الوارد دون أي تشتيت أو رسوم متحركة مزعجة.\n• استمرار جميع الباقات التعليمية الـ 7 (140 درساً من A1 إلى C2) ومركز التعلم والمدرب الذكي مجاناً 100% (0€) وبنفس السرعة والاستقرار."
+        },
+        "es": {
+          "title": "🎄 Tema Temporal de Navidad 2026 y Mejoras de Temporada en HABLAMOS",
+          "content": "Querida comunidad de HABLAMOS:\n\nNos alegra presentar el tema temporal especial de Navidad 2026 en toda la aplicación, manteniendo intactos vuestros cursos, cuentas, progreso y el diseño funcional de siempre.\n\n🎨 Nueva paleta navideña temporal:\n• Verde pino profundo (#123B35) en fondos, tarjetas y menús.\n• Rojo rubí (#C62838) en botones principales y avisos destacados.\n• Oro cálido (#D9B66F) en navegación, títulos, iconos y bordes.\n• Marfil (#F4EFE4) para garantizar una lectura cómoda, nítida y accesible en cualquier pantalla Android.\n\n⏳ Activación y restauración automática:\n• La activación y finalización del evento se controlan desde el servidor con horario de España (Europe/Madrid), activo durante Navidad 2026 hasta el 6 de enero de 2027.\n• Al terminar la temporada, HABLAMOS restaurará automáticamente y con total precisión los colores originales guardados, sin alterar ningún dato ni progreso.\n\n✨ Mejoras de temporada y estabilidad:\n• Coherencia visual completa en todas las vistas, ejercicios, lector y Noticias/Inbox, con detalles navideños sutiles y sin animaciones molestas.\n• Los 7 paquetes educativos (140 lecciones de A1 a C2), el Centro de Aprendizaje y el Tutor IA siguen siendo 100% gratuitos (0€)."
+        },
+        "en": {
+          "title": "🎄 Temporary Navidad 2026 Theme & Seasonal Improvements in HABLAMOS",
+          "content": "Dear HABLAMOS learners,\n\nWe are delighted to introduce the temporary Navidad 2026 seasonal theme across the entire HABLAMOS application while preserving every lesson, account, progress record, and core feature.\n\n🎨 Temporary Navidad 2026 Palette:\n• Deep Pine Green (#123B35) across all main backgrounds, cards, and menus.\n• Ruby Red (#C62838) for primary buttons, badges, and seasonal highlights.\n• Warm Gold (#D9B66F) for navigation, headings, icons, and crisp borders.\n• Ivory (#F4EFE4) for clear, high-contrast readable text on Android and desktop screens.\n\n⏳ Backend Schedule & Automatic Restoration:\n• Event activation and expiration are controlled on the backend using Spain time (Europe/Madrid), running through January 6, 2027.\n• When the event ends, HABLAMOS will automatically restore the exact original saved color theme with zero loss of accounts, settings, or progress.\n\n✨ Seasonal Improvements & Reliability:\n• Unified contrast and subtle, distraction-free festive accents across every learning view, quiz, and Inbox screen.\n• All 7 educational packages (140 lessons from A1 to C2), the Learning Hub, and the AI Tutor remain 100% free (0€) and responsive."
+        }
+      },
+      "publishAt": 1796233510955,
+      "createdAt": 1796233510955,
+      "updatedAt": 1796233510955,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-legendary-update-2026-0eur",
+      "title": "🚀 ¡La Actualización Legendaria de HABLAMOS ya está aquí!",
+      "content": "Bienvenidos a la Actualización Legendaria de HABLAMOS 💙🤍\n\nNos alegra presentar la mayor evolución educativa y visual de la aplicación, diseñada para llevar tu español más lejos que nunca:\n\n1️⃣ Todo el contenido educativo 100% GRATIS (0€): todos los paquetes, lecciones y herramientas educativas están abiertos para todos los usuarios a 0€.\n\n2️⃣ 3 nuevos paquetes completos (7 paquetes · 140 lecciones A1–C2):\n• 🏡 Vivir en España (20 lecciones)\n• ✈️ Español para Viajar (20 lecciones)\n• 🎭 Cultura y Tradiciones de España (20 lecciones)\n\n3️⃣ Nuevo Centro de Aprendizaje (5 funciones): ruta estructurada A1–C2, Reto Semanal, repaso unificado de errores, estadísticas detalladas y recomendaciones inteligentes.\n\n4️⃣ Ejercicios mejorados: emparejamiento interactivo (arrastrar o tocar), comprensión lectora y detección de errores reales.\n\n5️⃣ Rediseño oscuro completo Midnight Navy (#101C38) uniforme y optimizado para móvil.",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "🚀",
+      "actionLabel": "Explorar los 7 Paquetes Gratis (0€)",
+      "actionUrl": "app://free-packages",
+      "language": "multi",
+      "translations": {
+        "ar": {
+          "title": "🚀 وصل التحديث الأسطوري إلى HABLAMOS!",
+          "content": "مرحبًا بكم في التحديث الأسطوري لـ HABLAMOS 💙🤍\n\nيسعدنا الإعلان عن إطلاق أكبر ترقية تعليمية وبصرية في تاريخ التطبيق، والمصممة لجعل تعلم الإسبانية أعمق وأوضح ومتاحًا للجميع:\n\n1️⃣ كل المحتوى التعليمي مجاني بالكامل (0€): تم فتح جميع الباقات والدروس والمزايا التعليمية للجميع مجانًا (0€) دون قيود أو اشتراكات تعليمية.\n\n2️⃣ 3 باقات كبرى جديدة (ليصبح المجموع 7 باقات · 140 درسًا A1–C2):\n• 🏡 الحياة في إسبانيا (20 درسًا)\n• ✈️ الإسبانية للسفر والرحلات (20 درسًا)\n• 🎭 الثقافة والتقاليد الإسبانية (20 درسًا)\n\n3️⃣ مركز التعلم الذكي الجديد (5 أدوات متكاملة): مسار تعلم منظم من A1 إلى C2، التحدي الأسبوعي، مراجعة موحدة للأخطاء، إحصائيات تفصيلية للتقدم، وتوصيات دراسية مخصصة.\n\n4️⃣ تمارين وتقييمات مطورة: مطابقة تفاعلية بالسحب والإفلات أو النقر، نصوص فهم المقروء، وتمارين اكتشاف وتصحيح الأخطاء اللغوية.\n\n5️⃣ تصميم داكن كحلي موحد بالكامل: واجهة ليلية متكاملة (#101C38) مريحة للعين وسلسة على الهواتف."
+        },
+        "es": {
+          "title": "🚀 ¡La Actualización Legendaria de HABLAMOS ya está aquí!",
+          "content": "Bienvenidos a la Actualización Legendaria de HABLAMOS 💙🤍\n\nNos alegra presentar la mayor evolución educativa y visual de la aplicación, diseñada para llevar tu español más lejos que nunca:\n\n1️⃣ Todo el contenido educativo 100% GRATIS (0€): todos los paquetes, lecciones y herramientas educativas están abiertos para todos los usuarios a 0€.\n\n2️⃣ 3 nuevos paquetes completos (7 paquetes · 140 lecciones A1–C2):\n• 🏡 Vivir en España (20 lecciones)\n• ✈️ Español para Viajar (20 lecciones)\n• 🎭 Cultura y Tradiciones de España (20 lecciones)\n\n3️⃣ Nuevo Centro de Aprendizaje (5 funciones): ruta estructurada A1–C2, Reto Semanal, repaso unificado de errores, estadísticas detalladas y recomendaciones inteligentes.\n\n4️⃣ Ejercicios mejorados: emparejamiento interactivo (arrastrar o tocar), comprensión lectora y detección de errores reales.\n\n5️⃣ Rediseño oscuro completo Midnight Navy (#101C38) uniforme y optimizado para móvil."
+        },
+        "en": {
+          "title": "🚀 The HABLAMOS Legendary Update Is Here!",
+          "content": "Welcome to the HABLAMOS Legendary Update 💙🤍\n\nWe are thrilled to launch our biggest educational and visual upgrade yet:\n\n1️⃣ All Educational Content Now 0€ Free: every package, lesson, and learning feature is unlocked for all users at 0€.\n\n2️⃣ 3 New 20-Lesson Packages (Now 7 Major Packages · 140 Lessons A1–C2):\n• 🏡 Living in Spain (20 lessons)\n• ✈️ Spanish for Travel (20 lessons)\n• 🎭 Spanish Culture & Traditions (20 lessons)\n\n3️⃣ New Learning Hub (5 Features): structured A1–C2 Learning Path, Weekly Challenge, Unified Mistake Review, Detailed Progress Stats, and Smart Recommendations.\n\n4️⃣ Upgraded Exercises: drag-and-drop / tap matching, reading comprehension, and real error detection.\n\n5️⃣ Complete Midnight Navy (#101C38) Dark Redesign across the entire app."
+        }
+      },
+      "publishAt": 1795894978340,
+      "createdAt": 1795894978340,
+      "updatedAt": 1795894978340,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-friday-maintenance-2026-11-27",
+      "title": "🛠️ Aviso de Mantenimiento Programado los Viernes (20:00 – 23:59, hora de España)",
+      "content": "Queridos estudiantes de HABLAMOS:\n\nOs informamos de que HABLAMOS realiza tareas de mantenimiento programado los viernes de 20:00 a 23:59 (hora peninsular española, Europe/Madrid) para cuidar la estabilidad y el rendimiento de la plataforma.\n\nDurante esa franja horaria pueden producirse temporalmente errores puntuales, interrupciones del servicio o funciones no disponibles de forma momentánea.\n\nOs pedimos disculpas sinceramente por las molestias que esto pueda ocasionar y os agradecemos de corazón vuestra paciencia y comprensión.",
+      "status": "published",
+      "category": "Maintenance & Improvements",
+      "priority": "important",
+      "icon": "🛠️",
+      "language": "multi",
+      "translations": {
+        "ar": {
+          "title": "🛠️ إشعار الصيانة المجدولة يوم الجمعة (20:00 – 23:59 بتوقيت إسبانيا)",
+          "content": "مرحبًا بكم في عائلة HABLAMOS،\n\nنود إبلاغكم بأن تطبيق HABLAMOS يُجري صيانة مجدولة كل يوم جمعة من الساعة 20:00 إلى الساعة 23:59 بتوقيت إسبانيا (Europe/Madrid) لتحسين الاستقرار وجودة الخدمة.\n\nخلال هذه الفترة الزمنية، قد تواجهون مؤقتًا بعض الأخطاء أو انقطاعًا في الاتصال أو عدم توفر بعض الميزات أثناء تنفيذ أعمال الصيانة.\n\nنعتذر بصدق عن أي إزعاج قد يسببه ذلك، ونشكركم جزيل الشكر على صبركم وتفهّمكم."
+        },
+        "es": {
+          "title": "🛠️ Aviso de Mantenimiento Programado los Viernes (20:00 – 23:59, hora de España)",
+          "content": "Queridos estudiantes de HABLAMOS:\n\nOs informamos de que HABLAMOS realiza tareas de mantenimiento programado los viernes de 20:00 a 23:59 (hora peninsular española, Europe/Madrid) para cuidar la estabilidad y el rendimiento de la plataforma.\n\nDurante esa franja horaria pueden producirse temporalmente errores puntuales, interrupciones del servicio o funciones no disponibles de forma momentánea.\n\nOs pedimos disculpas sinceramente por las molestias que esto pueda ocasionar y os agradecemos de corazón vuestra paciencia y comprensión."
+        },
+        "en": {
+          "title": "🛠️ Scheduled Friday Maintenance Notice (20:00 – 23:59 Spain Time)",
+          "content": "Dear HABLAMOS learners,\n\nPlease note that HABLAMOS performs scheduled maintenance on Fridays from 20:00 to 23:59 (Spain time / Europe/Madrid) to keep the platform stable and reliable.\n\nDuring this maintenance window, you may experience temporary errors, brief service interruptions, or momentarily unavailable features.\n\nWe sincerely apologize for any inconvenience this may cause and thank you warmly for your patience and understanding."
+        }
+      },
+      "publishAt": 1795803137968,
+      "createdAt": 1795803137968,
+      "updatedAt": 1795803137968,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-major-update-4-free-packs-2026-11-25",
+      "title": "🎉 ¡Gran Actualización (25/11/2026): 4 Nuevos Paquetes 100% Gratis!",
+      "content": "¡Hoy miércoles 25 de noviembre de 2026 llega una de las mayores actualizaciones educativas de HABLAMOS!\n\nYa tenéis disponibles CUATRO nuevos paquetes completos, organizados en unidades de A1 a C2, con 20 lecciones reales cada uno (80 lecciones en total) y acceso 100% gratuito para todos:\n\n🇪🇸 Español de la Calle — Expresiones reales, conversaciones cotidianas, lenguaje informal y comunicación natural en España.\n\n💼 Español Profesional — Entrevistas de trabajo, currículum, correos formales, reuniones y vocabulario laboral.\n\n🎧 Comprensión Auditiva — Audios reales en varios acentos y velocidades, preguntas de comprensión y transcripción oculta hasta responder.\n\n✍️ Escritura Perfecta — Ortografía, tildes, puntuación, correos y redacción con corrección inteligente que acepta múltiples respuestas válidas.\n\nAdemás, cada paquete incluye explicaciones detalladas, 8 tipos de ejercicios interactivos, nota mínima del 80%, intentos ilimitados, exámenes aleatorios por unidad, examen final y repaso automático de errores.",
+      "status": "published",
+      "category": "General",
+      "priority": "important",
+      "icon": "🎓",
+      "actionLabel": "Explorar los 4 Paquetes Gratis",
+      "actionUrl": "app://free-packages",
+      "language": "multi",
+      "translations": {
+        "es": {
+          "title": "🎉 ¡Gran Actualización (25/11/2026): 4 Nuevos Paquetes 100% Gratis!",
+          "content": "¡Hoy miércoles 25 de noviembre de 2026 llega una de las mayores actualizaciones educativas de HABLAMOS!\n\nYa tenéis disponibles CUATRO nuevos paquetes completos, organizados en unidades de A1 a C2, con 20 lecciones reales cada uno (80 lecciones en total) y acceso 100% gratuito para todos:\n\n🇪🇸 Español de la Calle — Expresiones reales, conversaciones cotidianas, lenguaje informal y comunicación natural en España.\n\n💼 Español Profesional — Entrevistas de trabajo, currículum, correos formales, reuniones y vocabulario laboral.\n\n🎧 Comprensión Auditiva — Audios reales en varios acentos y velocidades, preguntas de comprensión y transcripción oculta hasta responder.\n\n✍️ Escritura Perfecta — Ortografía, tildes, puntuación, correos y redacción con corrección inteligente que acepta múltiples respuestas válidas.\n\nAdemás, cada paquete incluye explicaciones detalladas, 8 tipos de ejercicios interactivos, nota mínima del 80%, intentos ilimitados, exámenes aleatorios por unidad, examen final y repaso automático de errores."
+        },
+        "en": {
+          "title": "🎉 Major Update (25/11/2026): 4 New 100% Free Educational Packages!",
+          "content": "Today, Wednesday, November 25, 2026, brings one of the biggest educational upgrades in HABLAMOS!\n\nFOUR complete new educational packages are now live and 100% free for all learners, organized from CEFR A1 to C2 with 20 complete lessons each (80 lessons total):\n\n🇪🇸 Español de la Calle — Real everyday Spanish, colloquial expressions, informal dialogue, and natural communication in Spain.\n\n💼 Español Profesional — Job interviews, CVs, workplace communication, formal emails, meetings, and career vocabulary.\n\n🎧 Comprensión Auditiva — Playable audio across multiple regional accents and speeds, listening quizzes, and transcripts locked until answered.\n\n✍️ Escritura Perfecta — Spelling, accent marks, punctuation, structured writing, and smart feedback accepting multiple natural Spanish answers.\n\nEvery package features rich explanations, 8 interactive exercise types, an 80% passing requirement, unlimited retakes, randomized unit and final exams, and personal mistake revision."
+        },
+        "ar": {
+          "title": "🎉 تحديث رئيسي (25/11/2026): 4 باقات تعليمية جديدة مجانية 100%!",
+          "content": "نطلق لكم اليوم الأربعاء 25/11/2026 أحد أكبر التحديثات التعليمية في تاريخ تطبيق HABLAMOS!\n\nأصبحت الآن متاحة للجميع مجاناً 100% أربع باقات تعليمية متكاملة (80 درساً حقيقياً بمعدل 20 درساً لكل باقة من مستوى A1 إلى C2):\n\n🇪🇸 إسبانية الشارع (Español de la Calle) — اللغة اليومية الحقيقية، التعبيرات العامية في إسبانيا، والحوارات الطبيعية.\n\n💼 الإسبانية المهنية (Español Profesional) — مقابلات العمل، السيرة الذاتية، المراسلات الرسمية، والاجتماعات.\n\n🎧 الفهم السماعي (Comprensión Auditiva) — صوتيات بلهجات إسبانية وأمريكية لاتينية متعددة، تحكم بالسرعة، وإخفاء النص حتى إرسال الإجابة.\n\n✍️ الكتابة المثالية (Escritura Perfecta) — الإملاء، الهمزات، علامات الترقيم، والإنشاء مع تصحيح ذكي يقبل أي صياغة إسبانية صحيحة.\n\nتشمل كل باقة شروحات عربية واضحة، 8 أنواع من التمارين التفاعلية، نسبة نجاح 80%، محاولات غير محدودة، اختبارات عشوائية لكل وحدة واختباراً نهائياً شاملاً، ومراجعة ذكية لأخطائك."
+        }
+      },
+      "publishAt": 1795646490055,
+      "createdAt": 1795646490055,
+      "updatedAt": 1795646490055,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-maintenance-improvement-2026-v1",
+      "title": "📢 ¡También trabajamos para mejorar HABLAMOS!",
+      "content": "Aunque los lunes, martes, jueves, viernes y domingos no estén previstos grandes lanzamientos ni actualizaciones importantes, estos días tendrán una función muy importante.\n\nLos aprovecharemos para revisar HABLAMOS, analizar los problemas que se hayan identificado y trabajar para solucionar todos los errores y fallos que sea posible corregir.\n\nNuestro objetivo es mejorar la estabilidad, el rendimiento y la experiencia de todos los usuarios.\n\n¡Cada día cuenta para hacer HABLAMOS mejor!",
+      "status": "published",
+      "category": "Maintenance & Improvements",
+      "priority": "normal",
+      "icon": "📢",
+      "language": "multi",
+      "translations": {
+        "es": {
+          "title": "📢 ¡También trabajamos para mejorar HABLAMOS!",
+          "content": "Aunque los lunes, martes, jueves, viernes y domingos no estén previstos grandes lanzamientos ni actualizaciones importantes, estos días tendrán una función muy importante.\n\nLos aprovecharemos para revisar HABLAMOS, analizar los problemas que se hayan identificado y trabajar para solucionar todos los errores y fallos que sea posible corregir.\n\nNuestro objetivo es mejorar la estabilidad, el rendimiento y la experiencia de todos los usuarios.\n\n¡Cada día cuenta para hacer HABLAMOS mejor!"
+        },
+        "en": {
+          "title": "📢 We Are Also Working to Improve HABLAMOS!",
+          "content": "Although Mondays, Tuesdays, Thursdays, Fridays and Sundays are not scheduled for major releases or important updates, these days will still serve an important purpose.\n\nWe will use them to review HABLAMOS, investigate identified issues and work on fixing every problem that can reasonably be resolved.\n\nOur goal is to improve stability, performance and the experience of all users.\n\nEvery day counts towards making HABLAMOS better!"
+        },
+        "ar": {
+          "title": "📢 نحن نعمل أيضًا على تحسين HABLAMOS!",
+          "content": "رغم أن أيام الإثنين والثلاثاء والخميس والجمعة والأحد لن تشهد عادةً إصدارات كبيرة أو تحديثات مهمة، فإن هذه الأيام ستؤدي دورًا مهمًا للغاية.\n\nسنستغلها لمراجعة تطبيق HABLAMOS، وتحليل المشاكل والأخطاء التي تم التعرف عليها، والعمل على إصلاح جميع المشاكل التي يمكن إصلاحها.\n\nهدفنا هو تحسين استقرار التطبيق وأدائه وتقديم تجربة أفضل لجميع المستخدمين.\n\nكل يوم هو فرصة لجعل HABLAMOS أفضل!"
+        }
+      },
+      "publishAt": 1795544812174,
+      "createdAt": 1795544812174,
+      "updatedAt": 1795544812174,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-ai-usage-warning-2026-v1",
+      "title": "📢 Important Notice for All Users",
+      "content": "We would like to remind you that all questions and activities in HABLAMOS must be answered using your own knowledge and effort.\n\nPlease do not use artificial intelligence tools to answer questions on your behalf.\n\nOur goal is to help you genuinely learn Spanish, improve your skills, and measure your progress honestly.\n\nWe believe in your effort and dedication!",
+      "status": "published",
+      "category": "Important Notice",
+      "priority": "important",
+      "icon": "📢",
+      "language": "multi",
+      "translations": {
+        "en": {
+          "title": "📢 Important Notice for All Users",
+          "content": "We would like to remind you that all questions and activities in HABLAMOS must be answered using your own knowledge and effort.\n\nPlease do not use artificial intelligence tools to answer questions on your behalf.\n\nOur goal is to help you genuinely learn Spanish, improve your skills, and measure your progress honestly.\n\nWe believe in your effort and dedication!"
+        },
+        "es": {
+          "title": "📢 Aviso importante para todos los usuarios",
+          "content": "Queremos recordaros que las preguntas y actividades de HABLAMOS deben responderse con vuestros propios conocimientos y esfuerzos.\n\nNo utilicéis herramientas de inteligencia artificial para responder a las preguntas en vuestro lugar.\n\nNuestro objetivo es que aprendáis español de verdad, mejoréis vuestras habilidades y comprobéis vuestro progreso de forma honesta.\n\n¡Confiamos en vuestro esfuerzo y dedicación!"
+        },
+        "ar": {
+          "title": "📢 تنبيه مهم لجميع المستخدمين",
+          "content": "نود تذكيركم بأن الأسئلة والأنشطة في HABLAMOS يجب أن تتم الإجابة عنها اعتمادًا على معارفكم ومجهودكم الشخصي.\n\nيُرجى عدم استخدام أدوات الذكاء الاصطناعي للإجابة عن الأسئلة نيابةً عنكم.\n\nهدفنا هو مساعدتكم على تعلم الإسبانية بشكل حقيقي، وتطوير مهاراتكم، وقياس تقدمكم بصدق.\n\nنحن نثق بمجهودكم وإصراركم!"
+        }
+      },
+      "publishAt": 1795471052600,
+      "createdAt": 1795471052600,
+      "updatedAt": 1795471052694,
+      "createdBy": "owner_system"
+    },
+    {
+      "id": "official-wed-sat-schedule-v1",
+      "title": "¡Novedades de HABLAMOS! 📢",
+      "content": "¡Tenemos novedades para vosotros!\n\nA partir de ahora, HABLAMOS tendrá dos días habituales de actualizaciones cada semana:\n\nMiércoles: nuevas mejoras y novedades.\n\nSábados: nuevas actualizaciones y mejoras adicionales.\n\nNuestro objetivo es seguir mejorando vuestra experiencia y ofreceros nuevas funciones y contenidos.\n\n¡Estad atentos a las novedades!",
+      "status": "draft",
+      "icon": "📢",
+      "language": "es",
+      "createdAt": 1795360219070,
+      "updatedAt": 1795360219070,
+      "createdBy": "owner_system",
+      "isOfficialScheduleNotice": true
+    }
+  ],
+  "userReads": {
+    "usr_dyxe607o6_mua8szti": {
+      "official-maintenance-improvement-2026-v1": 1795802296141,
+      "official-ai-usage-warning-2026-v1": 1795802296182,
+      "official-friday-maintenance-2026-11-27": 1795894689906,
+      "official-major-update-4-free-packs-2026-11-25": 1795894689911,
+      "ann_mxga4io0_c02a05a4": 1797691548566,
+      "ann_mxi2u9tw_26531ccc": 1797691548575,
+      "official-navidad-2026-theme-update": 1797691548583,
+      "ann_mx98ctzm_543345f6": 1797691548591,
+      "official-legendary-update-2026-0eur": 1797691548598
+    }
+  },
+  "seededStabilityImprovements": true
+}

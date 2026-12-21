@@ -1,0 +1,189 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared validation primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Entity validators
+    function isValidAppStats(data) {
+      return data.keys().hasAll(['totalVisits', 'totalInstalls'])
+        && data.keys().hasOnly(['totalVisits', 'totalInstalls', 'updatedAt'])
+        && data.totalVisits is number && data.totalVisits >= 0 && data.totalVisits <= 100000000
+        && data.totalInstalls is number && data.totalInstalls >= 0 && data.totalInstalls <= 100000000
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidAppAnalytics(data) {
+      return data.keys().hasAll(['totalInstalls', 'totalUniqueUsers', 'totalOpens'])
+        && data.keys().hasOnly(['totalInstalls', 'totalUniqueUsers', 'totalOpens', 'createdAt', 'lastUpdated'])
+        && data.totalInstalls is number && data.totalInstalls >= 0 && data.totalInstalls <= 100000000
+        && data.totalUniqueUsers is number && data.totalUniqueUsers >= 0 && data.totalUniqueUsers <= 100000000
+        && data.totalOpens is number && data.totalOpens >= 0 && data.totalOpens <= 100000000
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('lastUpdated' in data) || data.lastUpdated is timestamp);
+    }
+
+    function isValidInstallation(data, deviceId) {
+      return data.keys().hasAll(['id', 'platform', 'language', 'isInstalled'])
+        && data.keys().hasOnly(['id', 'platform', 'language', 'isInstalled', 'firstSeen', 'lastActive', 'installedAt'])
+        && data.id is string && data.id == deviceId && isValidId(data.id)
+        && data.platform is string && data.platform.size() >= 1 && data.platform.size() <= 40
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 16
+        && data.isInstalled is bool
+        && (!('firstSeen' in data) || data.firstSeen == null || data.firstSeen is timestamp)
+        && (!('lastActive' in data) || data.lastActive == null || data.lastActive is timestamp)
+        && (!('installedAt' in data) || data.installedAt == null || data.installedAt is timestamp);
+    }
+
+    function isValidActiveSession(data, sessionId) {
+      return data.keys().hasAll(['sessionId', 'lastSeenAt'])
+        && data.keys().hasOnly(['sessionId', 'lastSeenAt', 'deviceType', 'updatedAt'])
+        && data.sessionId is string && data.sessionId == sessionId && isValidId(data.sessionId)
+        && data.lastSeenAt is number && data.lastSeenAt > 0
+        && (!('deviceType' in data) || (data.deviceType is string && data.deviceType.size() <= 20 && data.deviceType in ['mobile', 'tablet', 'desktop']))
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['userId'])
+        && data.keys().hasOnly([
+          'userId',
+          'lettersProgress',
+          'inboxReadMap',
+          'freePackagesProgress',
+          'learningHubProgress',
+          'royalStats',
+          'relacionaProgress',
+          'updateConfirmations',
+          'lastLoginAtUtc',
+          'lastLoginAtMadrid',
+          'loginCount',
+          'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && isValidId(data.userId)
+        && (!('lettersProgress' in data) || data.lettersProgress is map)
+        && (!('inboxReadMap' in data) || data.inboxReadMap is map)
+        && (!('freePackagesProgress' in data) || data.freePackagesProgress is map)
+        && (!('learningHubProgress' in data) || data.learningHubProgress is map)
+        && (!('royalStats' in data) || data.royalStats is map)
+        && (!('relacionaProgress' in data) || data.relacionaProgress is map)
+        && (!('updateConfirmations' in data) || data.updateConfirmations is map)
+        && (!('lastLoginAtUtc' in data) || (data.lastLoginAtUtc is number && data.lastLoginAtUtc >= 0))
+        && (!('lastLoginAtMadrid' in data) || (data.lastLoginAtMadrid is string && data.lastLoginAtMadrid.size() <= 64))
+        && (!('loginCount' in data) || (data.loginCount is number && data.loginCount >= 0 && data.loginCount <= 1000000))
+        && (!('updatedAt' in data) || (data.updatedAt is number && data.updatedAt >= 0));
+    }
+
+    // 1. Global public stats (visits & installs)
+    match /app_stats/{statId} {
+      allow get: if isValidId(statId);
+      allow list: if false;
+      allow create: if isValidId(statId) && isValidAppStats(incoming());
+      allow update: if isValidId(statId)
+        && isValidAppStats(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'totalInstalls', 'updatedAt'])
+        && incoming().totalVisits >= existing().totalVisits
+        && incoming().totalInstalls >= existing().totalInstalls;
+      allow delete: if false;
+    }
+
+    // 2. Aggregated cloud app analytics (Android APK + PWA installs, unique devices, opens)
+    match /app_analytics/{statId} {
+      allow get: if isValidId(statId);
+      allow list: if false;
+      allow create: if isValidId(statId)
+        && isValidAppAnalytics(incoming())
+        && (!('createdAt' in incoming()) || incoming().createdAt == request.time)
+        && (!('lastUpdated' in incoming()) || incoming().lastUpdated == request.time);
+      allow update: if isValidId(statId)
+        && isValidAppAnalytics(incoming())
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['totalInstalls', 'totalUniqueUsers', 'totalOpens', 'lastUpdated'])
+        && incoming().totalInstalls >= existing().totalInstalls
+        && incoming().totalUniqueUsers >= existing().totalUniqueUsers
+        && incoming().totalOpens >= existing().totalOpens
+        && (!('lastUpdated' in incoming().diff(existing()).affectedKeys()) || incoming().lastUpdated == request.time);
+      allow delete: if false;
+    }
+
+    // 3. Per-device installation records (no public listing; monotonic isInstalled)
+    match /installations/{deviceId} {
+      allow get: if isValidId(deviceId);
+      allow list: if false;
+      allow create: if isValidId(deviceId)
+        && isValidInstallation(incoming(), deviceId)
+        && (!('firstSeen' in incoming()) || incoming().firstSeen == request.time)
+        && (!('lastActive' in incoming()) || incoming().lastActive == request.time)
+        && (!('installedAt' in incoming()) || incoming().installedAt == null || incoming().installedAt == request.time);
+      allow update: if isValidId(deviceId)
+        && isValidInstallation(incoming(), deviceId)
+        && incoming().id == existing().id
+        && (!('firstSeen' in existing()) || incoming().firstSeen == existing().firstSeen)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isInstalled', 'lastActive', 'installedAt', 'language', 'platform'])
+        && (existing().isInstalled == false || incoming().isInstalled == true)
+        && (!('lastActive' in incoming().diff(existing()).affectedKeys()) || incoming().lastActive == request.time)
+        && (!('installedAt' in incoming().diff(existing()).affectedKeys()) || incoming().installedAt == request.time);
+      allow delete: if false;
+    }
+
+    // 4. Live active user sessions (heartbeat pings)
+    match /active_sessions/{sessionId} {
+      allow get: if isValidId(sessionId);
+      allow list: if resource.data.lastSeenAt is number;
+      allow create: if isValidId(sessionId) && isValidActiveSession(incoming(), sessionId);
+      allow update: if isValidId(sessionId)
+        && isValidActiveSession(incoming(), sessionId)
+        && incoming().sessionId == existing().sessionId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastSeenAt', 'deviceType', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 5. Server-verified PayPal purchases (read-only for clients)
+    match /user_purchases/{purchaseId} {
+      allow get: if isValidId(purchaseId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // 6. User profile, learning state, update confirmations, and login timestamps
+    match /user_profiles/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isValidUserProfile(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'userId',
+          'lettersProgress',
+          'inboxReadMap',
+          'freePackagesProgress',
+          'learningHubProgress',
+          'royalStats',
+          'relacionaProgress',
+          'updateConfirmations',
+          'lastLoginAtUtc',
+          'lastLoginAtMadrid',
+          'loginCount',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

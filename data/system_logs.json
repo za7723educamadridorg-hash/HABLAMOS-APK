@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": 1796283453305,
+    "dateStr": "2026-12-03",
+    "timeStr": "08:37:33",
+    "level": "info",
+    "category": "update_confirmation",
+    "title": "User verify_u1 confirmed 2027.3.0-navidad-2026",
+    "details": "{\"userId\":\"verify_u1\",\"updateVersion\":\"2027.3.0-navidad-2026\",\"confirmedAtUtc\":1796283453305,\"confirmedCount\":1}"
+  },
+  {
+    "timestamp": 1796283453317,
+    "dateStr": "2026-12-03",
+    "timeStr": "08:37:33",
+    "level": "info",
+    "category": "update_confirmation",
+    "title": "User verify_u2 confirmed 2027.3.0-navidad-2026",
+    "details": "{\"userId\":\"verify_u2\",\"updateVersion\":\"2027.3.0-navidad-2026\",\"confirmedAtUtc\":1796283453316,\"confirmedCount\":2}"
+  },
+  {
+    "timestamp": 1796283464121,
+    "dateStr": "2026-12-03",
+    "timeStr": "08:37:44",
+    "level": "info",
+    "category": "major_release",
+    "title": "Activated mandatory confirmation update 99.0.0-verify",
+    "details": "{\"version\":\"99.0.0-verify\",\"releasedAtMadrid\":\"2026-12-03 08:37:44\"}"
+  }
+]

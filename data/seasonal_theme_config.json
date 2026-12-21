@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "originalTheme": {
+    "id": "hablamos_original",
+    "name": "HABLAMOS Original Blue, Emerald, Ivory & Gold",
+    "canvas": "#FAF7F0",
+    "surfaceDeep": "#062D24",
+    "surfaceCard": "#FFFFFF",
+    "navDark": "#08122B",
+    "showcaseBlue": "#081A4B",
+    "primary": "#064E3B",
+    "gold": "#D4AF37",
+    "goldLight": "#ECC86A",
+    "goldDark": "#B48618",
+    "creamCard": "#FFFDF5",
+    "pillBg": "#FDF8EA",
+    "textPrimary": "#062D24",
+    "themeColor": "#062D24"
+  },
+  "navidad2026": {
+    "mode": "auto",
+    "startDateMadrid": "2026-12-01",
+    "endDateMadrid": "2027-01-06",
+    "extendedCount": 0,
+    "lastModifiedIso": "2026-12-02T16:18:00.000Z",
+    "history": [
+      {
+        "action": "init",
+        "atIso": "2026-12-02T16:18:00.000Z",
+        "madridDate": "2026-12-02",
+        "madridTime": "17:18:00",
+        "detail": "Initialized Navidad 2026 schedule (2026-12-01 -> 2027-01-06) with immutable original HABLAMOS theme snapshot."
+      }
+    ]
+  }
+}

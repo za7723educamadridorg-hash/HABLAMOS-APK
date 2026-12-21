@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "users": {
+    "usr_dyxe607o6_mua8szti": {
+      "userId": "usr_dyxe607o6_mua8szti",
+      "smartReturn": {
+        "lastSuccessfulLoginDate": null,
+        "currentCefrLevel": "A1",
+        "lastCompletedLesson": null,
+        "consecutiveInactiveDays": 0,
+        "previousReturnsCount": 0
+      },
+      "dailyRewards": {
+        "cycleNumber": 1,
+        "cycleStartDateMadrid": null,
+        "claimedDaysInCycle": {},
+        "lastClaimDateMadrid": null,
+        "totalClaimsAllTime": 0,
+        "unlockedCosmetics": []
+      },
+      "dailyActivity": {
+        "2026-12-04": {
+          "dateMadrid": "2026-12-04",
+          "wordsCount": 0,
+          "exercisesCount": 0,
+          "lessonsCount": 0,
+          "aiSeconds": 0,
+          "quizCorrectCount": 0,
+          "quizTotalCount": 0,
+          "completedDailyQuiz": false,
+          "sessionSecondsTotal": 0,
+          "sessionPingsCount": 0,
+          "completedMissionIds": [],
+          "hadPassiveOpen": true
+        }
+      },
+      "activeLearningDates": [],
+      "unlockedBadges": {},
+      "completedCountryQuizIds": [],
+      "reminders": {
+        "enabled": false,
+        "timeLocal": "19:00",
+        "timezone": "Europe/Madrid",
+        "updatedAtUtc": 1796404609863
+      },
+      "leaderboardPrivacyAnonymous": true,
+      "leaderboardAlias": "Viajero #136E",
+      "updatedAtUtc": 1796404632547
+    },
+    "guest_user": {
+      "userId": "guest_user",
+      "smartReturn": {
+        "lastSuccessfulLoginDate": null,
+        "currentCefrLevel": "A1",
+        "lastCompletedLesson": null,
+        "consecutiveInactiveDays": 0,
+        "previousReturnsCount": 0
+      },
+      "dailyRewards": {
+        "cycleNumber": 1,
+        "cycleStartDateMadrid": null,
+        "claimedDaysInCycle": {},
+        "lastClaimDateMadrid": null,
+        "totalClaimsAllTime": 0,
+        "unlockedCosmetics": []
+      },
+      "dailyActivity": {
+        "2026-12-04": {
+          "dateMadrid": "2026-12-04",
+          "wordsCount": 0,
+          "exercisesCount": 0,
+          "lessonsCount": 0,
+          "aiSeconds": 0,
+          "quizCorrectCount": 0,
+          "quizTotalCount": 0,
+          "completedDailyQuiz": false,
+          "sessionSecondsTotal": 0,
+          "sessionPingsCount": 0,
+          "completedMissionIds": [],
+          "hadPassiveOpen": false
+        }
+      },
+      "activeLearningDates": [],
+      "unlockedBadges": {},
+      "completedCountryQuizIds": [],
+      "reminders": {
+        "enabled": false,
+        "timeLocal": "19:00",
+        "timezone": "Europe/Madrid",
+        "updatedAtUtc": 1796404763085
+      },
+      "leaderboardPrivacyAnonymous": true,
+      "leaderboardAlias": "Viajero #2D3C",
+      "updatedAtUtc": 1796404763085
+    }
+  },
+  "globalChallengeEntries": {}
+}

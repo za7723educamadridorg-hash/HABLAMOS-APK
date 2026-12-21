@@ -1,0 +1,19 @@
+{
+  "campaignId": "hablamos_oct2026_10day_offer",
+  "packId": "spanish_expressions",
+  "packTitleAr": "التعبير بالإسبانية",
+  "packTitleEs": "Expresión y Comunicación en Español",
+  "originalPriceEur": 1.49,
+  "discountedPriceEur": 0.99,
+  "savingsEur": 0.5,
+  "discountPercent": 34,
+  "currency": "EUR",
+  "startTimeUtc": "2026-10-12T00:00:00.000Z",
+  "startTimestamp": 1791763200000,
+  "durationDays": 10,
+  "durationMs": 864000000,
+  "endTimeUtc": "2026-10-22T00:00:00.000Z",
+  "endTimestamp": 1792627200000,
+  "createdAt": 1792160349332,
+  "updatedAt": 1792160349332
+}

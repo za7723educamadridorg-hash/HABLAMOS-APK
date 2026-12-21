@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hablamos Español 2027</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_lessons">الدروس</string>
+    <string name="nav_vocabulary">المفردات</string>
+    <string name="nav_progress">التقدم</string>
+</resources>

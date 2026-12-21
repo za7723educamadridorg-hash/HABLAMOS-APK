@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "activeReleaseVersion": "2027.3.0-navidad-2026",
+  "releases": [
+    {
+      "version": "2027.3.0-navidad-2026",
+      "titleAr": "تحديث رئيسي: موسم Navidad 2026 وجميع الباقات مجانية (0€)",
+      "titleEs": "Actualización Principal: Navidad 2026 y 7 Paquetes 100% Gratis (0€)",
+      "titleEn": "Major Update: Navidad 2026 Theme & All 7 Packages Free (0€)",
+      "summaryAr": "تم إطلاق تحديث Navidad 2026 المؤقت وتفعيل الوصول المجاني الكامل (0€) لجميع الباقات التعليمية الـ 7 (140 درساً من A1 إلى C2) مع حفظ كامل لحسابك وتقدمك.",
+      "summaryEs": "Ya está activo el tema temporal de Navidad 2026 junto al acceso 100% gratuito (0€) a los 7 paquetes educativos (140 lecciones A1–C2), manteniendo intactos tu cuenta y progreso.",
+      "summaryEn": "The temporary Navidad 2026 theme and 100% free (0€) access across all 7 educational packages (140 lessons A1–C2) are now live, with your account and progress preserved.",
+      "highlightsAr": [
+        "ثيم Navidad 2026 المؤقت بألوان الصنوبر والأحمر الياقوتي والذهبي الدافئ مع استعادة تلقائية بتوقيت إسبانيا.",
+        "جميع الباقات التعليمية الـ 7 (140 درساً من A1 إلى C2) ومركز التعلم مفتوحة مجاناً بالكامل (0€).",
+        "حفظ آمن ومستمر لملفك الشخصي ونقاط XP وسجل الأخطاء والمشتريات السابقة."
+      ],
+      "highlightsEs": [
+        "Tema temporal Navidad 2026 controlado en horario Europe/Madrid con restauración automática al finalizar.",
+        "Los 7 paquetes educativos completos (140 lecciones A1–C2) y el Centro de Aprendizaje abiertos gratis (0€).",
+        "Tu cuenta, historial de aprendizaje, puntos XP y registros anteriores permanecen protegidos."
+      ],
+      "highlightsEn": [
+        "Temporary Navidad 2026 theme managed in Europe/Madrid time with automatic restoration when finished.",
+        "All 7 complete educational packages (140 lessons A1–C2) and the Learning Hub unlocked at 0€.",
+        "Your account, learning history, XP, and existing records remain completely safe."
+      ],
+      "releasedAtUtc": 1796283437891,
+      "releasedAtMadrid": "2026-12-03 08:37:17",
+      "isActive": true
+    }
+  ],
+  "confirmationsByVersion": {
+    "2027.3.0-navidad-2026": {}
+  }
+}

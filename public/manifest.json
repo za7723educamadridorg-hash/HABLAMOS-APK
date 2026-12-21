@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "ES_HABLAMOS 2027 • Academia Real de Español",
+  "short_name": "ES_HABLAMOS",
+  "description": "الأكاديمية الملكية لتعليم اللغة الإسبانية - Spanish Academy 2027 with A1–C2 curriculum, voice AI Coach, and interactive packs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#062D24",
+  "background_color": "#FAF7F0",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

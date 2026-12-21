@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hablamos - وضع عدم الاتصال بالإنترنت</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Tajawal', sans-serif;
+    }
+    body {
+      background-color: #FAF7F0;
+      color: #132A22;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2D9C8;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(6, 45, 36, 0.1);
+    }
+    .icon {
+      width: 4rem;
+      height: 4rem;
+      margin: 0 auto 1.25rem;
+      border-radius: 1rem;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #062D24;
+      margin-bottom: 0.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 0.925rem;
+      color: #4B5563;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: #064E3B;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover {
+      background: #043327;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .creator {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #6B7280;
+      border-top: 1px solid #E5E7EB;
+      padding-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🇪🇸</div>
+    <span class="badge">جاهز للعمل بدون إنترنت | 100% Offline</span>
+    <h1>تطبيق Hablamos يعمل بدون اتصال</h1>
+    <p>
+      جميع الدروس، تمارين النطق، ودفتر أخطائك تعمل بشكل كامل ومحفوظة في جهازك بدون الحاجة لأي اتصال بالإنترنت.
+    </p>
+    <button class="btn" onclick="window.location.href='/'">
+      العودة إلى التطبيق الرئيسي | Abrir Hablamos
+    </button>
+    <div class="creator">
+      تم الإنشاء عبر زكرياء • Hablamos Offline PWA
+    </div>
+  </div>
+</body>
+</html>

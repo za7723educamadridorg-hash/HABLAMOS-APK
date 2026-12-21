@@ -1,0 +1,72 @@
+import { TeacherQuestion } from '../types';
+
+export const TEACHER_QUESTIONS: TeacherQuestion[] = [
+  {
+    id: 'tq-001',
+    contextEs: 'Examen oral: El profesor te pide que justifiques tu elección de carrera universitaria.',
+    contextAr: 'امتحان شفوي: الأستاذ يطلب منك تبرير وتعليل اختيارك لتخصصك الجامعي.',
+    contextEn: 'Oral exam: The teacher asks you to justify your choice of university major.',
+    teacherQuestionEs: '¿Podría explicarme por qué ha decidido cursar estos estudios y cuáles son sus objetivos profesionales a medio plazo?',
+    teacherQuestionAr: 'هل يمكن لحضرتك أن تشرح لي لماذا قررت دراسة هذا التخصص وما هي أهدافك المهنية على المدى المتوسط؟',
+    teacherQuestionEn: 'Could you explain why you decided to pursue these studies and what your mid-term professional goals are?',
+    difficulty: 'hard',
+    politeRequired: true,
+    samplePoliteAnswerEs: 'He elegido esta carrera porque siempre me ha apasionado la tecnología y su impacto en la sociedad. Mi objetivo es trabajar en desarrollo de software y contribuir a proyectos innovadores.',
+    sampleCasualAnswerEs: 'Me gusta mucho la informática y quiero trabajar como programador pronto.',
+    explanationAr: 'في المقابلات الرسمية والامتحانات الشفوية، استخدم مصطلحات دقيقة مثل (he elegido, me apasiona, mi objetivo es) وتجنب العبارات المقتضبة.',
+    explanationEs: 'En exámenes orales formales es crucial estructurar la respuesta con conectores lógicos.',
+    explanationEn: 'In formal oral exams it is crucial to structure your answer with clear connectors.',
+    keywords: ['carrera', 'objetivos', 'medio plazo', 'profesional']
+  },
+  {
+    id: 'tq-002',
+    contextEs: 'En el aula: Has tenido problemas técnicos y no has podido subir la redacción al campus virtual.',
+    contextAr: 'في الصف: واجهتك مشاكل تقنية ولم تتمكن من رفع التعبير الكتابي على المنصة التعليمية.',
+    contextEn: 'In class: You had technical issues and could not upload the essay to the virtual campus.',
+    teacherQuestionEs: 'Veo que no figura su entrega en la plataforma virtual, ¿ha tenido algún inconveniente?',
+    teacherQuestionAr: 'أرى أن تسليمك لا يظهر على المنصة الإلكترونية، هل واجهتك أي مشكلة؟',
+    teacherQuestionEn: 'I see your submission is missing from the virtual platform, did you have any inconvenience?',
+    difficulty: 'normal',
+    politeRequired: true,
+    samplePoliteAnswerEs: 'Efectivamente, profesor. Ayer por la noche tuve un corte de conexión a internet que me impidió adjuntar el archivo. Si me lo permite, se lo puedo entregar ahora mismo en mano o por correo.',
+    sampleCasualAnswerEs: 'No me iba el internet ayer y por eso no lo subí.',
+    explanationAr: 'استخدم صيغة الاحترام (Efectivamente, profesor / Si me lo permite) لتوضيح الظرف القاهر بلباقة تامة.',
+    explanationEs: 'Usa fórmulas de cortesía formal como "Si me lo permite" para justificar un imprevisto.',
+    explanationEn: 'Use formal courtesy formulas like "If you permit me" to justify an unforeseen issue.',
+    keywords: ['plataforma virtual', 'inconveniente', 'corte de conexión']
+  },
+  {
+    id: 'tq-003',
+    contextEs: 'Debate escolar: El profesor te pide tu punto de vista sobre el uso de teléfonos móviles en clase.',
+    contextAr: 'نقاش دراسي: يطلب الأستاذ وجهة نظرك حول استخدام الهواتف الذكية داخل الفصول الدراسية.',
+    contextEn: 'Class debate: The teacher asks your point of view regarding smartphone usage in class.',
+    teacherQuestionEs: '¿Considera usted que la prohibición de los móviles en las aulas favorece la concentración del alumnado?',
+    teacherQuestionAr: 'هل ترى حضرتك أن حظر الهواتف في الفصول يعزز تركيز الطلاب؟',
+    teacherQuestionEn: 'Do you believe that banning phones in classrooms improves student concentration?',
+    difficulty: 'expert',
+    politeRequired: true,
+    samplePoliteAnswerEs: 'Desde mi perspectiva, la prohibición ayuda a reducir las distracciones inmediatas; no obstante, considero que sería más enriquecedor educar en su uso responsable como herramienta de aprendizaje.',
+    sampleCasualAnswerEs: 'Creo que está bien porque la gente se distrae mucho con TikTok.',
+    explanationAr: 'استخدم روابط لغوية متقدمة مثل (Desde mi perspectiva / No obstante / Enriquecedor) لإظهار مستوى B1 متقدم.',
+    explanationEs: 'El uso de conectores como "no obstante" o "desde mi punto de vista" denota un nivel B1 sólido.',
+    explanationEn: 'Using connectors like "nonetheless" or "from my perspective" demonstrates solid B1 mastery.',
+    keywords: ['prohibición', 'distracción', 'enriquecedor', 'uso responsable']
+  },
+  {
+    id: 'tq-004',
+    contextEs: 'Pregunta de gramática: El profesor te pide que distingas entre dos frases muy parecidas.',
+    contextAr: 'سؤال قواعد: الأستاذ يطلب منك التمييز بين جملتين متشابهتين بالماضي.',
+    contextEn: 'Grammar check: The teacher asks you to distinguish between two very similar past sentences.',
+    teacherQuestionEs: '¿Podría explicar la diferencia de significado entre "Estuve viviendo en Madrid" y "Vivía en Madrid"?',
+    teacherQuestionAr: 'هل يمكنك توضيح الفرق في المعنى بين الجملتين بالماضي؟',
+    teacherQuestionEn: 'Could you explain the difference in meaning between "Estuve viviendo en Madrid" and "Vivía en Madrid"?',
+    difficulty: 'hard',
+    politeRequired: true,
+    samplePoliteAnswerEs: '"Estuve viviendo" enfatiza una acción que duró un periodo delimitado en el pasado, mientras que "Vivía" describe una situación habitual o el contexto de fondo en el pasado.',
+    sampleCasualAnswerEs: 'Uno es una cosa cerrada y el otro era una costumbre de antes.',
+    explanationAr: 'Pretérito Indefinido (Estuve) يعبر عن فترة محددة انتهت، بينما Imperfecto (Vivía) يصف سياقاً أو عادة مستمرة في الماضي.',
+    explanationEs: 'El indefinido marca límites temporales cerrados y el imperfecto describe hábitos o escenarios de fondo.',
+    explanationEn: 'Indefinido sets closed time boundaries while imperfect describes habits or background scenarios.',
+    keywords: ['pretérito indefinido', 'imperfecto', 'acción habitual']
+  }
+];

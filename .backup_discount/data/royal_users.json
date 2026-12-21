@@ -1,0 +1,34 @@
+{
+  "usr_dyxe607o6_mua8szti": {
+    "userId": "usr_dyxe607o6_mua8szti",
+    "deviceFingerprint": "7069a9b3e0e559e028f1280bf92901bca53da240e0255e816c4369ee8df9ad34",
+    "clientIp": "46.222.199.214",
+    "trialStartedAt": 0,
+    "trialEndsAt": 0,
+    "trialUsed": true,
+    "plan": "none",
+    "subscriptionStatus": "INACTIVE",
+    "paymentStatus": "UNPAID",
+    "premiumUntil": 0,
+    "isLive": true,
+    "isSandbox": false,
+    "createdAt": 1790004228585,
+    "updatedAt": 1790004228585
+  },
+  "usr_ab493359426d8daa": {
+    "userId": "usr_ab493359426d8daa",
+    "deviceFingerprint": "72e8fa410c143219caaf529dca8f308eb60f13d0514d579dc94a52de2b705d8d",
+    "clientIp": "127.0.0.1",
+    "trialStartedAt": 0,
+    "trialEndsAt": 0,
+    "trialUsed": true,
+    "plan": "none",
+    "subscriptionStatus": "INACTIVE",
+    "paymentStatus": "UNPAID",
+    "premiumUntil": 0,
+    "isLive": true,
+    "isSandbox": false,
+    "createdAt": 1790004670453,
+    "updatedAt": 1790004670453
+  }
+}

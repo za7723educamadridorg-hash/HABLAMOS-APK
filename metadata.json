@@ -1,0 +1,6 @@
+{
+  "name": "Hablamos - Spanish Speaking & Confidence PWA",
+  "description": "ES_HABLAMOS 2027: Premium Spanish learning academy with A1–C2 curriculum, voice-powered AI Coach Don Mateo, 10 specialized packs, and perpetual access.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

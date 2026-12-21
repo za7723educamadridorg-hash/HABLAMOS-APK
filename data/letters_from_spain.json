@@ -1,0 +1,169 @@
+{
+  "users": {
+    "readonly_probe": {
+      "userId": "readonly_probe",
+      "currentLevel": "A1",
+      "lettersReadCount": 0,
+      "comprehensionCorrectCount": 0,
+      "comprehensionTotalCount": 0,
+      "savedVocabulary": [],
+      "writingAttemptsCount": 0,
+      "acceptedRepliesCount": 0,
+      "commonMistakes": [],
+      "history": [
+        {
+          "letterId": "carta_2026-11-27_ai-a1-unexpected_event-0c0de0",
+          "baseKey": "ai-a1-unexpected_event-0c0de0",
+          "dateMadrid": "2026-11-27",
+          "level": "A1",
+          "titleEs": "¡Una sorpresa en la calle!",
+          "titleAr": "مفاجأة في الشارع!",
+          "senderName": "Mateo Ruiz",
+          "city": "Toledo",
+          "situation": "unexpected_event",
+          "letter": {
+            "id": "carta_2026-11-27_ai-a1-unexpected_event-0c0de0",
+            "baseKey": "ai-a1-unexpected_event-0c0de0",
+            "dateMadrid": "2026-11-27",
+            "dateDisplayEs": "viernes, 27 de noviembre de 2026",
+            "dateDisplayAr": "الجمعة، ٢٧ نوفمبر ٢٠٢٦",
+            "level": "A1",
+            "situation": "unexpected_event",
+            "situationLabelAr": "صديق يروي حدثاً غير متوقع في يومه",
+            "senderName": "Mateo Ruiz",
+            "senderRoleEs": "Estudiante de historia en Toledo",
+            "senderRoleAr": "طالب تاريخ في طليطلة (شخصية خيالية)",
+            "city": "Toledo",
+            "titleEs": "¡Una sorpresa en la calle!",
+            "titleAr": "مفاجأة في الشارع!",
+            "bodyEs": "¡Hola, amigo! ¿Cómo estás? Hoy tengo un día muy diferente en Toledo. Normalmente camino tranquilo por el centro, pero hoy pasa algo inesperado. Veo un perro pequeño y blanco cerca de la catedral. El perro está solo y tiene hambre. Yo compro comida para el perro en una tienda. Después, una mujer corre hacia nosotros. ¡Es su dueña! Ella está muy feliz y me da las gracias. ¡Qué día tan bonito! Un abrazo, Mateo.",
+            "translationAr": "مرحباً يا صديقي! كيف حالك؟ اليوم لدي يوم مختلف جداً في طليطلة. عادةً أمشي بهدوء في وسط المدينة، لكن اليوم يحدث شيء غير متوقع. أرى كلباً صغيراً وأبيض بالقرب من الكاتدرائية. الكلب وحيد ويشعر بالجوع. أشتري طعاماً للكلب من متجر. بعد ذلك، تركض امرأة نحونا. إنها صاحبته! هي سعيدة جداً وتشكرني. يا له من يوم جميل! مع تحياتي، ماتيو.",
+            "hintAr": "يروي ماتيو موقفاً لطيفاً وغير متوقع حدث له أثناء سيره في شوارع طليطلة اليوم.",
+            "glossary": [
+              {
+                "word": "inesperado",
+                "posAr": "صفة",
+                "meaningAr": "غير متوقع",
+                "lemma": "inesperado"
+              },
+              {
+                "word": "cerca de",
+                "posAr": "ظرف مكان",
+                "meaningAr": "بالقرب من",
+                "lemma": "cerca de"
+              },
+              {
+                "word": "tiene hambre",
+                "posAr": "تعبير فعلي",
+                "meaningAr": "يشعر بالجوع",
+                "lemma": "tener hambre"
+              },
+              {
+                "word": "compro",
+                "posAr": "فعل",
+                "meaningAr": "أشتري",
+                "lemma": "comprar"
+              },
+              {
+                "word": "tienda",
+                "posAr": "اسم",
+                "meaningAr": "متجر / دكان",
+                "lemma": "tienda"
+              },
+              {
+                "word": "corre",
+                "posAr": "فعل",
+                "meaningAr": "تركض",
+                "lemma": "correr"
+              },
+              {
+                "word": "dueña",
+                "posAr": "اسم",
+                "meaningAr": "مالكة / صاحبة",
+                "lemma": "dueño"
+              },
+              {
+                "word": "feliz",
+                "posAr": "صفة",
+                "meaningAr": "سعيدة",
+                "lemma": "feliz"
+              },
+              {
+                "word": "da las gracias",
+                "posAr": "تعبير فعلي",
+                "meaningAr": "تشكر",
+                "lemma": "dar las gracias"
+              }
+            ],
+            "importantExpressions": [
+              {
+                "phraseEs": "pasa algo inesperado",
+                "meaningAr": "يحدث شيء غير متوقع",
+                "usageNoteAr": "تُستخدم هذه العبارة عندما تريد أن تخبر شخصاً بأن أمراً مفاجئاً قد وقع في يومك."
+              },
+              {
+                "phraseEs": "¡Qué día tan bonito!",
+                "meaningAr": "يا له من يوم جميل!",
+                "usageNoteAr": "تعبير شائع للتعجب وإظهار السعادة بيوم رائع، ويمكن تغيير كلمة (día) بأي اسم آخر."
+              }
+            ],
+            "comprehensionQuestions": [
+              {
+                "id": "q1",
+                "questionEs": "¿Qué ve Mateo cerca de la catedral?",
+                "questionArHint": "ماذا يرى ماتيو بالقرب من الكاتدرائية؟",
+                "options": [
+                  "Un gato negro",
+                  "Un amigo",
+                  "Un perro pequeño"
+                ],
+                "correctIndex": 2,
+                "explanationAr": "ذكر ماتيو في رسالته أنه رأى كلباً صغيراً وأبيض (un perro pequeño y blanco) بالقرب من الكاتدرائية."
+              },
+              {
+                "id": "q2",
+                "questionEs": "¿Qué compra Mateo en la tienda?",
+                "questionArHint": "ماذا يشتري ماتيو من المتجر؟",
+                "options": [
+                  "Agua fría",
+                  "Un libro",
+                  "Comida para el perro"
+                ],
+                "correctIndex": 2,
+                "explanationAr": "اشترى ماتيو طعاماً للكلب (comida para el perro) لأن الكلب كان جائعاً."
+              },
+              {
+                "id": "q3",
+                "questionEs": "¿Quién corre hacia Mateo y el perro?",
+                "questionArHint": "من التي تركض نحو ماتيو والكلب؟",
+                "options": [
+                  "La dueña del perro",
+                  "Un policía",
+                  "Una amiga de Mateo"
+                ],
+                "correctIndex": 0,
+                "explanationAr": "المرأة التي ركضت نحوهما كانت صاحبة الكلب (su dueña) وكانت سعيدة جداً."
+              }
+            ],
+            "replyPromptEs": "Responde a Mateo: ¿Qué haces tú hoy? ¿Te gustan los animales?",
+            "replyPromptAr": "أجب على ماتيو: ماذا تفعل أنت اليوم؟ وهل تحب الحيوانات؟",
+            "sampleNaturalReplies": [
+              "¡Hola, Mateo! Qué historia tan bonita. A mí me gustan mucho los perros. Hoy estudio español en casa. ¡Un abrazo!",
+              "¡Hola! Qué buen corazón tienes. Hoy camino por el parque con mi familia. ¡Que tengas un buen día!"
+            ],
+            "isFictionalNotice": true,
+            "source": "ai_generated"
+          },
+          "completed": false,
+          "comprehensionCorrect": 0,
+          "comprehensionTotal": 3,
+          "xpAwarded": 0,
+          "assignedAt": 1795803238565
+        }
+      ],
+      "todayDateMadrid": "2026-11-27",
+      "todayLetterId": "carta_2026-11-27_ai-a1-unexpected_event-0c0de0",
+      "unlockedMilestoneBadges": []
+    }
+  }
+}

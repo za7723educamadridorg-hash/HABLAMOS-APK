@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "AppStats": {
+      "title": "AppStats",
+      "description": "Global application statistics including total installs and visits.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "number",
+          "description": "Total unique app visits"
+        },
+        "totalInstalls": {
+          "type": "number",
+          "description": "Total confirmed PWA app installs"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated ISO timestamp"
+        }
+      },
+      "required": ["totalVisits", "totalInstalls"]
+    },
+    "ActiveSession": {
+      "title": "ActiveSession",
+      "description": "Heartbeat record for currently active users.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "Unique client session identifier"
+        },
+        "lastSeenAt": {
+          "type": "number",
+          "description": "Epoch timestamp in milliseconds of last heartbeat"
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "Device category: mobile, tablet, or desktop"
+        }
+      },
+      "required": ["sessionId", "lastSeenAt"]
+    },
+    "VerifiedSubscription": {
+      "title": "VerifiedSubscription",
+      "description": "Server-verified PayPal subscription records for royal academy members",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique user/client ID"
+        },
+        "orderId": {
+          "type": "string",
+          "description": "PayPal transaction or order ID"
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["monthly", "annual", "lifetime"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "EXPIRED", "CANCELLED", "REFUNDED"]
+        },
+        "isSandbox": {
+          "type": "boolean"
+        },
+        "verifiedAt": {
+          "type": "number"
+        },
+        "expiresAt": {
+          "type": "number"
+        }
+      },
+      "required": ["userId", "orderId", "plan", "status", "expiresAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User learning profile including Una Carta de España progress, reading history, and saved vocabulary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique client user identifier"
+        },
+        "lettersProgress": {
+          "type": "object",
+          "description": "Persisted Una Carta de España progress, history, saved words, and common mistakes"
+        },
+        "inboxReadMap": {
+          "type": "object",
+          "description": "Per-user map of read announcement IDs to UTC read timestamps"
+        },
+        "freePackagesProgress": {
+          "type": "object",
+          "description": "Per-user progress, scores, unit/final exam records, and mistake history across all 7 major free packages"
+        },
+        "learningHubProgress": {
+          "type": "object",
+          "description": "Per-user Learning Hub state including weekly challenges and resolved mistake IDs"
+        },
+        "royalStats": {
+          "type": "object",
+          "description": "Per-user Royal Academy XP, level, learned words, completed lessons, bookmarks, and mistake records"
+        },
+        "relacionaProgress": {
+          "type": "object",
+          "description": "Per-user RELACIONA Spanish-Arabic matching game progress, streaks, accuracy, and mastered levels"
+        },
+        "updateConfirmations": {
+          "type": "object",
+          "description": "Per-user map of confirmed major update versions with UTC confirmation timestamps"
+        },
+        "lastLoginAtUtc": {
+          "type": "number",
+          "description": "Server-authoritative epoch milliseconds of user last successful login"
+        },
+        "lastLoginAtMadrid": {
+          "type": "string",
+          "description": "Server-authoritative Europe/Madrid formatted timestamp of last successful login"
+        },
+        "loginCount": {
+          "type": "number",
+          "description": "Total recorded successful logins for this registered user"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Epoch milliseconds of last update"
+        }
+      },
+      "required": ["userId"]
+    },
+    "AppAnalytics": {
+      "title": "AppAnalytics",
+      "description": "Aggregated cloud install, unique device, and app launch counters.",
+      "type": "object",
+      "properties": {
+        "totalInstalls": {
+          "type": "number",
+          "description": "Total unique installed app instances (PWA standalone and Android APK)"
+        },
+        "totalUniqueUsers": {
+          "type": "number",
+          "description": "Total unique device IDs that launched the application"
+        },
+        "totalOpens": {
+          "type": "number",
+          "description": "Total recorded application opens across all devices"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when analytics document was initialized"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest analytics update"
+        }
+      },
+      "required": ["totalInstalls", "totalUniqueUsers", "totalOpens"]
+    },
+    "DeviceInstallation": {
+      "title": "DeviceInstallation",
+      "description": "Per-device installation and launch metadata for Android APK and PWA clients.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Persistent anonymous client device identifier",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platform": {
+          "type": "string",
+          "description": "Detected operating system platform (Android, iOS, Windows PC, Mac, Linux, Other)",
+          "maxLength": 40
+        },
+        "language": {
+          "type": "string",
+          "description": "Preferred UI language code",
+          "maxLength": 16
+        },
+        "isInstalled": {
+          "type": "boolean",
+          "description": "Whether the device has launched as an installed APK or standalone PWA"
+        },
+        "firstSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first app launch"
+        },
+        "lastActive": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest app launch"
+        },
+        "installedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when installation was first recorded, or null"
+        }
+      },
+      "required": ["id", "platform", "language", "isInstalled"]
+    }
+  },
+  "firestore": {
+    "/app_stats/{statId}": {
+      "schema": "AppStats",
+      "description": "Global public statistics document"
+    },
+    "/active_sessions/{sessionId}": {
+      "schema": "ActiveSession",
+      "description": "Live active user heartbeat sessions"
+    },
+    "/user_purchases/{purchaseId}": {
+      "schema": "VerifiedSubscription",
+      "description": "Server-verified PayPal subscriptions (read-only for clients)"
+    },
+    "/user_profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile, learning state, and Una Carta de España history"
+    },
+    "/app_analytics/{statId}": {
+      "schema": "AppAnalytics",
+      "description": "Aggregated cloud app install and launch counters"
+    },
+    "/installations/{deviceId}": {
+      "schema": "DeviceInstallation",
+      "description": "Per-device anonymous install and activity tracking records"
+    }
+  }
+}
