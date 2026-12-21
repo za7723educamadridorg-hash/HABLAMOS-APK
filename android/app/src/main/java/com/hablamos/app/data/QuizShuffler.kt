@@ -1,27 +1,39 @@
 package com.hablamos.app.data
 
+import java.security.SecureRandom
 import kotlin.random.Random
 
 /**
  * Guarantees every quiz question displays answer options in a fresh random order
- * and updates [correctIndex] to match the shuffled position of the right answer.
+ * EVERY time it is shown — including after killing/restarting the app process or
+ * immediately retrying a wrong answer on the same question.
  *
- * Uses a combined nanoTime + currentTimeMillis + invocation counter seed so consecutive
- * questions and quiz retries NEVER repeat the same option positions.
+ * Uses SecureRandom + System.nanoTime() + questionId.hashCode() so option order is
+ * NEVER deterministic and NEVER persisted to Room or DataStore.
  */
 object QuizShuffler {
-    private var counter = 0L
+    private val secureRandom = SecureRandom()
+    private var invocationCounter = 0L
 
-    private fun nextRandom(): Random {
-        counter += 1L
-        val seed = System.nanoTime() xor (System.currentTimeMillis() shl 13) xor (counter * 0x9E3779B97F4A7C15UL.toLong())
+    private fun nextRandom(questionId: String = ""): Random {
+        invocationCounter += 1L
+        val seed = (System.nanoTime() + questionId.hashCode().toLong()) xor
+            secureRandom.nextLong() xor
+            (invocationCounter * 0x9E3779B97F4A7C15UL.toLong())
         return Random(seed)
     }
 
     /**
-     * Shuffles a single question's options list and recomputes [UnifiedQuizQuestion.correctIndex].
+     * Shuffles a single question's options list with a fresh per-question seed and
+     * recomputes [UnifiedQuizQuestion.correctIndex].
+     *
+     * When [avoidCorrectIndex] >= 0 and there are at least 2 options, attempts to place
+     * the correct answer at a DIFFERENT position than the previous attempt.
      */
-    fun shuffleOptions(question: UnifiedQuizQuestion, rng: Random = nextRandom()): UnifiedQuizQuestion {
+    fun shuffleSingle(
+        question: UnifiedQuizQuestion,
+        avoidCorrectIndex: Int = -1
+    ): UnifiedQuizQuestion {
         val opts = question.options.filter { it.isNotBlank() }
         if (opts.size < 2) return question
 
@@ -29,13 +41,21 @@ object QuizShuffler {
         val correctAnswer = opts[safeIdx]
         val wrongAnswers = opts.filterIndexed { index, _ -> index != safeIdx }
 
-        // Keep exact requested contract: (listOf(correctAnswer) + wrongAnswers).shuffled(random)
-        var shuffled = (listOf(correctAnswer) + wrongAnswers).shuffled(rng)
-        // Extra safety: if list is large enough and coincidentally stayed identical to fixed index 1 when previously clustered, shuffle once more
-        if (opts.size >= 3 && shuffled == opts) {
-            shuffled = (listOf(correctAnswer) + wrongAnswers).shuffled(nextRandom())
+        var shuffled = (listOf(correctAnswer) + wrongAnswers).shuffled(nextRandom(question.id))
+        var newCorrectIndex = shuffled.indexOf(correctAnswer).coerceAtLeast(0)
+
+        var attempts = 0
+        while (avoidCorrectIndex >= 0 && newCorrectIndex == avoidCorrectIndex && attempts < 6) {
+            shuffled = (listOf(correctAnswer) + wrongAnswers).shuffled(nextRandom("${question.id}_$attempts"))
+            newCorrectIndex = shuffled.indexOf(correctAnswer).coerceAtLeast(0)
+            attempts += 1
         }
-        val newCorrectIndex = shuffled.indexOf(correctAnswer).coerceAtLeast(0)
+
+        // Also avoid leaving a 3+ option question in its exact raw input order
+        if (attempts == 0 && opts.size >= 3 && shuffled == opts) {
+            shuffled = (listOf(correctAnswer) + wrongAnswers).shuffled(nextRandom("${question.id}_r"))
+            newCorrectIndex = shuffled.indexOf(correctAnswer).coerceAtLeast(0)
+        }
 
         return question.copy(
             options = shuffled,
@@ -44,14 +64,18 @@ object QuizShuffler {
     }
 
     /**
-     * Shuffles options inside every question. Optionally also shuffles the question order itself.
+     * Shuffles options inside every question (each with its own fresh seed).
+     * Optionally shuffles question order as well.
      */
     fun shuffleQuiz(
         questions: List<UnifiedQuizQuestion>,
         shuffleQuestionOrder: Boolean = false
     ): List<UnifiedQuizQuestion> {
-        val rng = nextRandom()
-        val ordered = if (shuffleQuestionOrder) questions.shuffled(rng) else questions
-        return ordered.map { shuffleOptions(it, rng) }
+        val ordered = if (shuffleQuestionOrder) {
+            questions.shuffled(nextRandom("order_${questions.size}"))
+        } else {
+            questions
+        }
+        return ordered.map { shuffleSingle(it) }
     }
 }

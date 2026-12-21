@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hablamos.app.data.ActiveQuizSession
+import com.hablamos.app.data.QuizShuffler
 import com.hablamos.app.ui.theme.CreamBackground
 import com.hablamos.app.ui.theme.CreamBorder
 import com.hablamos.app.ui.theme.CreamSurfaceMuted
@@ -80,10 +81,11 @@ fun QuizScreen(
         return
     }
 
-    // Key by session object reference so every reshuffle resets the UI state cleanly
     var currentIndex by remember(session) { mutableIntStateOf(0) }
-    var selectedOption by remember(session, currentIndex) { mutableIntStateOf(-1) }
-    var checked by remember(session, currentIndex) { mutableStateOf(false) }
+    var retryNonce by remember(session, currentIndex) { mutableIntStateOf(0) }
+    var lastCorrectIndex by remember(session, currentIndex) { mutableIntStateOf(-1) }
+    var selectedOption by remember(session, currentIndex, retryNonce) { mutableIntStateOf(-1) }
+    var checked by remember(session, currentIndex, retryNonce) { mutableStateOf(false) }
     var score by remember(session) { mutableIntStateOf(0) }
     var finished by remember(session) { mutableStateOf(false) }
 
@@ -162,7 +164,15 @@ fun QuizScreen(
         return
     }
 
-    val question = questions[currentIndex.coerceIn(0, total - 1)]
+    val rawQuestion = questions[currentIndex.coerceIn(0, total - 1)]
+    // ALWAYS reshuffle per questionId + retryNonce with SecureRandom + nanoTime + hashCode.
+    // NEVER cached or saved in Room/DataStore.
+    val question = remember(session.sourceId, rawQuestion.id, retryNonce) {
+        QuizShuffler.shuffleSingle(
+            question = rawQuestion,
+            avoidCorrectIndex = if (retryNonce > 0) lastCorrectIndex else -1
+        )
+    }
     val progressRatio = (currentIndex + 1).toFloat() / total.toFloat()
 
     LazyColumn(
@@ -265,7 +275,7 @@ fun QuizScreen(
             }
         }
 
-        // Dynamic shuffled options (2..4+)
+        // Dynamic shuffled options
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 question.options.forEachIndexed { idx, optText ->
@@ -354,6 +364,7 @@ fun QuizScreen(
                     onClick = {
                         if (selectedOption >= 0) {
                             checked = true
+                            lastCorrectIndex = question.correctIndex
                             if (selectedOption == question.correctIndex) {
                                 score += 1
                             }
@@ -372,28 +383,48 @@ fun QuizScreen(
                     Text("تحقق من الإجابة", fontWeight = FontWeight.Bold)
                 }
             } else {
-                Button(
-                    onClick = {
-                        if (currentIndex + 1 < total) {
-                            currentIndex += 1
-                        } else {
-                            onFinishQuiz(score, total)
-                            finished = true
+                val gotWrong = selectedOption != question.correctIndex
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (gotWrong) {
+                        OutlinedButton(
+                            onClick = {
+                                lastCorrectIndex = question.correctIndex
+                                retryNonce += 1
+                            },
+                            border = BorderStroke(1.5.dp, RubyRed),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                        ) {
+                            Icon(Icons.Rounded.Refresh, contentDescription = null, tint = RubyRed, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("أعد نفس السؤال بترتيب جديد", color = RubyRed, fontWeight = FontWeight.Bold)
                         }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = GoldPrimary,
-                        contentColor = DarkGreen
-                    ),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                ) {
-                    Text(
-                        text = if (currentIndex + 1 < total) "السؤال التالي" else "عرض النتيجة",
-                        fontWeight = FontWeight.ExtraBold
-                    )
+                    }
+                    Button(
+                        onClick = {
+                            if (currentIndex + 1 < total) {
+                                currentIndex += 1
+                            } else {
+                                onFinishQuiz(score, total)
+                                finished = true
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = GoldPrimary,
+                            contentColor = DarkGreen
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                    ) {
+                        Text(
+                            text = if (currentIndex + 1 < total) "السؤال التالي" else "عرض النتيجة",
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
                 }
             }
         }

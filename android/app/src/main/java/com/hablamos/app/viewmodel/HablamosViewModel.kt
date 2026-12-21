@@ -6,7 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.hablamos.app.HablamosApp
 import com.hablamos.app.data.ActiveQuizSession
-import com.hablamos.app.data.InboxMessage
+import com.hablamos.app.data.DonMateoEngine
 import com.hablamos.app.data.LessonDetail
 import com.hablamos.app.data.LetterItem
 import com.hablamos.app.data.PackItem
@@ -20,6 +20,7 @@ import com.hablamos.app.data.TrainerMessage
 import com.hablamos.app.data.UnifiedQuizQuestion
 import com.hablamos.app.database.GrammarLessonEntity
 import com.hablamos.app.database.VocabWordEntity
+import com.hablamos.app.util.NetworkMonitor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -33,6 +34,9 @@ import java.util.UUID
 
 class HablamosViewModel(application: Application) : AndroidViewModel(application), TextToSpeech.OnInitListener {
     private val repository = (application as HablamosApp).repository
+    private val networkMonitor = NetworkMonitor(application)
+
+    val isOnline: StateFlow<Boolean> = networkMonitor.isOnline
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
@@ -51,32 +55,15 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     private val _trainerMessages = MutableStateFlow(
         listOf(
             TrainerMessage(
-                id = "welcome",
+                id = "welcome_${System.nanoTime()}",
                 isTutor = true,
-                textEs = "¡Hola Zakaria! Soy Don Mateo 2.0, tu tutor offline de español. ¿Qué quieres practicar hoy?",
-                textAr = "أهلاً زكريا! أنا الأستاذ دون ماتيو 2.0، مدربك الشخصي دون إنترنت. اختر الوضع والمستوى لنبدأ فوراً!",
+                textEs = "¡Hola! Soy Don Mateo. Escríbeme cualquier frase en español y revisaré ser/estar, género, conjugación y por/para.",
+                textAr = "أهلاً بك! أنا دون ماتيو. اكتب لي أي جملة بالإسبانية وسأراجعها نحوياً وأشرح لك التصحيح مباشرة.",
                 timestampLabel = "الآن"
             )
         )
     )
     val trainerMessages: StateFlow<List<TrainerMessage>> = _trainerMessages.asStateFlow()
-
-    val inboxMessages: List<InboxMessage> = listOf(
-        InboxMessage(
-            id = "m1",
-            sender = "Elena Morales · Málaga",
-            dateLabel = "Sábado, 12 De Diciembre De 2026",
-            titleAr = "رسالة جديدة من إسبانيا (A2)",
-            bodyAr = "صديقة تروي حدثاً غير متوقع في يومها في ساحة غرناطة. يمكنك قراءتها من قسم الرسائل!"
-        ),
-        InboxMessage(
-            id = "m2",
-            sender = "أكاديمية Hablamos 2027",
-            dateLabel = "اليوم",
-            titleAr = "تفعيل 140 درس قواعد + 7 باقات مجانية",
-            bodyAr = "جميع الدروس والمفردات والقصص والجمل والاختبارات متاحة الآن 100% دون اتصال بالإنترنت."
-        )
-    )
 
     val lessons: StateFlow<List<GrammarLessonEntity>> = repository.allLessons
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -132,6 +119,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     private var ttsReady = false
 
     init {
+        networkMonitor.start()
         tts = TextToSpeech(application, this)
         viewModelScope.launch {
             repository.ensureSeededOffline(application)
@@ -142,6 +130,8 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             _isReady.value = true
         }
     }
+
+    fun checkConnectivityNow(): Boolean = networkMonitor.checkNow()
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
@@ -160,11 +150,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             tts?.language = Locale("es", "ES")
         }
         tts?.setSpeechRate(speed.coerceIn(0.45f, 1.5f))
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hablamos_tts_${System.currentTimeMillis()}")
-    }
-
-    fun stopSpeaking() {
-        tts?.stop()
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hablamos_tts_${System.nanoTime()}")
     }
 
     fun loadLessonDetail(lessonId: String) {
@@ -240,7 +226,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             val shuffled = repository.buildVocabQuizQuestions(onlySaved = onlySaved, count = count)
             _activeQuizSession.value = ActiveQuizSession(
                 sourceType = QuizSourceType.VOCAB,
-                sourceId = if (onlySaved) "vocab_saved" else "vocab_all",
+                sourceId = if (onlySaved) "vocab_saved_${System.nanoTime()}" else "vocab_all_${System.nanoTime()}",
                 titleAr = if (onlySaved) "اختبار المفردات المحفوظة" else "اختبار المفردات الشامل",
                 subtitleEs = "Práctica de Vocabulario",
                 questions = shuffled
@@ -253,7 +239,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             val shuffled = repository.buildRandomTrainerQuestions(count = count)
             _activeQuizSession.value = ActiveQuizSession(
                 sourceType = QuizSourceType.RANDOM_TRAINER,
-                sourceId = "random_${System.currentTimeMillis()}",
+                sourceId = "random_${System.nanoTime()}",
                 titleAr = "اختبار عشوائي شامل",
                 subtitleEs = "Entrenador Aleatorio",
                 questions = shuffled
@@ -261,33 +247,32 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    /**
-     * Re-shuffles options (and question order for Vocab/Trainer quizzes) every time the user retries.
-     */
     fun reshuffleActiveQuiz() {
         val current = _activeQuizSession.value ?: return
         val shuffleOrder = current.sourceType == QuizSourceType.RANDOM_TRAINER || current.sourceType == QuizSourceType.VOCAB
         _activeQuizSession.value = current.copy(
+            sourceId = "${current.sourceId.substringBefore("_r_")}_r_${System.nanoTime()}",
             questions = QuizShuffler.shuffleQuiz(current.questions, shuffleQuestionOrder = shuffleOrder)
         )
     }
 
     fun finishActiveQuiz(score: Int, total: Int) {
         val session = _activeQuizSession.value ?: return
+        val baseId = session.sourceId.substringBefore("_r_")
         viewModelScope.launch {
             when (session.sourceType) {
                 QuizSourceType.GRAMMAR_LESSON -> {
-                    repository.recordGrammarQuizCompletion(session.sourceId, score, total)
-                    _selectedLessonDetail.value = repository.getLessonDetail(session.sourceId)
+                    repository.recordGrammarQuizCompletion(baseId, score, total)
+                    _selectedLessonDetail.value = repository.getLessonDetail(baseId)
                 }
                 QuizSourceType.PACK_LESSON -> {
-                    repository.recordPackLessonCompletion(session.packId, session.sourceId, score, total)
+                    repository.recordPackLessonCompletion(session.packId, baseId, score, total)
                 }
                 QuizSourceType.STORY -> {
-                    repository.markStoryRead(session.sourceId, score, total)
+                    repository.markStoryRead(baseId, score, total)
                 }
                 QuizSourceType.LETTER -> {
-                    repository.markLetterRead(session.sourceId, score, total)
+                    repository.markLetterRead(baseId, score, total)
                 }
                 QuizSourceType.VOCAB, QuizSourceType.RANDOM_TRAINER -> {
                     repository.recordGenericQuizXp(score, secondsSpent = total * 12)
@@ -335,40 +320,35 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { repository.addStudyMinutes(minutes) }
     }
 
+    fun updateUserName(name: String) {
+        viewModelScope.launch { repository.updateUserName(name) }
+    }
+
     fun setDailyGoalMinutes(minutes: Int) {
         viewModelScope.launch { repository.setDailyGoalMinutes(minutes) }
     }
 
-    fun sendTrainerPrompt(mode: String, level: String, location: String, userText: String) {
-        val prompt = userText.trim().ifBlank { "Quiero practicar $location en nivel $level." }
+    /**
+     * Returns true if message was sent online, false if disconnected.
+     * NEVER runs Don Mateo offline with fake replies.
+     */
+    fun sendTrainerPrompt(mode: String, level: String, location: String, userText: String): Boolean {
+        if (!networkMonitor.checkNow()) {
+            return false
+        }
+        val prompt = userText.trim()
+        if (prompt.isBlank()) return true
+
         val userMsg = TrainerMessage(
             id = UUID.randomUUID().toString(),
             isTutor = false,
             textEs = prompt,
             textAr = "رسالتك إلى دون ماتيو"
         )
-        val reply = buildOfflineTutorReply(mode, level, location, prompt)
+        val reply = DonMateoEngine.analyzeAndReply(mode, level, location, prompt)
         _trainerMessages.value = _trainerMessages.value + userMsg + reply
         viewModelScope.launch { repository.addTrainerSeconds(20) }
-    }
-
-    private fun buildOfflineTutorReply(mode: String, level: String, location: String, prompt: String): TrainerMessage {
-        val (es, ar) = when (location) {
-            "السفر والمطارات" -> "Perfecto (nivel $level). En el aeropuerto puedes decir: «Perdone, ¿dónde está la puerta de embarque?»" to "ممتاز لمستوى $level! في المطار يمكنك قول: «عذراً، أين بوابة الصعود للطائرة؟» جرب قراءتها بصوت مرتفع."
-            "بيئة العمل" -> "Muy bien ($level). Para una reunión formal di: «Me gustaría presentar nuestra propuesta antes del cierre.»" to "عمل رائع لمستوى $level! في اجتماع رسمي قل: «أود عرض مقترحنا قبل الإغلاق.»"
-            else -> "¡Excelente práctica ($level)! En el restaurante pide así: «¿Me puede traer la carta y un vaso de agua, por favor?»" to "تدريب ممتاز لمستوى $level! في المطعم اطلب بأسلوب راقٍ: «هل يمكنك إحضار قائمة الطعام وكأس ماء من فضلك؟»"
-        }
-        val modeNote = when (mode) {
-            "تدريب النطق" -> " [اضغط أيقونة الصوت لتسمع النطق البطيء والطبيعي]"
-            "تصحيح القواعد" -> " [راجعت رسالتك: \"$prompt\" — احرص على تطابق الجنس والعدد مع الفعل]"
-            else -> ""
-        }
-        return TrainerMessage(
-            id = UUID.randomUUID().toString(),
-            isTutor = true,
-            textEs = es,
-            textAr = ar + modeNote
-        )
+        return true
     }
 
     fun resetAllProgress() {
@@ -389,6 +369,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     }
 
     override fun onCleared() {
+        networkMonitor.stop()
         tts?.stop()
         tts?.shutdown()
         super.onCleared()

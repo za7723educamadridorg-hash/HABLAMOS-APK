@@ -55,8 +55,11 @@ fun LettersScreen(
     onOpenLetter: (String) -> Unit
 ) {
     var selectedLevel by remember { mutableStateOf("الكل") }
+    var featuredOffset by remember {
+        mutableStateOf(java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR))
+    }
     val levels = listOf("الكل", "A1", "A2", "B1", "B2", "C1", "C2")
-    val featured = letters.firstOrNull()
+    val featured = if (letters.isEmpty()) null else letters[kotlin.math.abs(featuredOffset) % letters.size]
     val filtered = remember(letters, selectedLevel) {
         if (selectedLevel == "الكل") letters else letters.filter { it.level == selectedLevel }
     }
@@ -84,7 +87,7 @@ fun LettersScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "UNA CARTA DE ESPAÑA - 0€",
+                                text = "UNA CARTA DE ESPAÑA",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = GoldDark,
                                 fontWeight = FontWeight.Bold
@@ -107,7 +110,7 @@ fun LettersScreen(
             }
         }
 
-        // Featured letter card (Elena Morales, Málaga, A2)
+        // Dynamic featured letter card (rotates by day or tap)
         if (featured != null) {
             item {
                 Card(
@@ -136,7 +139,7 @@ fun LettersScreen(
                         }
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = "صديق يروي حدثاً غير متوقع في يومه",
+                            text = featured.situationLabelAr.ifBlank { featured.titleAr },
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White,
                             fontWeight = FontWeight.Bold
@@ -153,16 +156,29 @@ fun LettersScreen(
                             color = CreamBackground
                         )
                         Spacer(Modifier.height(14.dp))
-                        Button(
-                            onClick = { onOpenLetter(featured.id) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = GoldPrimary,
-                                contentColor = DarkGreen
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Text("أبدأ القراءة", fontWeight = FontWeight.ExtraBold)
+                            Button(
+                                onClick = { onOpenLetter(featured.id) },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = GoldPrimary,
+                                    contentColor = DarkGreen
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.weight(1.3f)
+                            ) {
+                                Text("أبدأ القراءة", fontWeight = FontWeight.ExtraBold)
+                            }
+                            androidx.compose.material3.OutlinedButton(
+                                onClick = { featuredOffset += 1 + kotlin.random.Random(System.nanoTime()).nextInt(maxOf(1, letters.size - 1)) },
+                                border = BorderStroke(1.dp, GoldPrimary),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text("رسالة أخرى", color = GoldPrimary, fontWeight = FontWeight.Bold)
+                            }
                         }
                     }
                 }

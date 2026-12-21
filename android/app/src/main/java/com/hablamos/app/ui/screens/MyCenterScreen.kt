@@ -67,6 +67,7 @@ fun MyCenterScreen(
     savedVocab: List<VocabWordEntity>,
     bookmarkedLessons: List<GrammarLessonEntity>,
     onBackHome: () -> Unit,
+    onUpdateUserName: (String) -> Unit,
     onAddStudyMinutes: (Int) -> Unit,
     onSpeak: (String, Float) -> Unit,
     onOpenLesson: (String) -> Unit,
@@ -74,6 +75,8 @@ fun MyCenterScreen(
     onResetProgress: () -> Unit
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
+    var showNameDialog by remember { mutableStateOf(false) }
+    var nameDraft by remember(progress.userName) { mutableStateOf(progress.userName) }
     val goalRatio = if (progress.dailyGoalMinutes <= 0) 0f else
         (progress.dailyCompletedMinutes.toFloat() / progress.dailyGoalMinutes.toFloat()).coerceIn(0f, 1f)
 
@@ -118,10 +121,11 @@ fun MyCenterScreen(
                                     text = "مركزي · ${progress.userName}",
                                     style = MaterialTheme.typography.titleLarge,
                                     color = Color.White,
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.clickable { showNameDialog = true }
                                 )
                                 Text(
-                                    text = "تقدمك محفوظ محلياً 100% دون إنترنت",
+                                    text = "اضغط على الاسم للتعديل · تقدمك محفوظ محلياً",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = CreamBackground.copy(alpha = 0.85f)
                                 )
@@ -345,11 +349,37 @@ fun MyCenterScreen(
         item { Spacer(Modifier.height(14.dp)) }
     }
 
+    if (showNameDialog) {
+        AlertDialog(
+            onDismissRequest = { showNameDialog = false },
+            title = { Text("تعديل اسمك", color = DarkGreen, fontWeight = FontWeight.Bold) },
+            text = {
+                androidx.compose.material3.OutlinedTextField(
+                    value = nameDraft,
+                    onValueChange = { nameDraft = it },
+                    singleLine = true,
+                    placeholder = { Text("أدخل اسمك...") }
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onUpdateUserName(nameDraft)
+                        showNameDialog = false
+                    }
+                ) { Text("حفظ", color = DarkGreen, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNameDialog = false }) { Text("إلغاء") }
+            }
+        )
+    }
+
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
             title = { Text("إعادة ضبط التقدم") },
-            text = { Text("هل تريد إعادة التقدم إلى القيم الابتدائية (355 XP، 4 أيام متواصلة، 24 مفردة متعلمة) وحذف المفردات المحفوظة؟") },
+            text = { Text("هل تريد تصفير جميع النقاط (0 XP) والأيام المتواصلة (0) والمفردات المتعلمة والمحفوظة؟") },
             confirmButton = {
                 TextButton(
                     onClick = {

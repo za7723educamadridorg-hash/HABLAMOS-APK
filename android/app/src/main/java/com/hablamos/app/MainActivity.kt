@@ -156,6 +156,11 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val selectedLessonDetail by viewModel.selectedLessonDetail.collectAsState()
     val activeQuizSession by viewModel.activeQuizSession.collectAsState()
     val trainerMessages by viewModel.trainerMessages.collectAsState()
+    val isOnline by viewModel.isOnline.collectAsState()
+
+    val dayIndex = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR) }
+    val featuredLetterToday = if (letters.isEmpty()) null else letters[dayIndex % letters.size]
+    val wordOfDayToday = if (vocabWords.isEmpty()) null else vocabWords[dayIndex % vocabWords.size]
 
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -255,7 +260,8 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             composable("home") {
                 HomeScreen(
                     progress = progress,
-                    featuredLetter = letters.firstOrNull(),
+                    featuredLetter = featuredLetterToday,
+                    wordOfDay = wordOfDayToday,
                     onOpenPacks = { navigateTop("packs") },
                     onOpenLibrary = { navigateTop("library") },
                     onOpenSavedVocab = { navController.navigate("vocab_saved") },
@@ -265,7 +271,8 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     onOpenGrammar = { navigateTop("grammar") },
                     onOpenVocab = { navigateTop("vocabulary") },
                     onOpenTrainer = { navigateTop("trainer") },
-                    onOpenMyCenter = { navigateTop("mycenter") }
+                    onOpenMyCenter = { navigateTop("mycenter") },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) }
                 )
             }
 
@@ -304,6 +311,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     savedVocab = savedVocab,
                     bookmarkedLessons = bookmarkedLessons,
                     onBackHome = { navigateTop("home") },
+                    onUpdateUserName = { viewModel.updateUserName(it) },
                     onAddStudyMinutes = { viewModel.logStudyMinutes(it) },
                     onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
                     onOpenLesson = { id -> navController.navigate("lesson_detail/$id") },
@@ -434,8 +442,10 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
 
             composable("trainer") {
                 TrainerScreen(
+                    isOnline = isOnline,
                     progress = progress,
                     messages = trainerMessages,
+                    onRetryConnection = { viewModel.checkConnectivityNow() },
                     onSendPrompt = { mode, level, loc, text ->
                         viewModel.sendTrainerPrompt(mode, level, loc, text)
                     },
@@ -449,7 +459,10 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                         navController.navigate("quiz")
                     },
                     onOpenSavedVocab = { navController.navigate("vocab_saved") },
-                    onOpenMyCenter = { navigateTop("mycenter") }
+                    onOpenMyCenter = { navigateTop("mycenter") },
+                    onOpenGrammar = { navigateTop("grammar") },
+                    onOpenVocab = { navigateTop("vocabulary") },
+                    onOpenSentences = { navigateTop("sentences") }
                 )
             }
 
@@ -466,12 +479,30 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     }
 
     if (showInboxDialog) {
+        val dynamicMsgs = buildList {
+            if (featuredLetterToday != null) {
+                add(
+                    Triple(
+                        "رسالة اليوم (${featuredLetterToday.level})",
+                        "${featuredLetterToday.senderName} · ${featuredLetterToday.city}",
+                        featuredLetterToday.titleAr
+                    )
+                )
+            }
+            add(
+                Triple(
+                    "ملخص تقدمك الحالي",
+                    "إحصاءاتك المحلية",
+                    "لديك ${progress.totalXp} XP، و${progress.completedLessons}/${progress.totalLessons} درس قواعد مكتمل، و${progress.savedVocabCount} مفردة محفوظة."
+                )
+            )
+        }
         AlertDialog(
             onDismissRequest = { showInboxDialog = false },
-            title = { Text("البريد المحلي · الرسائل", color = DarkGreen, fontWeight = FontWeight.Bold) },
+            title = { Text("البريد · رسائل اليوم", color = DarkGreen, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    viewModel.inboxMessages.forEach { msg ->
+                    dynamicMsgs.forEach { (title, sub, body) ->
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = CreamBackground,
@@ -479,10 +510,10 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
-                                Text(msg.titleAr, fontWeight = FontWeight.Bold, color = DarkGreen)
-                                Text("${msg.sender} · ${msg.dateLabel}", style = MaterialTheme.typography.labelMedium, color = GoldDark)
+                                Text(title, fontWeight = FontWeight.Bold, color = DarkGreen)
+                                Text(sub, style = MaterialTheme.typography.labelMedium, color = GoldDark)
                                 Spacer(Modifier.height(4.dp))
-                                Text(msg.bodyAr, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                                Text(body, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                             }
                         }
                     }
@@ -495,7 +526,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                 }) { Text("فتح قسم الرسائل", color = DarkGreen, fontWeight = FontWeight.Bold) }
             },
             dismissButton = {
-                TextButton(onClick = { showSettingsDialog = false; showInboxDialog = false }) { Text("إغلاق") }
+                TextButton(onClick = { showInboxDialog = false }) { Text("إغلاق") }
             }
         )
     }
@@ -593,7 +624,7 @@ private fun HablamosTopBar(
                 )
             }
 
-            // Left side in RTL: Profile Zakaria Z + Mail + Share + Settings
+            // Left side in RTL: Dynamic user profile + Mail + Share + Settings
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -615,7 +646,7 @@ private fun HablamosTopBar(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = userName.firstOrNull()?.uppercase() ?: "Z",
+                                text = userName.firstOrNull()?.uppercase() ?: "ط",
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp
@@ -623,11 +654,12 @@ private fun HablamosTopBar(
                         }
                         Spacer(Modifier.width(4.dp))
                         Text(
-                            text = userName,
+                            text = userName.substringBefore(" "),
                             style = MaterialTheme.typography.labelMedium,
                             color = DarkGreen,
                             fontWeight = FontWeight.Bold,
-                            maxLines = 1
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }

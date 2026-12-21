@@ -69,6 +69,7 @@ import com.hablamos.app.ui.theme.TextSecondary
 fun HomeScreen(
     progress: ProgressSnapshot,
     featuredLetter: LetterItem?,
+    wordOfDay: com.hablamos.app.database.VocabWordEntity?,
     onOpenPacks: () -> Unit,
     onOpenLibrary: () -> Unit,
     onOpenSavedVocab: () -> Unit,
@@ -78,9 +79,11 @@ fun HomeScreen(
     onOpenGrammar: () -> Unit,
     onOpenVocab: () -> Unit,
     onOpenTrainer: () -> Unit,
-    onOpenMyCenter: () -> Unit
+    onOpenMyCenter: () -> Unit,
+    onSpeak: (String, Float) -> Unit
 ) {
-    val firstName = progress.userName.substringBefore(" ").ifBlank { "Zakaria" }
+    val isDefaultName = progress.userName.isBlank() || progress.userName == "طالب الأكاديمية"
+    val greetingTitle = if (isDefaultName) "¡Bienvenido a la Excelencia!" else "Hola, ${progress.userName.substringBefore(" ")}!"
     val goalRatio = if (progress.dailyGoalMinutes <= 0) 0f else
         (progress.dailyCompletedMinutes.toFloat() / progress.dailyGoalMinutes.toFloat()).coerceIn(0f, 1f)
 
@@ -91,7 +94,7 @@ fun HomeScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // 1. Profile Hero Card: Hola, Zakaria!
+        // 1. Dynamic Profile Hero Card (Real data from Room)
         item {
             Card(
                 shape = RoundedCornerShape(22.dp),
@@ -117,7 +120,7 @@ fun HomeScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Hola, $firstName!",
+                                text = greetingTitle,
                                 style = MaterialTheme.typography.headlineLarge,
                                 color = GoldPrimary,
                                 fontWeight = FontWeight.ExtraBold
@@ -134,7 +137,6 @@ fun HomeScreen(
 
                     Spacer(Modifier.height(14.dp))
 
-                    // Stats mini row
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -170,6 +172,72 @@ fun HomeScreen(
                         color = GoldPrimary,
                         trackColor = Color.White.copy(alpha = 0.16f)
                     )
+                }
+            }
+        }
+
+        // Dynamic Palabra del Día card (rotated by calendar day)
+        if (wordOfDay != null) {
+            item {
+                Card(
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.6f)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onSpeak(wordOfDay.spanish, 0.9f) }
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "PALABRA DEL DÍA · كلمة اليوم",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = GoldDark,
+                                fontWeight = FontWeight.Bold
+                            )
+                            CefrBadge(level = wordOfDay.level)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = wordOfDay.spanish,
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = DarkGreen,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        if (wordOfDay.phonetic.isNotBlank()) {
+                            Text(
+                                text = "/${wordOfDay.phonetic}/",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = TextSecondary
+                            )
+                        }
+                        Text(
+                            text = wordOfDay.arabic,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = DarkGreen,
+                            fontWeight = FontWeight.Bold
+                        )
+                        if (wordOfDay.exampleEs.isNotBlank()) {
+                            Spacer(Modifier.height(8.dp))
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = CreamSurfaceMuted,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(10.dp)) {
+                                    Text(wordOfDay.exampleEs, style = MaterialTheme.typography.bodyMedium, color = DarkGreen, fontWeight = FontWeight.SemiBold)
+                                    if (wordOfDay.exampleAr.isNotBlank()) {
+                                        Text(wordOfDay.exampleAr, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }

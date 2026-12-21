@@ -176,10 +176,10 @@ data class LevelProgress(
 }
 
 data class ProgressSnapshot(
-    val userName: String = "Zakaria Z",
-    val totalXp: Int = 355,
-    val streakDays: Int = 4,
-    val learnedWordsCount: Int = 24,
+    val userName: String = "طالب الأكاديمية",
+    val totalXp: Int = 0,
+    val streakDays: Int = 0,
+    val learnedWordsCount: Int = 0,
     val dailyGoalMinutes: Int = 15,
     val dailyCompletedMinutes: Int = 0,
     val trainerSecondsToday: Int = 0,
@@ -204,6 +204,9 @@ data class TrainerMessage(
     val isTutor: Boolean,
     val textEs: String,
     val textAr: String,
+    val correctedEs: String = "",
+    val ruleTitleAr: String = "",
+    val hasError: Boolean = false,
     val timestampLabel: String = "الآن"
 )
 

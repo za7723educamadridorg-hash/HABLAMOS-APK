@@ -126,10 +126,10 @@ data class SavedSentenceEntity(
 @Entity(tableName = "user_stats")
 data class UserStatsEntity(
     @PrimaryKey val id: Int = 1,
-    val userName: String = "Zakaria Z",
-    val totalXp: Int = 355,
-    val streakDays: Int = 4,
-    val learnedWordsCount: Int = 24,
+    val userName: String = "طالب الأكاديمية",
+    val totalXp: Int = 0,
+    val streakDays: Int = 0,
+    val learnedWordsCount: Int = 0,
     val dailyGoalMinutes: Int = 15,
     val dailyCompletedMinutes: Int = 0,
     val trainerSecondsToday: Int = 0,

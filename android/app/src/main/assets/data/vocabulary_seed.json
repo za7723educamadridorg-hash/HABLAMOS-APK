@@ -1,1 +1,1182 @@
-[{"id":"gr-01","spanish":"Buenos días","arabic":"صباح الخير","phonetic":"BWEH-nos DEE-ahs","category":"greetings","categoryAr":"التحيات والتعارف","level":"A1","exampleEs":"¡Buenos días! ¿Cómo amaneció hoy?","exampleAr":"صباح الخير! كيف أصبحت اليوم؟","quizQuestionAr":"ما هي التحية الإسبانية الرسمية المستعملة في الصباح؟","quizOptions":["Buenas tardes","Buenos días","Buenas noches","Hasta luego"],"quizCorrectIndex":1,"quizHintAr":"تستعمل قبل منتصف النهار."},{"id":"gr-02","spanish":"Mucho gusto","arabic":"تشرفت بمعرفتك / سررت بلقائك","phonetic":"MOO-choh GOOS-toh","category":"greetings","categoryAr":"التحيات والتعارف","level":"A1","exampleEs":"Mucho gusto, me llamo Carlos y soy de Madrid.","exampleAr":"تشرفت بمعرفتك، اسمي كارلوس وأنا من مدريد.","quizQuestionAr":"ما هي العبارة المهذبة للرد عند التعرف على شخص لأول مرة؟","quizOptions":["De nada","Mucho gusto","Por favor","Disculpe"],"quizCorrectIndex":1,"quizHintAr":"تعني حرفياً: سرور كبير."},{"id":"gr-03","spanish":"¿Cómo le va?","arabic":"كيف تسير أمورك؟ (صيغة احترام مهذبة)","phonetic":"KOH-moh leh VAH","category":"greetings","categoryAr":"التحيات والتعارف","level":"A2","exampleEs":"Hola don Fernando, ¿cómo le va en su nuevo proyecto?","exampleAr":"أهلاً سيد فرناندو، كيف تسير أمورك في مشروعك الجديد؟","quizQuestionAr":"كيف تسأل شخصاً باحترام رسمي عن أحواله؟","quizOptions":["¿Qué pasa?","¿Cómo le va?","Hasta mañana","Buen provecho"],"quizCorrectIndex":1,"quizHintAr":"تستخدم ضمير الاحترام le."},{"id":"gr-04","spanish":"Es un placer","arabic":"إنه لمن دواعي سروري","phonetic":"es oon plah-SEHR","category":"greetings","categoryAr":"التحيات والتعارف","level":"B1","exampleEs":"Es un verdadero placer colaborar con su distinguido equipo.","exampleAr":"إنه لمن دواعي سروري الحقيقي التعاون مع فريقكم الموقر.","quizQuestionAr":"أي من التعبيرات التالية يعبر عن التقدير والامتنان المهني؟","quizOptions":["Es un placer","No pasa nada","Tal vez","Ojalá"],"quizCorrectIndex":0,"quizHintAr":"كلمة placer تعني السرور والبهجة."},{"id":"gr-05","spanish":"Que tenga un buen día","arabic":"أتمنى لك يوماً طيباً وموفقاً","phonetic":"keh TEHN-gah oon bwehn DEE-ah","category":"greetings","categoryAr":"التحيات والتعارف","level":"A2","exampleEs":"Gracias por su atención, ¡que tenga un excelente día!","exampleAr":"شكراً على حسن اهتمامك، أتمنى لك يوماً رائعاً!","quizQuestionAr":"صيغة تمني يوم سعيد بصيغة احترام رسمي:","quizOptions":["Que duermas bien","Que tenga un buen día","De nada","Bienvenido"],"quizCorrectIndex":1,"quizHintAr":"تبدأ بـ Que tenga."},{"id":"ev-01","spanish":"Rutina","arabic":"الروتين اليومي / العادة المتكررة","phonetic":"roo-TEE-nah","category":"everyday","categoryAr":"الحياة اليومية","level":"A2","exampleEs":"Tener una rutina matutina saludable me ayuda a concentrarme.","exampleAr":"امتلاك روتين صباحي صحي يساعدني على التركيز.","quizQuestionAr":"ما معنى كلمة Rutina بالإسبانية؟","quizOptions":["وجبة غداء","روتين يومي","رياضة مسائية","عطلة نهاية الأسبوع"],"quizCorrectIndex":1,"quizHintAr":"تعني الأنشطة المنظمة اليومية."},{"id":"ev-02","spanish":"Despertarse","arabic":"الاستيقاظ من النوم","phonetic":"des-pehr-TAHR-seh","category":"everyday","categoryAr":"الحياة اليومية","level":"A1","exampleEs":"Suelo despertarme a las siete de la mañana para estudiar.","exampleAr":"أعتاد الاستيقاظ في السابعة صباحاً من أجل الدراسة.","quizQuestionAr":"الفعل الإسباني الذي يعني \"أن يستيقظ\":","quizOptions":["Acostarse","Despertarse","Dormir","Cenar"],"quizCorrectIndex":1,"quizHintAr":"عكس فعل النوم."},{"id":"ev-03","spanish":"Aprovechar","arabic":"استغلال الوقت / الاستفادة القصوى","phonetic":"ah-pro-veh-CHAHR","category":"everyday","categoryAr":"الحياة اليومية","level":"B1","exampleEs":"Debemos aprovechar el tiempo libre para practicar español.","exampleAr":"علينا استغلال وقت الفراغ لممارسة اللغة الإسبانية.","quizQuestionAr":"ماذا يعني الفعل \"Aprovechar\"؟","quizOptions":["إضاعة الوقت","استغلال والاستفادة من الفرصة","النوم متأخراً","نسيان الموعد"],"quizCorrectIndex":1,"quizHintAr":"يرتبط بعبارة Aprovecha el día (انتهز اليوم)."},{"id":"ev-04","spanish":"Cita previa","arabic":"موعد مسبق / حجز مسبق","phonetic":"SEE-tah PREH-vyah","category":"everyday","categoryAr":"الحياة اليومية","level":"B1","exampleEs":"Es obligatorio solicitar cita previa para renovar el documento.","exampleAr":"من الضروري طلب موعد مسبق لتجديد الوثيقة.","quizQuestionAr":"ماذا يسمى الموعد المحجوز مسبقاً في الدوائر الرسمية والعيادات؟","quizOptions":["Cita previa","Tiempo libre","Día festivo","Hora punta"],"quizCorrectIndex":0,"quizHintAr":"كلمة Cita تعني موعد و Previa تعني مسبقة."},{"id":"ev-05","spanish":"Puntualidad","arabic":"الانضباط والالتزام بالمواعيد بدقة","phonetic":"poon-twah-lee-DAHD","category":"everyday","categoryAr":"الحياة اليومية","level":"B2","exampleEs":"La puntualidad es una muestra fundamental de respeto profesional.","exampleAr":"الالتزام الدقيق بالمواعيد هو دليل جوهري على الاحترام المهني.","quizQuestionAr":"الاسم الذي يدل على الدقة في الحضور في الوقت المحدد:","quizOptions":["Puntualidad","Paciencia","Generosidad","Sinceridad"],"quizCorrectIndex":0,"quizHintAr":"مشتقة من Punto (نقطة/لحظة)."},{"id":"fd-01","spanish":"Desayuno","arabic":"وجبة الإفطار الصباحي","phonetic":"deh-sah-YOO-noh","category":"food","categoryAr":"الطعام والمشروبات","level":"A1","exampleEs":"El desayuno mediterráneo incluye aceite de oliva y tostadas.","exampleAr":"يتضمن إفطار البحر الأبيض المتوسط زيت الزيتون وخبز التوست المحمص.","quizQuestionAr":"الوجبة الصباحية الأولى تسمى في الإسبانية:","quizOptions":["Almuerzo","Desayuno","Cena","Merienda"],"quizCorrectIndex":1,"quizHintAr":"الكلمة تعني كسر الصيام الصباحي."},{"id":"fd-02","spanish":"Casero","arabic":"منزلي الصنع / طبيعي وغير مصنّع","phonetic":"kah-SEH-roh","category":"food","categoryAr":"الطعام والمشروبات","level":"A2","exampleEs":"Preferimos comer comida casera porque es más sana y fresca.","exampleAr":"نفضل تناول الطعام المنزلي لأنه أكثر صحة وطزاجة.","quizQuestionAr":"الصفة التي تعني \"طعام معد في البيت (Home-made)\":","quizOptions":["Rápido","Casero","Caro","Picante"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من Casa (البيت)."},{"id":"fd-03","spanish":"Ingredientes","arabic":"المكونات والمقادير الغذائية","phonetic":"een-greh-DYEN-tehs","category":"food","categoryAr":"الطعام والمشروبات","level":"A2","exampleEs":"Esta receta requiere ingredientes totalmente naturales.","exampleAr":"تتطلب هذه الوصفة مكونات طبيعية بالكامل.","quizQuestionAr":"المكونات المستخدمة في إعداد طبق تسمى:","quizOptions":["Ingredientes","Platos","Cubiertos","Precios"],"quizCorrectIndex":0,"quizHintAr":"تطابق الكلمة الإنجليزية تقريباً."},{"id":"fd-04","spanish":"Exquisito","arabic":"شهي ولذيذ للغاية / رفيع المذاق","phonetic":"eks-kee-ZEE-toh","category":"food","categoryAr":"الطعام والمشروبات","level":"B1","exampleEs":"El postre tradicional estaba verdaderamente exquisito.","exampleAr":"كانت الحلوى التقليدية لذيذة للغاية وفاخرة المذاق.","quizQuestionAr":"كلمة راقية لوصف طعام ذي طعم استثنائي ورائع:","quizOptions":["Exquisito","Amargo","Soso","Seco"],"quizCorrectIndex":0,"quizHintAr":"تعني Delicioso بمستوى فصيح وأرقى."},{"id":"fd-05","spanish":"Nutritivo","arabic":"مغذٍ وغني بالعناصر الصحية","phonetic":"noo-tree-TEE-voh","category":"food","categoryAr":"الطعام والمشروبات","level":"B1","exampleEs":"Las lentejas y las verduras forman un plato muy nutritivo.","exampleAr":"العدس والخضار يشكلان طبقاً مغذياً ومفيداً جداً.","quizQuestionAr":"طعام يحتوي على فيتامينات ومعادن مفيدة يوصف بأنه:","quizOptions":["Grasoso","Nutritivo","Pesado","Picante"],"quizCorrectIndex":1,"quizHintAr":"ترتبط بالتغذية (Nutrición)."},{"id":"res-01","spanish":"La cuenta","arabic":"فاتورة الحساب في المطعم","phonetic":"lah KWEHN-tah","category":"restaurant","categoryAr":"المطعم والمقاهي","level":"A1","exampleEs":"Camarero, ¿nos puede traer la cuenta, por favor?","exampleAr":"أيها النادل، هل بإمكانك إحضار الفاتورة لنا لو سمحت؟","quizQuestionAr":"ماذا تطلب عند الانتهاء من تناول الطعام وتريد الدفع؟","quizOptions":["La carta","La cuenta","El postre","La mesa"],"quizCorrectIndex":1,"quizHintAr":"حساب ما تم تناوله."},{"id":"res-02","spanish":"Recomendar","arabic":"أن يقترح / يوصي بطبق معين","phonetic":"reh-ko-men-DAHR","category":"restaurant","categoryAr":"المطعم والمقاهي","level":"A2","exampleEs":"¿Qué plato típico de la región me puede recomendar?","exampleAr":"ما هو الطبق التقليدي لهذه المنطقة الذي يمكنك أن توصيني به؟","quizQuestionAr":"الفعل الذي تستخدمه لطلب نصيحة النادل حول أفضل الأطباق:","quizOptions":["Cocinar","Recomendar","Pagar","Limpiar"],"quizCorrectIndex":1,"quizHintAr":"مشابه لفعل Recommend."},{"id":"res-03","spanish":"Sin gluten","arabic":"خالٍ من الغلوتين (لمرضى حساسية القمح)","phonetic":"seen GLOO-tehn","category":"restaurant","categoryAr":"المطعم والمقاهي","level":"A2","exampleEs":"¿Disponen de opciones de pan y pasta sin gluten?","exampleAr":"هل تتوفر لديكم خيارات خبز ومعكرونة خالية من الغلوتين؟","quizQuestionAr":"كيف تطلب طعاماً مناسباً لحساسية القمح؟","quizOptions":["Con sal","Sin gluten","Bien cocido","Picante"],"quizCorrectIndex":1,"quizHintAr":"Sin تعني \"بدون\"."},{"id":"res-04","spanish":"Propina","arabic":"الإكرامية / البقشيش للنادل","phonetic":"pro-PEE-nah","category":"restaurant","categoryAr":"المطعم والمقاهي","level":"B1","exampleEs":"El servicio fue impecable, así que dejamos una buena propina.","exampleAr":"كانت الخدمة متقنة بلا عيب، لذلك تركنا إكرامية جيدة.","quizQuestionAr":"المبلغ الإضافي الاختياري الذي يُترك تقديراً للخدمة الجيدة:","quizOptions":["Impuesto","Propina","Descuento","Multa"],"quizCorrectIndex":1,"quizHintAr":"تسمى Propina في العالم الناطق بالإسبانية."},{"id":"ht-01","spanish":"Reserva","arabic":"حجز فندقي مؤكد","phonetic":"reh-SEHR-vah","category":"hotel","categoryAr":"الفندق والإقامة","level":"A1","exampleEs":"Tengo una reserva confirmada para dos noches a nombre de Omar.","exampleAr":"لدي حجز مؤكد لمدة ليلتين باسم عمر.","quizQuestionAr":"الكلمة التي تدل على حجز الغرفة قبل الوصول:","quizOptions":["Factura","Reserva","Maleta","Llave"],"quizCorrectIndex":1,"quizHintAr":"فعلها Reservar."},{"id":"ht-02","spanish":"Habitación individual","arabic":"غرفة فندقية لشخص واحد (مفردة)","phonetic":"ah-bee-tah-SYOHN een-dee-vee-DWAHL","category":"hotel","categoryAr":"الفندق والإقامة","level":"A2","exampleEs":"Quisiera reservar una habitación individual con baño privado.","exampleAr":"أود حجز غرفة مفردة مزودة بحمام خاص.","quizQuestionAr":"غرفة فندقية مخصصة لشخص واحد تسمى:","quizOptions":["Habitación doble","Habitación individual","Suite nupcial","Sala de estar"],"quizCorrectIndex":1,"quizHintAr":"Individual تعني فردي."},{"id":"ht-03","spanish":"Recepción","arabic":"مكتب الاستقبال وخدمة النزلاء بالفندق","phonetic":"reh-thehp-SYOHN","category":"hotel","categoryAr":"الفندق والإقامة","level":"A1","exampleEs":"La recepción del hotel está abierta las veinticuatro horas.","exampleAr":"مكتب استقبال الفندق مفتوح على مدار أربع وعشرين ساعة.","quizQuestionAr":"المكان الذي تسجل فيه وصولك وتتسلم مفتاح غرفتك:","quizOptions":["El gimnasio","La recepción","El balcón","La piscina"],"quizCorrectIndex":1,"quizHintAr":"حيث يقف موظف الاستقبال."},{"id":"ht-04","spanish":"Desocupar la habitación","arabic":"تسجيل المغادرة وتسليم الغرفة (Check-out)","phonetic":"des-oh-koo-PAHR lah ah-bee-tah-SYOHN","category":"hotel","categoryAr":"الفندق والإقامة","level":"B1","exampleEs":"Debemos desocupar la habitación antes de las doce del mediodía.","exampleAr":"يجب علينا تسليم الغرفة ومغادرتها قبل الساعة الثانية عشرة ظهراً.","quizQuestionAr":"العبارة الإسبانية الرسمية المقابلة لـ Check-out:","quizOptions":["Reservar la habitación","Desocupar la habitación","Pintar la habitación","Cerrar la ventana"],"quizCorrectIndex":1,"quizHintAr":"تعني جعل الغرفة غير مشغولة."},{"id":"sh-01","spanish":"Probador","arabic":"غرفة قياس وتجربة الملابس","phonetic":"pro-bah-DOR","category":"shopping","categoryAr":"التسوق والمتاجر","level":"A2","exampleEs":"¿Dónde están los probadores para medirme esta chaqueta?","exampleAr":"أين غرف القياس لأجرب قياس هذه السترة؟","quizQuestionAr":"المكان المخصص لقياس الملابس في المتجر:","quizOptions":["El probador","La caja","El escaparate","El pasillo"],"quizCorrectIndex":0,"quizHintAr":"مشتقة من الفعل Probar (أن يجرب)."},{"id":"sh-02","spanish":"Talla","arabic":"مقاس الملابس والأحذية","phonetic":"TAH-yah","category":"shopping","categoryAr":"التسوق والمتاجر","level":"A1","exampleEs":"¿Tiene este pantalón en una talla más grande?","exampleAr":"هل يتوفر هذا السروال بمقاس أكبر؟","quizQuestionAr":"الكلمة التي تدل على حجم ومقاس الثياب:","quizOptions":["Color","Talla","Precio","Bolsa"],"quizCorrectIndex":1,"quizHintAr":"تطابق Size بالإنجليزية."},{"id":"sh-03","spanish":"Descuento","arabic":"تخفيض في السعر / خصم تجاري","phonetic":"des-KWEHN-toh","category":"shopping","categoryAr":"التسوق والمتاجر","level":"A2","exampleEs":"Hay un veinte por ciento de descuento en artículos de temporada.","exampleAr":"هناك خصم بنسبة عشرين بالمائة على سلع هذا الموسم.","quizQuestionAr":"التخفيض المالي على السعر يسمى:","quizOptions":["Aumento","Descuento","Impuesto","Alquiler"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من Contar مع بادئة des-."},{"id":"sh-04","spanish":"Ticket de compra","arabic":"إيصال الشراء ووصل الدفع الرسمي","phonetic":"TEE-keht deh KOHM-prah","category":"shopping","categoryAr":"التسوق والمتاجر","level":"A2","exampleEs":"Guarde el ticket de compra por si necesita hacer una devolución.","exampleAr":"احتفظ بإيصال الشراء تحسباً إن احتجت لإرجاع أو استبدال السلعة.","quizQuestionAr":"الورقة التي يقدمها البائع وتثبت الدفع لاسترجاع البضاعة:","quizOptions":["Tarjeta","Ticket de compra","Moneda","Folleto"],"quizCorrectIndex":1,"quizHintAr":"وصل الشراء."},{"id":"tr-01","spanish":"Tarjeta de embarque","arabic":"بطاقة صعود الطائرة","phonetic":"tar-HEH-tah deh em-BAHR-keh","category":"travel","categoryAr":"السفر والمطارات","level":"A2","exampleEs":"Presente su pasaporte y la tarjeta de embarque en la puerta.","exampleAr":"أبرز جواز سفرك وبطاقة صعود الطائرة عند بوابة المغادرة.","quizQuestionAr":"الوثيقة الضرورية للمرور عبر بوابة الطائرة:","quizOptions":["Tarjeta de embarque","Tarjeta de crédito","Permiso de conducir","Tarjeta postal"],"quizCorrectIndex":0,"quizHintAr":"Embarque تعني الصعود على متن وسيلة السفر."},{"id":"tr-02","spanish":"Equipaje de mano","arabic":"حقيبة اليد المسموح بحملها في المقصورة","phonetic":"eh-kee-PAH-heh deh MAH-noh","category":"travel","categoryAr":"السفر والمطارات","level":"A2","exampleEs":"El equipaje de mano no debe superar los diez kilogramos de peso.","exampleAr":"يجب ألا تتجاوز حقيبة اليد عشرة كيلوغرامات في الوزن.","quizQuestionAr":"الحقيبة التي يصعد بها الراكب إلى داخل الطائرة تسمى:","quizOptions":["Equipaje facturado","Equipaje de mano","Bolsa de basura","Caja fuerte"],"quizCorrectIndex":1,"quizHintAr":"Mano تعني اليد."},{"id":"tr-03","spanish":"Escala","arabic":"محطة توقف مؤقت (ترانزيت في الرحلة)","phonetic":"es-KAH-lah","category":"travel","categoryAr":"السفر والمطارات","level":"B1","exampleEs":"Nuestro vuelo tiene una escala de dos horas en Barcelona.","exampleAr":"رحلتنا الجوية تتضمن توقفاً مؤقتاً لمدة ساعتين في برشلونة.","quizQuestionAr":"التوقف المؤقت بين محطتين في رحلة الطيران يسمى:","quizOptions":["Aterrizaje","Escala","Despegue","Retraso"],"quizCorrectIndex":1,"quizHintAr":"مطابقة لمفهوم Layover."},{"id":"tr-04","spanish":"Aduana","arabic":"الجمارك ونقطة التفتيش الحدودية","phonetic":"ah-DWAH-nah","category":"travel","categoryAr":"السفر والمطارات","level":"B2","exampleEs":"Debe declarar las mercancías comerciales al pasar por la aduana.","exampleAr":"يتعين عليك الإفصاح عن البضائع التجارية عند المرور عبر الجمارك.","quizQuestionAr":"جهة التفتيش عن السلع والرسوم في المطار والموانئ:","quizOptions":["La aduana","La farmacia","La cafetería","La biblioteca"],"quizCorrectIndex":0,"quizHintAr":"كلمة ذات أصل عربي دخلت الإسبانية (الديوان)."},{"id":"tp-01","spanish":"Transbordo","arabic":"تبديل خط المترو أو الحافلة (تحويل مسار)","phonetic":"trans-BOR-doh","category":"transport","categoryAr":"المواصلات والتنقل","level":"A2","exampleEs":"Tienes que hacer transbordo en la línea azul para llegar al centro.","exampleAr":"عليك إجراء تبديل إلى الخط الأزرق للوصول إلى مركز المدينة.","quizQuestionAr":"تغيير الخط من قطار إلى قطار آخر يسمى:","quizOptions":["Aparcamiento","Transbordo","Conducción","Paso de peatones"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من Bordo (الركوب والتحويل)."},{"id":"tp-02","spanish":"Bono de transporte","arabic":"بطاقة اشتراك المواصلات المتعددة الرحلات","phonetic":"BOH-noh deh trans-POR-teh","category":"transport","categoryAr":"المواصلات والتنقل","level":"A2","exampleEs":"Comprar un bono de diez viajes resulta mucho más económico.","exampleAr":"شراء بطاقة اشتراك لعشر رحلات يعد أكثر توفيراً واقتصاداً.","quizQuestionAr":"بطاقة الشحن أو الاشتراك لركوب المترو والحافلات:","quizOptions":["Bono de transporte","Multa de tráfico","Licencia de taxi","Semáforo"],"quizCorrectIndex":0,"quizHintAr":"كلمة Bono تعني قسيمة أو اشتراك."},{"id":"tp-03","spanish":"Parada de autobús","arabic":"موقف الحافلات","phonetic":"pah-RAH-dah deh ow-toh-BOOS","category":"transport","categoryAr":"المواصلات والتنقل","level":"A1","exampleEs":"Espérame en la parada de autobús que está frente a la biblioteca.","exampleAr":"انتظرني في موقف الحافلات المقابل للمكتبة العامة.","quizQuestionAr":"المكان المحدد لانتظار قدوم الحافلة:","quizOptions":["Parada de autobús","Pista de carreras","Gasolinera","Taller mecánico"],"quizCorrectIndex":0,"quizHintAr":"Parada مشتقة من فعل Parar (توقف)."},{"id":"hm-01","spanish":"Alquiler","arabic":"الإيجار / قيمة إيجار السكن","phonetic":"ahl-kee-LEHR","category":"home","categoryAr":"المنزل والسكن","level":"A2","exampleEs":"El contrato de alquiler incluye los gastos de comunidad y agua.","exampleAr":"يتضمن عقد الإيجار تكاليف الخدمات المشتركة واستهلاك المياه.","quizQuestionAr":"المبلغ الشهري المدفوع مقابل السكن في شقة غير مملوكة:","quizOptions":["Venta","Alquiler","Regalo","Hipoteca"],"quizCorrectIndex":1,"quizHintAr":"كلمة إسبانية من أصل أندلسي (الكرى/الإيجار)."},{"id":"hm-02","spanish":"Amueblado","arabic":"مفروش بالكامل ومجهز بالأثاث","phonetic":"ah-mweh-BLAH-doh","category":"home","categoryAr":"المنزل والسكن","level":"B1","exampleEs":"Buscamos un piso amueblado y luminoso cerca de la estación.","exampleAr":"نبحث عن شقة مفروشة ومضيئة بالقرب من المحطة.","quizQuestionAr":"الصفة التي تعني أن الشقة تحتوي على كافة الأثاث اللازم:","quizOptions":["Vacío","Amueblado","Roto","Oscuro"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من Muebles (الأثاث)."},{"id":"hm-03","spanish":"Electrodomésticos","arabic":"الأجهزة الكهربائية المنزلية (ثلاجة، غسالة...)","phonetic":"eh-lek-troh-doh-MEHS-tee-kohs","category":"home","categoryAr":"المنزل والسكن","level":"B2","exampleEs":"La cocina viene equipada con electrodomésticos de bajo consumo.","exampleAr":"المطبخ مجهز بأجهزة كهربائية ذات استهلاك طاقة منخفض.","quizQuestionAr":"الاسم الجامع للغسالة والثلاجة والفرن والميكروويف:","quizOptions":["Muebles","Electrodomésticos","Cuadros","Cortinas"],"quizCorrectIndex":1,"quizHintAr":"مركب من كهرباء (Electro) ومنزل (Doméstico)."},{"id":"fm-01","spanish":"Parientes","arabic":"الأقارب والأرحام","phonetic":"pah-RYEHN-tehs","category":"family","categoryAr":"العائلة والأقارب","level":"A2","exampleEs":"En las fiestas nos reunimos con todos nuestros parientes cercanos.","exampleAr":"في الأعياد نجتمع مع جميع أقاربنا المقربين.","quizQuestionAr":"انتبه للفروق! كلمة Parientes في الإسبانية تعني:","quizOptions":["الوالدان فقط (الأب والأم)","عموم الأقارب","الجيران","الأصدقاء"],"quizCorrectIndex":1,"quizHintAr":"الوالدان هما Padres، بينما Parientes هم الأقارب جميعاً."},{"id":"fm-02","spanish":"Gemelos","arabic":"التوأمان المتطابقان","phonetic":"heh-MEH-lohs","category":"family","categoryAr":"العائلة والأقارب","level":"A2","exampleEs":"Mis sobrinos son gemelos y se parecen muchísimo físicamente.","exampleAr":"أبناء أخي توأمان ويتشابهان كثيراً في الملامح.","quizQuestionAr":"الأخوان المولودان معاً في نفس الوقت يسميان:","quizOptions":["Hermanastros","Gemelos","Primos","Abuelos"],"quizCorrectIndex":1,"quizHintAr":"برج الجوزاء يسمى أيضاً Géminis."},{"id":"fm-03","spanish":"Convivencia","arabic":"التعايش الأسري والانسجام المشترك","phonetic":"kohn-bee-BEHN-syah","category":"family","categoryAr":"العائلة والأقارب","level":"B2","exampleEs":"El diálogo respetuoso es la base de una buena convivencia familiar.","exampleAr":"الحوار القائم على الاحترام هو أساس التعايش الأسري السليم.","quizQuestionAr":"العيش المشترك في سلام وتفاهم يسمى بالإسبانية:","quizOptions":["Discusión","Convivencia","Soledad","Distancia"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من Con (مع) و Vivir (يعيش)."},{"id":"sc-01","spanish":"Matrícula","arabic":"التسجيل الأكاديمي والالتحاق بالدراسة","phonetic":"mah-TREE-koo-lah","category":"school","categoryAr":"الدراسة والتعليم","level":"B1","exampleEs":"El plazo para formalizar la matrícula universitaria concluye el viernes.","exampleAr":"فترة التسجيل الأكاديمي الرسمي في الجامعة تنتهي يوم الجمعة.","quizQuestionAr":"إجراء تسجيل الطالب رسمياً في الدورة أو الجامعة يسمى:","quizOptions":["Graduación","Matrícula","Vacaciones","Examen"],"quizCorrectIndex":1,"quizHintAr":"فعلها Matricularse."},{"id":"sc-02","spanish":"Beca","arabic":"منحة دراسية مالية","phonetic":"BEH-kah","category":"school","categoryAr":"الدراسة والتعليم","level":"B1","exampleEs":"Obtuvo una prestigiosa beca por su excelente rendimiento académico.","exampleAr":"حصل على منحة دراسية مرموقة بفضل تفوقه الأكاديمي الاستثنائي.","quizQuestionAr":"الدعم المالي الممنوح للطلاب المتفوقين لإكمال دراستهم:","quizOptions":["Factura","Beca","Deuda","Salario"],"quizCorrectIndex":1,"quizHintAr":"الطالب الحاصل عليها يسمى Becario."},{"id":"sc-03","spanish":"Asignatura","arabic":"مادة دراسية أو مقرر تعليمي","phonetic":"ah-seeg-nah-TOO-rah","category":"school","categoryAr":"الدراسة والتعليم","level":"A2","exampleEs":"La gramática española es mi asignatura favorita este semestre.","exampleAr":"قواعد اللغة الإسبانية هي مادتي الدراسية المفضلة في هذا الفصل.","quizQuestionAr":"المقرر التعليمي مثل التاريخ أو الرياضيات يسمى:","quizOptions":["Recreo","Asignatura","Pizarra","Cuaderno"],"quizCorrectIndex":1,"quizHintAr":"توازي Subject بالإنجليزية."},{"id":"wk-01","spanish":"Reunión","arabic":"اجتماع عمل رسمي","phonetic":"reh-oo-NYOHN","category":"work","categoryAr":"العمل والمكتب","level":"A2","exampleEs":"Tenemos una reunión de coordinación con la directiva a las diez.","exampleAr":"لدينا اجتماع تنسيقي مع إدارة الشركة في الساعة العاشرة.","quizQuestionAr":"اللقاء المنظم بين زملاء العمل لمناقشة المهام:","quizOptions":["Fiesta","Reunión","Descanso","Paseo"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من الفعل Reunir (يجمع)."},{"id":"wk-02","spanish":"Plazo de entrega","arabic":"الموعد النهائي لتسليم العمل (Deadline)","phonetic":"PLAH-zoh deh en-TREH-gah","category":"work","categoryAr":"العمل والمكتب","level":"B2","exampleEs":"Debemos finalizar el informe antes de que venza el plazo de entrega.","exampleAr":"علينا إنهاء التقرير قبل أن ينقضي الموعد النهائي المحدد للتسليم.","quizQuestionAr":"المصطلح الإسباني المقابل لكلمة Deadline في العمل:","quizOptions":["Plazo de entrega","Hora de entrada","Día libre","Aumento de sueldo"],"quizCorrectIndex":0,"quizHintAr":"Plazo تعني مهلة و Entrega تعني تسليم."},{"id":"wk-03","spanish":"Desempeño","arabic":"الأداء الوظيفي ومستوى الإنجاز","phonetic":"des-em-PEH-nyoh","category":"work","categoryAr":"العمل والمكتب","level":"B2","exampleEs":"La evaluación anual destacó su alto desempeño y dedicación.","exampleAr":"أبرز التقييم السنوي أداءه الوظيفي الرفيع وتفانيه في العمل.","quizQuestionAr":"جودة وطريقة إنجاز المهام في الوظيفة تسمى:","quizOptions":["Desempeño","Despido","Huelga","Queja"],"quizCorrectIndex":0,"quizHintAr":"توازي Performance بالإنجليزية."},{"id":"so-01","spanish":"¿A qué te dedicas?","arabic":"ما هو مجال عملك أو مهنتك؟","phonetic":"ah keh teh deh-DEE-kahs","category":"social","categoryAr":"المحادثات الاجتماعية","level":"A2","exampleEs":"Fue un gusto conocerte. Por cierto, ¿a qué te dedicas?","exampleAr":"سررت بلقائك. بالمناسبة، ما هو مجال عملك ومهنتك؟","quizQuestionAr":"السؤال الطبيعي والأكثر استخداماً لمعرفة مهنة شخص في محادثة ودية:","quizOptions":["¿Dónde vives?","¿A qué te dedicas?","¿Qué hora es?","¿Cuánto cuesta?"],"quizCorrectIndex":1,"quizHintAr":"تعني حرفياً: إلى ماذا تكرس نفسك ونشاطك؟"},{"id":"so-02","spanish":"Punto de vista","arabic":"وجهة نظر / منظور شخصي","phonetic":"POON-toh deh VEES-tah","category":"social","categoryAr":"المحادثات الاجتماعية","level":"B1","exampleEs":"Comprendo perfectamente tu punto de vista, aunque tengo otra opinión.","exampleAr":"أفهم وجهة نظرك تماماً، رغم أن لدي رأياً مختلفاً.","quizQuestionAr":"كيف تعبر عن زاوية رؤيتك للموضوع في النقاش؟","quizOptions":["Punto de vista","Fin de semana","Sentido común","Punto final"],"quizCorrectIndex":0,"quizHintAr":"وجهة النظر."},{"id":"so-03","spanish":"Tener razón","arabic":"أن يكون الشخص على صواب ومحقاً","phonetic":"teh-NEHR rah-ZOHN","category":"social","categoryAr":"المحادثات الاجتماعية","level":"A2","exampleEs":"Tienes toda la razón; la constancia diaria es la clave del éxito.","exampleAr":"أنت محق تماماً؛ الاستمرارية اليومية هي مفتاح النجاح الحقيقي.","quizQuestionAr":"عندما توافق شخصاً في الرأي وتقول له أنت محق:","quizOptions":["Tienes razón","Tienes frío","Tienes prisa","Tienes sueño"],"quizCorrectIndex":0,"quizHintAr":"Razón تعني الصواب والعقل."},{"id":"so-04","spanish":"Estar de acuerdo","arabic":"الموافقة والاتفاق في الرأي","phonetic":"es-TAHR deh ah-KWEHR-doh","category":"social","categoryAr":"المحادثات الاجتماعية","level":"B1","exampleEs":"Estamos totalmente de acuerdo con la propuesta que presentaste.","exampleAr":"نحن نتفق تماماً مع المقترح الذي طرحته حضرتك.","quizQuestionAr":"العبارة المعبرة عن الاتفاق والوفاق التام:","quizOptions":["Estar en contra","Estar de acuerdo","Estar cansado","Estar solo"],"quizCorrectIndex":1,"quizHintAr":"Acuerdo تعني اتفاق."},{"id":"exp-01","spanish":"Costar un ojo de la cara","arabic":"باهظ الثمن جداً / يكلف ثمناً فلكياً","phonetic":"kohs-TAHR oon OH-hoh deh lah KAH-rah","category":"expressions","categoryAr":"تعبيرات واصطلاحات","level":"B2","exampleEs":"El alquiler en esa zona histórica cuesta un ojo de la cara.","exampleAr":"الإيجار في تلك المنطقة التاريخية باهظ الثمن للغاية ومكلف جداً.","quizQuestionAr":"المعنى المجازي للتعبير الإسباني \"Costar un ojo de la cara\":","quizOptions":["رخيص للغاية","شديد الغلاء والنفاسة","غير متوفر إطلاقاً","هدية مجانية"],"quizCorrectIndex":1,"quizHintAr":"يعادل بالإنجليزية to cost an arm and a leg."},{"id":"exp-02","spanish":"Echar una mano","arabic":"تقديم يد العون والمساعدة","phonetic":"eh-CHAHR OO-nah MAH-noh","category":"expressions","categoryAr":"تعبيرات واصطلاحات","level":"A2","exampleEs":"Si necesitas mover las cajas, yo te puedo echar una mano con gusto.","exampleAr":"إذا كنت بحاجة لنقل الصناديق، يمكنني أن أمد لك يد المساعدة بكل سرور.","quizQuestionAr":"ماذا يعني التعبير الشائع \"Echar una mano\"؟","quizOptions":["ضرب شخص","المساعدة وتقديم العون","التصفيق بحرارة","المصافحة باليد"],"quizCorrectIndex":1,"quizHintAr":"مد اليد للمساعدة."},{"id":"exp-03","spanish":"Ponerse las pilas","arabic":"شحذ الهمة والجدية في العمل والنشاط","phonetic":"poh-NEHR-seh lahs PEE-lahs","category":"expressions","categoryAr":"تعبيرات واصطلاحات","level":"B1","exampleEs":"Los exámenes son la próxima semana; ¡hay que ponerse las pilas ya!","exampleAr":"الامتحانات في الأسبوع المقبل؛ علينا شحذ همتنا والبدء بجدية فوراً!","quizQuestionAr":"التعبير الشهير \"Ponerse las pilas\" يُقال من أجل:","quizOptions":["الاسترخاء والنوم","التحلي بالنشاط وشحذ الهمة","شراء بطاريات جديدة","إطفاء الهاتف"],"quizCorrectIndex":1,"quizHintAr":"استعارة من تركيب البطارية لإعادة الحيوية."},{"id":"vb-01","spanish":"Lograr","arabic":"تحقيق الهدف والنجاح في إنجازه","phonetic":"loh-GRAHR","category":"verbs","categoryAr":"الأفعال الأساسية","level":"B1","exampleEs":"Con práctica constante y paciencia lograrás hablar español fluido.","exampleAr":"بالممارسة المستمرة والصبر ستحقق الطلاقة في التحدث بالإسبانية.","quizQuestionAr":"الفعل الذي يعني \"أن يحقق أو يبلغ هدفه\":","quizOptions":["Perder","Lograr","Olvidar","Dudar"],"quizCorrectIndex":1,"quizHintAr":"تطابق Achieve بالإنجليزية."},{"id":"vb-02","spanish":"Desarrollar","arabic":"تطوير وتنمية المهارات","phonetic":"deh-sah-roh-YAHR","category":"verbs","categoryAr":"الأفعال الأساسية","level":"B2","exampleEs":"La academia te ayuda a desarrollar tu confianza comunicativa.","exampleAr":"تساعدك الأكاديمية على تطوير ثقتك التواصلية وطلاقتك.","quizQuestionAr":"الفعل المعبر عن التنمية والتطوير التدريجي:","quizOptions":["Desarrollar","Destruir","Frenar","Ocultar"],"quizCorrectIndex":0,"quizHintAr":"مشابه لفعل Develop."},{"id":"vb-03","spanish":"Superar","arabic":"تجاوز الصعوبات والتغلب عليها","phonetic":"soo-peh-RAHR","category":"verbs","categoryAr":"الأفعال الأساسية","level":"B1","exampleEs":"He logrado superar el miedo a equivocarme al hablar en público.","exampleAr":"تمكنت من تجاوز الخوف من ارتكاب الأخطاء عند التحدث أمام الناس.","quizQuestionAr":"فعل تخطي العوائق والانتصار على التردد:","quizOptions":["Rendirse","Superar","Caer","Retroceder"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من السمو والتغلب (Súper)."},{"id":"adv-01","spanish":"Imprescindible","arabic":"ضروري وأساسي ولا غنى عنه إطلاقاً","phonetic":"eem-preh-seen-DEE-bleh","category":"adjectives","categoryAr":"الصفات والنعوت","level":"C1","exampleEs":"La disciplina diaria es imprescindible para dominar un idioma nuevo.","exampleAr":"الانضباط اليومي أمر لا غنى عنه إطلاقاً لإتقان لغة جديدة.","quizQuestionAr":"الكلمة الفصيحة التي تعني \"شيء جوهري لا يمكن الاستغناء عنه\":","quizOptions":["Opcional","Imprescindible","Secundario","Inútil"],"quizCorrectIndex":1,"quizHintAr":"تطابق Essential / Indispensable."},{"id":"adv-02","spanish":"Perspicaz","arabic":"ثاقب الفكر وحصيف ذو بصيرة نافذة","phonetic":"pehr-spee-KAHTH","category":"adjectives","categoryAr":"الصفات والنعوت","level":"C2","exampleEs":"Hizo un análisis muy perspicaz de la situación económica actual.","exampleAr":"قدم تحليلاً ثاقب الفكر وحصيفاً للغاية للوضع الاقتصادي الحالي.","quizQuestionAr":"الصفة التي تطلق على الشخص ذي الذكاء النافذ والفطنة العالية:","quizOptions":["Distraído","Perspicaz","Ingenuo","Lento"],"quizCorrectIndex":1,"quizHintAr":"القدرة على رؤية ما وراء الظاهر بوضوح."},{"id":"adv-03","spanish":"Elocuencia","arabic":"الفصاحة والبيان والقدرة البلاغية الرفيعة","phonetic":"eh-loh-KWEHN-syah","category":"nouns","categoryAr":"الأسماء والأشياء","level":"C1","exampleEs":"Su elocuencia al expresarse cautivó por completo a la audiencia.","exampleAr":"فصاحته وبيانه الرفيع عند التعبير أسرا الحاضرين بالكامل.","quizQuestionAr":"القدرة الرفيعة على التعبير والحديث الفصيح المؤثر:","quizOptions":["Silencio","Elocuencia","Confusión","Tartamudez"],"quizCorrectIndex":1,"quizHintAr":"مشتقة من البلاغة والفصاحة Eloquence."}]
+[
+  {
+    "id": "gr-01",
+    "spanish": "Buenos días",
+    "arabic": "صباح الخير",
+    "phonetic": "BWEH-nos DEE-ahs",
+    "category": "greetings",
+    "categoryAr": "التحيات والتعارف",
+    "level": "A1",
+    "exampleEs": "¡Buenos días, profesor! ¿Podemos repasar la lección de hoy?",
+    "exampleAr": "صباح الخير يا أستاذ! هل يمكننا مراجعة درس اليوم؟",
+    "quizQuestionAr": "ما هي التحية الإسبانية الرسمية المستعملة في الصباح؟",
+    "quizOptions": [
+      "Buenas tardes",
+      "Buenos días",
+      "Buenas noches",
+      "Hasta luego"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تستعمل قبل منتصف النهار."
+  },
+  {
+    "id": "gr-02",
+    "spanish": "Mucho gusto",
+    "arabic": "تشرفت بمعرفتك / سررت بلقائك",
+    "phonetic": "MOO-choh GOOS-toh",
+    "category": "greetings",
+    "categoryAr": "التحيات والتعارف",
+    "level": "A1",
+    "exampleEs": "Mucho gusto, me llamo Carlos y soy de Madrid.",
+    "exampleAr": "تشرفت بمعرفتك، اسمي كارلوس وأنا من مدريد.",
+    "quizQuestionAr": "ما هي العبارة المهذبة للرد عند التعرف على شخص لأول مرة؟",
+    "quizOptions": [
+      "De nada",
+      "Mucho gusto",
+      "Por favor",
+      "Disculpe"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تعني حرفياً: سرور كبير."
+  },
+  {
+    "id": "gr-03",
+    "spanish": "¿Cómo le va?",
+    "arabic": "كيف تسير أمورك؟ (صيغة احترام مهذبة)",
+    "phonetic": "KOH-moh leh VAH",
+    "category": "greetings",
+    "categoryAr": "التحيات والتعارف",
+    "level": "A2",
+    "exampleEs": "Hola don Fernando, ¿cómo le va en su nuevo proyecto?",
+    "exampleAr": "أهلاً سيد فرناندو، كيف تسير أمورك في مشروعك الجديد؟",
+    "quizQuestionAr": "كيف تسأل شخصاً باحترام رسمي عن أحواله؟",
+    "quizOptions": [
+      "¿Qué pasa?",
+      "¿Cómo le va?",
+      "Hasta mañana",
+      "Buen provecho"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تستخدم ضمير الاحترام le."
+  },
+  {
+    "id": "gr-04",
+    "spanish": "Es un placer",
+    "arabic": "إنه لمن دواعي سروري",
+    "phonetic": "es oon plah-SEHR",
+    "category": "greetings",
+    "categoryAr": "التحيات والتعارف",
+    "level": "B1",
+    "exampleEs": "Es un verdadero placer colaborar con su distinguido equipo.",
+    "exampleAr": "إنه لمن دواعي سروري الحقيقي التعاون مع فريقكم الموقر.",
+    "quizQuestionAr": "أي من التعبيرات التالية يعبر عن التقدير والامتنان المهني؟",
+    "quizOptions": [
+      "Es un placer",
+      "No pasa nada",
+      "Tal vez",
+      "Ojalá"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "كلمة placer تعني السرور والبهجة."
+  },
+  {
+    "id": "gr-05",
+    "spanish": "Que tenga un buen día",
+    "arabic": "أتمنى لك يوماً طيباً وموفقاً",
+    "phonetic": "keh TEHN-gah oon bwehn DEE-ah",
+    "category": "greetings",
+    "categoryAr": "التحيات والتعارف",
+    "level": "A2",
+    "exampleEs": "Gracias por su atención, ¡que tenga un excelente día!",
+    "exampleAr": "شكراً على حسن اهتمامك، أتمنى لك يوماً رائعاً!",
+    "quizQuestionAr": "صيغة تمني يوم سعيد بصيغة احترام رسمي:",
+    "quizOptions": [
+      "Que duermas bien",
+      "Que tenga un buen día",
+      "De nada",
+      "Bienvenido"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تبدأ بـ Que tenga."
+  },
+  {
+    "id": "ev-01",
+    "spanish": "Rutina",
+    "arabic": "الروتين اليومي / العادة المتكررة",
+    "phonetic": "roo-TEE-nah",
+    "category": "everyday",
+    "categoryAr": "الحياة اليومية",
+    "level": "A2",
+    "exampleEs": "Tener una rutina matutina saludable me ayuda a concentrarme.",
+    "exampleAr": "امتلاك روتين صباحي صحي يساعدني على التركيز.",
+    "quizQuestionAr": "ما معنى كلمة Rutina بالإسبانية؟",
+    "quizOptions": [
+      "وجبة غداء",
+      "روتين يومي",
+      "رياضة مسائية",
+      "عطلة نهاية الأسبوع"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تعني الأنشطة المنظمة اليومية."
+  },
+  {
+    "id": "ev-02",
+    "spanish": "Despertarse",
+    "arabic": "الاستيقاظ من النوم",
+    "phonetic": "des-pehr-TAHR-seh",
+    "category": "everyday",
+    "categoryAr": "الحياة اليومية",
+    "level": "A1",
+    "exampleEs": "Suelo despertarme a las siete de la mañana para estudiar.",
+    "exampleAr": "أعتاد الاستيقاظ في السابعة صباحاً من أجل الدراسة.",
+    "quizQuestionAr": "الفعل الإسباني الذي يعني \"أن يستيقظ\":",
+    "quizOptions": [
+      "Acostarse",
+      "Despertarse",
+      "Dormir",
+      "Cenar"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "عكس فعل النوم."
+  },
+  {
+    "id": "ev-03",
+    "spanish": "Aprovechar",
+    "arabic": "استغلال الوقت / الاستفادة القصوى",
+    "phonetic": "ah-pro-veh-CHAHR",
+    "category": "everyday",
+    "categoryAr": "الحياة اليومية",
+    "level": "B1",
+    "exampleEs": "Debemos aprovechar el tiempo libre para practicar español.",
+    "exampleAr": "علينا استغلال وقت الفراغ لممارسة اللغة الإسبانية.",
+    "quizQuestionAr": "ماذا يعني الفعل \"Aprovechar\"؟",
+    "quizOptions": [
+      "إضاعة الوقت",
+      "استغلال والاستفادة من الفرصة",
+      "النوم متأخراً",
+      "نسيان الموعد"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "يرتبط بعبارة Aprovecha el día (انتهز اليوم)."
+  },
+  {
+    "id": "ev-04",
+    "spanish": "Cita previa",
+    "arabic": "موعد مسبق / حجز مسبق",
+    "phonetic": "SEE-tah PREH-vyah",
+    "category": "everyday",
+    "categoryAr": "الحياة اليومية",
+    "level": "B1",
+    "exampleEs": "Es obligatorio solicitar cita previa para renovar el documento.",
+    "exampleAr": "من الضروري طلب موعد مسبق لتجديد الوثيقة.",
+    "quizQuestionAr": "ماذا يسمى الموعد المحجوز مسبقاً في الدوائر الرسمية والعيادات؟",
+    "quizOptions": [
+      "Cita previa",
+      "Tiempo libre",
+      "Día festivo",
+      "Hora punta"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "كلمة Cita تعني موعد و Previa تعني مسبقة."
+  },
+  {
+    "id": "ev-05",
+    "spanish": "Puntualidad",
+    "arabic": "الانضباط والالتزام بالمواعيد بدقة",
+    "phonetic": "poon-twah-lee-DAHD",
+    "category": "everyday",
+    "categoryAr": "الحياة اليومية",
+    "level": "B2",
+    "exampleEs": "La puntualidad es una muestra fundamental de respeto profesional.",
+    "exampleAr": "الالتزام الدقيق بالمواعيد هو دليل جوهري على الاحترام المهني.",
+    "quizQuestionAr": "الاسم الذي يدل على الدقة في الحضور في الوقت المحدد:",
+    "quizOptions": [
+      "Puntualidad",
+      "Paciencia",
+      "Generosidad",
+      "Sinceridad"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "مشتقة من Punto (نقطة/لحظة)."
+  },
+  {
+    "id": "fd-01",
+    "spanish": "Desayuno",
+    "arabic": "وجبة الإفطار الصباحي",
+    "phonetic": "deh-sah-YOO-noh",
+    "category": "food",
+    "categoryAr": "الطعام والمشروبات",
+    "level": "A1",
+    "exampleEs": "El desayuno mediterráneo incluye aceite de oliva y tostadas.",
+    "exampleAr": "يتضمن إفطار البحر الأبيض المتوسط زيت الزيتون وخبز التوست المحمص.",
+    "quizQuestionAr": "الوجبة الصباحية الأولى تسمى في الإسبانية:",
+    "quizOptions": [
+      "Almuerzo",
+      "Desayuno",
+      "Cena",
+      "Merienda"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "الكلمة تعني كسر الصيام الصباحي."
+  },
+  {
+    "id": "fd-02",
+    "spanish": "Casero",
+    "arabic": "منزلي الصنع / طبيعي وغير مصنّع",
+    "phonetic": "kah-SEH-roh",
+    "category": "food",
+    "categoryAr": "الطعام والمشروبات",
+    "level": "A2",
+    "exampleEs": "Preferimos comer comida casera porque es más sana y fresca.",
+    "exampleAr": "نفضل تناول الطعام المنزلي لأنه أكثر صحة وطزاجة.",
+    "quizQuestionAr": "الصفة التي تعني \"طعام معد في البيت (Home-made)\":",
+    "quizOptions": [
+      "Rápido",
+      "Casero",
+      "Caro",
+      "Picante"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من Casa (البيت)."
+  },
+  {
+    "id": "fd-03",
+    "spanish": "Ingredientes",
+    "arabic": "المكونات والمقادير الغذائية",
+    "phonetic": "een-greh-DYEN-tehs",
+    "category": "food",
+    "categoryAr": "الطعام والمشروبات",
+    "level": "A2",
+    "exampleEs": "Esta receta requiere ingredientes totalmente naturales.",
+    "exampleAr": "تتطلب هذه الوصفة مكونات طبيعية بالكامل.",
+    "quizQuestionAr": "المكونات المستخدمة في إعداد طبق تسمى:",
+    "quizOptions": [
+      "Ingredientes",
+      "Platos",
+      "Cubiertos",
+      "Precios"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "تطابق الكلمة الإنجليزية تقريباً."
+  },
+  {
+    "id": "fd-04",
+    "spanish": "Exquisito",
+    "arabic": "شهي ولذيذ للغاية / رفيع المذاق",
+    "phonetic": "eks-kee-ZEE-toh",
+    "category": "food",
+    "categoryAr": "الطعام والمشروبات",
+    "level": "B1",
+    "exampleEs": "El postre tradicional estaba verdaderamente exquisito.",
+    "exampleAr": "كانت الحلوى التقليدية لذيذة للغاية وفاخرة المذاق.",
+    "quizQuestionAr": "كلمة راقية لوصف طعام ذي طعم استثنائي ورائع:",
+    "quizOptions": [
+      "Exquisito",
+      "Amargo",
+      "Soso",
+      "Seco"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "تعني Delicioso بمستوى فصيح وأرقى."
+  },
+  {
+    "id": "fd-05",
+    "spanish": "Nutritivo",
+    "arabic": "مغذٍ وغني بالعناصر الصحية",
+    "phonetic": "noo-tree-TEE-voh",
+    "category": "food",
+    "categoryAr": "الطعام والمشروبات",
+    "level": "B1",
+    "exampleEs": "Las lentejas y las verduras forman un plato muy nutritivo.",
+    "exampleAr": "العدس والخضار يشكلان طبقاً مغذياً ومفيداً جداً.",
+    "quizQuestionAr": "طعام يحتوي على فيتامينات ومعادن مفيدة يوصف بأنه:",
+    "quizOptions": [
+      "Grasoso",
+      "Nutritivo",
+      "Pesado",
+      "Picante"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "ترتبط بالتغذية (Nutrición)."
+  },
+  {
+    "id": "res-01",
+    "spanish": "La cuenta",
+    "arabic": "فاتورة الحساب في المطعم",
+    "phonetic": "lah KWEHN-tah",
+    "category": "restaurant",
+    "categoryAr": "المطعم والمقاهي",
+    "level": "A1",
+    "exampleEs": "Camarero, ¿nos puede traer la cuenta, por favor?",
+    "exampleAr": "أيها النادل، هل بإمكانك إحضار الفاتورة لنا لو سمحت؟",
+    "quizQuestionAr": "ماذا تطلب عند الانتهاء من تناول الطعام وتريد الدفع؟",
+    "quizOptions": [
+      "La carta",
+      "La cuenta",
+      "El postre",
+      "La mesa"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "حساب ما تم تناوله."
+  },
+  {
+    "id": "res-02",
+    "spanish": "Recomendar",
+    "arabic": "أن يقترح / يوصي بطبق معين",
+    "phonetic": "reh-ko-men-DAHR",
+    "category": "restaurant",
+    "categoryAr": "المطعم والمقاهي",
+    "level": "A2",
+    "exampleEs": "¿Qué plato típico de la región me puede recomendar?",
+    "exampleAr": "ما هو الطبق التقليدي لهذه المنطقة الذي يمكنك أن توصيني به؟",
+    "quizQuestionAr": "الفعل الذي تستخدمه لطلب نصيحة النادل حول أفضل الأطباق:",
+    "quizOptions": [
+      "Cocinar",
+      "Recomendar",
+      "Pagar",
+      "Limpiar"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشابه لفعل Recommend."
+  },
+  {
+    "id": "res-03",
+    "spanish": "Sin gluten",
+    "arabic": "خالٍ من الغلوتين (لمرضى حساسية القمح)",
+    "phonetic": "seen GLOO-tehn",
+    "category": "restaurant",
+    "categoryAr": "المطعم والمقاهي",
+    "level": "A2",
+    "exampleEs": "¿Disponen de opciones de pan y pasta sin gluten?",
+    "exampleAr": "هل تتوفر لديكم خيارات خبز ومعكرونة خالية من الغلوتين؟",
+    "quizQuestionAr": "كيف تطلب طعاماً مناسباً لحساسية القمح؟",
+    "quizOptions": [
+      "Con sal",
+      "Sin gluten",
+      "Bien cocido",
+      "Picante"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "Sin تعني \"بدون\"."
+  },
+  {
+    "id": "res-04",
+    "spanish": "Propina",
+    "arabic": "الإكرامية / البقشيش للنادل",
+    "phonetic": "pro-PEE-nah",
+    "category": "restaurant",
+    "categoryAr": "المطعم والمقاهي",
+    "level": "B1",
+    "exampleEs": "El servicio fue impecable, así que dejamos una buena propina.",
+    "exampleAr": "كانت الخدمة متقنة بلا عيب، لذلك تركنا إكرامية جيدة.",
+    "quizQuestionAr": "المبلغ الإضافي الاختياري الذي يُترك تقديراً للخدمة الجيدة:",
+    "quizOptions": [
+      "Impuesto",
+      "Propina",
+      "Descuento",
+      "Multa"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تسمى Propina في العالم الناطق بالإسبانية."
+  },
+  {
+    "id": "ht-01",
+    "spanish": "Reserva",
+    "arabic": "حجز فندقي مؤكد",
+    "phonetic": "reh-SEHR-vah",
+    "category": "hotel",
+    "categoryAr": "الفندق والإقامة",
+    "level": "A1",
+    "exampleEs": "Tengo una reserva confirmada para dos noches a nombre de Omar.",
+    "exampleAr": "لدي حجز مؤكد لمدة ليلتين باسم عمر.",
+    "quizQuestionAr": "الكلمة التي تدل على حجز الغرفة قبل الوصول:",
+    "quizOptions": [
+      "Factura",
+      "Reserva",
+      "Maleta",
+      "Llave"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "فعلها Reservar."
+  },
+  {
+    "id": "ht-02",
+    "spanish": "Habitación individual",
+    "arabic": "غرفة فندقية لشخص واحد (مفردة)",
+    "phonetic": "ah-bee-tah-SYOHN een-dee-vee-DWAHL",
+    "category": "hotel",
+    "categoryAr": "الفندق والإقامة",
+    "level": "A2",
+    "exampleEs": "Quisiera reservar una habitación individual con baño privado.",
+    "exampleAr": "أود حجز غرفة مفردة مزودة بحمام خاص.",
+    "quizQuestionAr": "غرفة فندقية مخصصة لشخص واحد تسمى:",
+    "quizOptions": [
+      "Habitación doble",
+      "Habitación individual",
+      "Suite nupcial",
+      "Sala de estar"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "Individual تعني فردي."
+  },
+  {
+    "id": "ht-03",
+    "spanish": "Recepción",
+    "arabic": "مكتب الاستقبال وخدمة النزلاء بالفندق",
+    "phonetic": "reh-thehp-SYOHN",
+    "category": "hotel",
+    "categoryAr": "الفندق والإقامة",
+    "level": "A1",
+    "exampleEs": "La recepción del hotel está abierta las veinticuatro horas.",
+    "exampleAr": "مكتب استقبال الفندق مفتوح على مدار أربع وعشرين ساعة.",
+    "quizQuestionAr": "المكان الذي تسجل فيه وصولك وتتسلم مفتاح غرفتك:",
+    "quizOptions": [
+      "El gimnasio",
+      "La recepción",
+      "El balcón",
+      "La piscina"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "حيث يقف موظف الاستقبال."
+  },
+  {
+    "id": "ht-04",
+    "spanish": "Desocupar la habitación",
+    "arabic": "تسجيل المغادرة وتسليم الغرفة (Check-out)",
+    "phonetic": "des-oh-koo-PAHR lah ah-bee-tah-SYOHN",
+    "category": "hotel",
+    "categoryAr": "الفندق والإقامة",
+    "level": "B1",
+    "exampleEs": "Debemos desocupar la habitación antes de las doce del mediodía.",
+    "exampleAr": "يجب علينا تسليم الغرفة ومغادرتها قبل الساعة الثانية عشرة ظهراً.",
+    "quizQuestionAr": "العبارة الإسبانية الرسمية المقابلة لـ Check-out:",
+    "quizOptions": [
+      "Reservar la habitación",
+      "Desocupar la habitación",
+      "Pintar la habitación",
+      "Cerrar la ventana"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تعني جعل الغرفة غير مشغولة."
+  },
+  {
+    "id": "sh-01",
+    "spanish": "Probador",
+    "arabic": "غرفة قياس وتجربة الملابس",
+    "phonetic": "pro-bah-DOR",
+    "category": "shopping",
+    "categoryAr": "التسوق والمتاجر",
+    "level": "A2",
+    "exampleEs": "¿Dónde están los probadores para medirme esta chaqueta?",
+    "exampleAr": "أين غرف القياس لأجرب قياس هذه السترة؟",
+    "quizQuestionAr": "المكان المخصص لقياس الملابس في المتجر:",
+    "quizOptions": [
+      "El probador",
+      "La caja",
+      "El escaparate",
+      "El pasillo"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "مشتقة من الفعل Probar (أن يجرب)."
+  },
+  {
+    "id": "sh-02",
+    "spanish": "Talla",
+    "arabic": "مقاس الملابس والأحذية",
+    "phonetic": "TAH-yah",
+    "category": "shopping",
+    "categoryAr": "التسوق والمتاجر",
+    "level": "A1",
+    "exampleEs": "¿Tiene este pantalón en una talla más grande?",
+    "exampleAr": "هل يتوفر هذا السروال بمقاس أكبر؟",
+    "quizQuestionAr": "الكلمة التي تدل على حجم ومقاس الثياب:",
+    "quizOptions": [
+      "Color",
+      "Talla",
+      "Precio",
+      "Bolsa"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تطابق Size بالإنجليزية."
+  },
+  {
+    "id": "sh-03",
+    "spanish": "Descuento",
+    "arabic": "تخفيض في السعر / خصم تجاري",
+    "phonetic": "des-KWEHN-toh",
+    "category": "shopping",
+    "categoryAr": "التسوق والمتاجر",
+    "level": "A2",
+    "exampleEs": "Hay un veinte por ciento de descuento en artículos de temporada.",
+    "exampleAr": "هناك خصم بنسبة عشرين بالمائة على سلع هذا الموسم.",
+    "quizQuestionAr": "التخفيض المالي على السعر يسمى:",
+    "quizOptions": [
+      "Aumento",
+      "Descuento",
+      "Impuesto",
+      "Alquiler"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من Contar مع بادئة des-."
+  },
+  {
+    "id": "sh-04",
+    "spanish": "Ticket de compra",
+    "arabic": "إيصال الشراء ووصل الدفع الرسمي",
+    "phonetic": "TEE-keht deh KOHM-prah",
+    "category": "shopping",
+    "categoryAr": "التسوق والمتاجر",
+    "level": "A2",
+    "exampleEs": "Guarde el ticket de compra por si necesita hacer una devolución.",
+    "exampleAr": "احتفظ بإيصال الشراء تحسباً إن احتجت لإرجاع أو استبدال السلعة.",
+    "quizQuestionAr": "الورقة التي يقدمها البائع وتثبت الدفع لاسترجاع البضاعة:",
+    "quizOptions": [
+      "Tarjeta",
+      "Ticket de compra",
+      "Moneda",
+      "Folleto"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "وصل الشراء."
+  },
+  {
+    "id": "tr-01",
+    "spanish": "Tarjeta de embarque",
+    "arabic": "بطاقة صعود الطائرة",
+    "phonetic": "tar-HEH-tah deh em-BAHR-keh",
+    "category": "travel",
+    "categoryAr": "السفر والمطارات",
+    "level": "A2",
+    "exampleEs": "Presente su pasaporte y la tarjeta de embarque en la puerta.",
+    "exampleAr": "أبرز جواز سفرك وبطاقة صعود الطائرة عند بوابة المغادرة.",
+    "quizQuestionAr": "الوثيقة الضرورية للمرور عبر بوابة الطائرة:",
+    "quizOptions": [
+      "Tarjeta de embarque",
+      "Tarjeta de crédito",
+      "Permiso de conducir",
+      "Tarjeta postal"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "Embarque تعني الصعود على متن وسيلة السفر."
+  },
+  {
+    "id": "tr-02",
+    "spanish": "Equipaje de mano",
+    "arabic": "حقيبة اليد المسموح بحملها في المقصورة",
+    "phonetic": "eh-kee-PAH-heh deh MAH-noh",
+    "category": "travel",
+    "categoryAr": "السفر والمطارات",
+    "level": "A2",
+    "exampleEs": "El equipaje de mano no debe superar los diez kilogramos de peso.",
+    "exampleAr": "يجب ألا تتجاوز حقيبة اليد عشرة كيلوغرامات في الوزن.",
+    "quizQuestionAr": "الحقيبة التي يصعد بها الراكب إلى داخل الطائرة تسمى:",
+    "quizOptions": [
+      "Equipaje facturado",
+      "Equipaje de mano",
+      "Bolsa de basura",
+      "Caja fuerte"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "Mano تعني اليد."
+  },
+  {
+    "id": "tr-03",
+    "spanish": "Escala",
+    "arabic": "محطة توقف مؤقت (ترانزيت في الرحلة)",
+    "phonetic": "es-KAH-lah",
+    "category": "travel",
+    "categoryAr": "السفر والمطارات",
+    "level": "B1",
+    "exampleEs": "Nuestro vuelo tiene una escala de dos horas en Barcelona.",
+    "exampleAr": "رحلتنا الجوية تتضمن توقفاً مؤقتاً لمدة ساعتين في برشلونة.",
+    "quizQuestionAr": "التوقف المؤقت بين محطتين في رحلة الطيران يسمى:",
+    "quizOptions": [
+      "Aterrizaje",
+      "Escala",
+      "Despegue",
+      "Retraso"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مطابقة لمفهوم Layover."
+  },
+  {
+    "id": "tr-04",
+    "spanish": "Aduana",
+    "arabic": "الجمارك ونقطة التفتيش الحدودية",
+    "phonetic": "ah-DWAH-nah",
+    "category": "travel",
+    "categoryAr": "السفر والمطارات",
+    "level": "B2",
+    "exampleEs": "Debe declarar las mercancías comerciales al pasar por la aduana.",
+    "exampleAr": "يتعين عليك الإفصاح عن البضائع التجارية عند المرور عبر الجمارك.",
+    "quizQuestionAr": "جهة التفتيش عن السلع والرسوم في المطار والموانئ:",
+    "quizOptions": [
+      "La aduana",
+      "La farmacia",
+      "La cafetería",
+      "La biblioteca"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "كلمة ذات أصل عربي دخلت الإسبانية (الديوان)."
+  },
+  {
+    "id": "tp-01",
+    "spanish": "Transbordo",
+    "arabic": "تبديل خط المترو أو الحافلة (تحويل مسار)",
+    "phonetic": "trans-BOR-doh",
+    "category": "transport",
+    "categoryAr": "المواصلات والتنقل",
+    "level": "A2",
+    "exampleEs": "Tienes que hacer transbordo en la línea azul para llegar al centro.",
+    "exampleAr": "عليك إجراء تبديل إلى الخط الأزرق للوصول إلى مركز المدينة.",
+    "quizQuestionAr": "تغيير الخط من قطار إلى قطار آخر يسمى:",
+    "quizOptions": [
+      "Aparcamiento",
+      "Transbordo",
+      "Conducción",
+      "Paso de peatones"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من Bordo (الركوب والتحويل)."
+  },
+  {
+    "id": "tp-02",
+    "spanish": "Bono de transporte",
+    "arabic": "بطاقة اشتراك المواصلات المتعددة الرحلات",
+    "phonetic": "BOH-noh deh trans-POR-teh",
+    "category": "transport",
+    "categoryAr": "المواصلات والتنقل",
+    "level": "A2",
+    "exampleEs": "Comprar un bono de diez viajes resulta mucho más económico.",
+    "exampleAr": "شراء بطاقة اشتراك لعشر رحلات يعد أكثر توفيراً واقتصاداً.",
+    "quizQuestionAr": "بطاقة الشحن أو الاشتراك لركوب المترو والحافلات:",
+    "quizOptions": [
+      "Bono de transporte",
+      "Multa de tráfico",
+      "Licencia de taxi",
+      "Semáforo"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "كلمة Bono تعني قسيمة أو اشتراك."
+  },
+  {
+    "id": "tp-03",
+    "spanish": "Parada de autobús",
+    "arabic": "موقف الحافلات",
+    "phonetic": "pah-RAH-dah deh ow-toh-BOOS",
+    "category": "transport",
+    "categoryAr": "المواصلات والتنقل",
+    "level": "A1",
+    "exampleEs": "Espérame en la parada de autobús que está frente a la biblioteca.",
+    "exampleAr": "انتظرني في موقف الحافلات المقابل للمكتبة العامة.",
+    "quizQuestionAr": "المكان المحدد لانتظار قدوم الحافلة:",
+    "quizOptions": [
+      "Parada de autobús",
+      "Pista de carreras",
+      "Gasolinera",
+      "Taller mecánico"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "Parada مشتقة من فعل Parar (توقف)."
+  },
+  {
+    "id": "hm-01",
+    "spanish": "Alquiler",
+    "arabic": "الإيجار / قيمة إيجار السكن",
+    "phonetic": "ahl-kee-LEHR",
+    "category": "home",
+    "categoryAr": "المنزل والسكن",
+    "level": "A2",
+    "exampleEs": "El contrato de alquiler incluye los gastos de comunidad y agua.",
+    "exampleAr": "يتضمن عقد الإيجار تكاليف الخدمات المشتركة واستهلاك المياه.",
+    "quizQuestionAr": "المبلغ الشهري المدفوع مقابل السكن في شقة غير مملوكة:",
+    "quizOptions": [
+      "Venta",
+      "Alquiler",
+      "Regalo",
+      "Hipoteca"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "كلمة إسبانية من أصل أندلسي (الكرى/الإيجار)."
+  },
+  {
+    "id": "hm-02",
+    "spanish": "Amueblado",
+    "arabic": "مفروش بالكامل ومجهز بالأثاث",
+    "phonetic": "ah-mweh-BLAH-doh",
+    "category": "home",
+    "categoryAr": "المنزل والسكن",
+    "level": "B1",
+    "exampleEs": "Buscamos un piso amueblado y luminoso cerca de la estación.",
+    "exampleAr": "نبحث عن شقة مفروشة ومضيئة بالقرب من المحطة.",
+    "quizQuestionAr": "الصفة التي تعني أن الشقة تحتوي على كافة الأثاث اللازم:",
+    "quizOptions": [
+      "Vacío",
+      "Amueblado",
+      "Roto",
+      "Oscuro"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من Muebles (الأثاث)."
+  },
+  {
+    "id": "hm-03",
+    "spanish": "Electrodomésticos",
+    "arabic": "الأجهزة الكهربائية المنزلية (ثلاجة، غسالة...)",
+    "phonetic": "eh-lek-troh-doh-MEHS-tee-kohs",
+    "category": "home",
+    "categoryAr": "المنزل والسكن",
+    "level": "B2",
+    "exampleEs": "La cocina viene equipada con electrodomésticos de bajo consumo.",
+    "exampleAr": "المطبخ مجهز بأجهزة كهربائية ذات استهلاك طاقة منخفض.",
+    "quizQuestionAr": "الاسم الجامع للغسالة والثلاجة والفرن والميكروويف:",
+    "quizOptions": [
+      "Muebles",
+      "Electrodomésticos",
+      "Cuadros",
+      "Cortinas"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مركب من كهرباء (Electro) ومنزل (Doméstico)."
+  },
+  {
+    "id": "fm-01",
+    "spanish": "Parientes",
+    "arabic": "الأقارب والأرحام",
+    "phonetic": "pah-RYEHN-tehs",
+    "category": "family",
+    "categoryAr": "العائلة والأقارب",
+    "level": "A2",
+    "exampleEs": "En las fiestas nos reunimos con todos nuestros parientes cercanos.",
+    "exampleAr": "في الأعياد نجتمع مع جميع أقاربنا المقربين.",
+    "quizQuestionAr": "انتبه للفروق! كلمة Parientes في الإسبانية تعني:",
+    "quizOptions": [
+      "الوالدان فقط (الأب والأم)",
+      "عموم الأقارب",
+      "الجيران",
+      "الأصدقاء"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "الوالدان هما Padres، بينما Parientes هم الأقارب جميعاً."
+  },
+  {
+    "id": "fm-02",
+    "spanish": "Gemelos",
+    "arabic": "التوأمان المتطابقان",
+    "phonetic": "heh-MEH-lohs",
+    "category": "family",
+    "categoryAr": "العائلة والأقارب",
+    "level": "A2",
+    "exampleEs": "Mis sobrinos son gemelos y se parecen muchísimo físicamente.",
+    "exampleAr": "أبناء أخي توأمان ويتشابهان كثيراً في الملامح.",
+    "quizQuestionAr": "الأخوان المولودان معاً في نفس الوقت يسميان:",
+    "quizOptions": [
+      "Hermanastros",
+      "Gemelos",
+      "Primos",
+      "Abuelos"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "برج الجوزاء يسمى أيضاً Géminis."
+  },
+  {
+    "id": "fm-03",
+    "spanish": "Convivencia",
+    "arabic": "التعايش الأسري والانسجام المشترك",
+    "phonetic": "kohn-bee-BEHN-syah",
+    "category": "family",
+    "categoryAr": "العائلة والأقارب",
+    "level": "B2",
+    "exampleEs": "El diálogo respetuoso es la base de una buena convivencia familiar.",
+    "exampleAr": "الحوار القائم على الاحترام هو أساس التعايش الأسري السليم.",
+    "quizQuestionAr": "العيش المشترك في سلام وتفاهم يسمى بالإسبانية:",
+    "quizOptions": [
+      "Discusión",
+      "Convivencia",
+      "Soledad",
+      "Distancia"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من Con (مع) و Vivir (يعيش)."
+  },
+  {
+    "id": "sc-01",
+    "spanish": "Matrícula",
+    "arabic": "التسجيل الأكاديمي والالتحاق بالدراسة",
+    "phonetic": "mah-TREE-koo-lah",
+    "category": "school",
+    "categoryAr": "الدراسة والتعليم",
+    "level": "B1",
+    "exampleEs": "El plazo para formalizar la matrícula universitaria concluye el viernes.",
+    "exampleAr": "فترة التسجيل الأكاديمي الرسمي في الجامعة تنتهي يوم الجمعة.",
+    "quizQuestionAr": "إجراء تسجيل الطالب رسمياً في الدورة أو الجامعة يسمى:",
+    "quizOptions": [
+      "Graduación",
+      "Matrícula",
+      "Vacaciones",
+      "Examen"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "فعلها Matricularse."
+  },
+  {
+    "id": "sc-02",
+    "spanish": "Beca",
+    "arabic": "منحة دراسية مالية",
+    "phonetic": "BEH-kah",
+    "category": "school",
+    "categoryAr": "الدراسة والتعليم",
+    "level": "B1",
+    "exampleEs": "Obtuvo una prestigiosa beca por su excelente rendimiento académico.",
+    "exampleAr": "حصل على منحة دراسية مرموقة بفضل تفوقه الأكاديمي الاستثنائي.",
+    "quizQuestionAr": "الدعم المالي الممنوح للطلاب المتفوقين لإكمال دراستهم:",
+    "quizOptions": [
+      "Factura",
+      "Beca",
+      "Deuda",
+      "Salario"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "الطالب الحاصل عليها يسمى Becario."
+  },
+  {
+    "id": "sc-03",
+    "spanish": "Asignatura",
+    "arabic": "مادة دراسية أو مقرر تعليمي",
+    "phonetic": "ah-seeg-nah-TOO-rah",
+    "category": "school",
+    "categoryAr": "الدراسة والتعليم",
+    "level": "A2",
+    "exampleEs": "La gramática española es mi asignatura favorita este semestre.",
+    "exampleAr": "قواعد اللغة الإسبانية هي مادتي الدراسية المفضلة في هذا الفصل.",
+    "quizQuestionAr": "المقرر التعليمي مثل التاريخ أو الرياضيات يسمى:",
+    "quizOptions": [
+      "Recreo",
+      "Asignatura",
+      "Pizarra",
+      "Cuaderno"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "توازي Subject بالإنجليزية."
+  },
+  {
+    "id": "wk-01",
+    "spanish": "Reunión",
+    "arabic": "اجتماع عمل رسمي",
+    "phonetic": "reh-oo-NYOHN",
+    "category": "work",
+    "categoryAr": "العمل والمكتب",
+    "level": "A2",
+    "exampleEs": "Tenemos una reunión de coordinación con la directiva a las diez.",
+    "exampleAr": "لدينا اجتماع تنسيقي مع إدارة الشركة في الساعة العاشرة.",
+    "quizQuestionAr": "اللقاء المنظم بين زملاء العمل لمناقشة المهام:",
+    "quizOptions": [
+      "Fiesta",
+      "Reunión",
+      "Descanso",
+      "Paseo"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من الفعل Reunir (يجمع)."
+  },
+  {
+    "id": "wk-02",
+    "spanish": "Plazo de entrega",
+    "arabic": "الموعد النهائي لتسليم العمل (Deadline)",
+    "phonetic": "PLAH-zoh deh en-TREH-gah",
+    "category": "work",
+    "categoryAr": "العمل والمكتب",
+    "level": "B2",
+    "exampleEs": "Debemos finalizar el informe antes de que venza el plazo de entrega.",
+    "exampleAr": "علينا إنهاء التقرير قبل أن ينقضي الموعد النهائي المحدد للتسليم.",
+    "quizQuestionAr": "المصطلح الإسباني المقابل لكلمة Deadline في العمل:",
+    "quizOptions": [
+      "Plazo de entrega",
+      "Hora de entrada",
+      "Día libre",
+      "Aumento de sueldo"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "Plazo تعني مهلة و Entrega تعني تسليم."
+  },
+  {
+    "id": "wk-03",
+    "spanish": "Desempeño",
+    "arabic": "الأداء الوظيفي ومستوى الإنجاز",
+    "phonetic": "des-em-PEH-nyoh",
+    "category": "work",
+    "categoryAr": "العمل والمكتب",
+    "level": "B2",
+    "exampleEs": "La evaluación anual destacó su alto desempeño y dedicación.",
+    "exampleAr": "أبرز التقييم السنوي أداءه الوظيفي الرفيع وتفانيه في العمل.",
+    "quizQuestionAr": "جودة وطريقة إنجاز المهام في الوظيفة تسمى:",
+    "quizOptions": [
+      "Desempeño",
+      "Despido",
+      "Huelga",
+      "Queja"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "توازي Performance بالإنجليزية."
+  },
+  {
+    "id": "so-01",
+    "spanish": "¿A qué te dedicas?",
+    "arabic": "ما هو مجال عملك أو مهنتك؟",
+    "phonetic": "ah keh teh deh-DEE-kahs",
+    "category": "social",
+    "categoryAr": "المحادثات الاجتماعية",
+    "level": "A2",
+    "exampleEs": "Fue un gusto conocerte. Por cierto, ¿a qué te dedicas?",
+    "exampleAr": "سررت بلقائك. بالمناسبة، ما هو مجال عملك ومهنتك؟",
+    "quizQuestionAr": "السؤال الطبيعي والأكثر استخداماً لمعرفة مهنة شخص في محادثة ودية:",
+    "quizOptions": [
+      "¿Dónde vives?",
+      "¿A qué te dedicas?",
+      "¿Qué hora es?",
+      "¿Cuánto cuesta?"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تعني حرفياً: إلى ماذا تكرس نفسك ونشاطك؟"
+  },
+  {
+    "id": "so-02",
+    "spanish": "Punto de vista",
+    "arabic": "وجهة نظر / منظور شخصي",
+    "phonetic": "POON-toh deh VEES-tah",
+    "category": "social",
+    "categoryAr": "المحادثات الاجتماعية",
+    "level": "B1",
+    "exampleEs": "Comprendo perfectamente tu punto de vista, aunque tengo otra opinión.",
+    "exampleAr": "أفهم وجهة نظرك تماماً، رغم أن لدي رأياً مختلفاً.",
+    "quizQuestionAr": "كيف تعبر عن زاوية رؤيتك للموضوع في النقاش؟",
+    "quizOptions": [
+      "Punto de vista",
+      "Fin de semana",
+      "Sentido común",
+      "Punto final"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "وجهة النظر."
+  },
+  {
+    "id": "so-03",
+    "spanish": "Tener razón",
+    "arabic": "أن يكون الشخص على صواب ومحقاً",
+    "phonetic": "teh-NEHR rah-ZOHN",
+    "category": "social",
+    "categoryAr": "المحادثات الاجتماعية",
+    "level": "A2",
+    "exampleEs": "Tienes toda la razón; la constancia diaria es la clave del éxito.",
+    "exampleAr": "أنت محق تماماً؛ الاستمرارية اليومية هي مفتاح النجاح الحقيقي.",
+    "quizQuestionAr": "عندما توافق شخصاً في الرأي وتقول له أنت محق:",
+    "quizOptions": [
+      "Tienes razón",
+      "Tienes frío",
+      "Tienes prisa",
+      "Tienes sueño"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "Razón تعني الصواب والعقل."
+  },
+  {
+    "id": "so-04",
+    "spanish": "Estar de acuerdo",
+    "arabic": "الموافقة والاتفاق في الرأي",
+    "phonetic": "es-TAHR deh ah-KWEHR-doh",
+    "category": "social",
+    "categoryAr": "المحادثات الاجتماعية",
+    "level": "B1",
+    "exampleEs": "Estamos totalmente de acuerdo con la propuesta que presentaste.",
+    "exampleAr": "نحن نتفق تماماً مع المقترح الذي طرحته حضرتك.",
+    "quizQuestionAr": "العبارة المعبرة عن الاتفاق والوفاق التام:",
+    "quizOptions": [
+      "Estar en contra",
+      "Estar de acuerdo",
+      "Estar cansado",
+      "Estar solo"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "Acuerdo تعني اتفاق."
+  },
+  {
+    "id": "exp-01",
+    "spanish": "Costar un ojo de la cara",
+    "arabic": "باهظ الثمن جداً / يكلف ثمناً فلكياً",
+    "phonetic": "kohs-TAHR oon OH-hoh deh lah KAH-rah",
+    "category": "expressions",
+    "categoryAr": "تعبيرات واصطلاحات",
+    "level": "B2",
+    "exampleEs": "El alquiler en esa zona histórica cuesta un ojo de la cara.",
+    "exampleAr": "الإيجار في تلك المنطقة التاريخية باهظ الثمن للغاية ومكلف جداً.",
+    "quizQuestionAr": "المعنى المجازي للتعبير الإسباني \"Costar un ojo de la cara\":",
+    "quizOptions": [
+      "رخيص للغاية",
+      "شديد الغلاء والنفاسة",
+      "غير متوفر إطلاقاً",
+      "هدية مجانية"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "يعادل بالإنجليزية to cost an arm and a leg."
+  },
+  {
+    "id": "exp-02",
+    "spanish": "Echar una mano",
+    "arabic": "تقديم يد العون والمساعدة",
+    "phonetic": "eh-CHAHR OO-nah MAH-noh",
+    "category": "expressions",
+    "categoryAr": "تعبيرات واصطلاحات",
+    "level": "A2",
+    "exampleEs": "Si necesitas mover las cajas, yo te puedo echar una mano con gusto.",
+    "exampleAr": "إذا كنت بحاجة لنقل الصناديق، يمكنني أن أمد لك يد المساعدة بكل سرور.",
+    "quizQuestionAr": "ماذا يعني التعبير الشائع \"Echar una mano\"؟",
+    "quizOptions": [
+      "ضرب شخص",
+      "المساعدة وتقديم العون",
+      "التصفيق بحرارة",
+      "المصافحة باليد"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مد اليد للمساعدة."
+  },
+  {
+    "id": "exp-03",
+    "spanish": "Ponerse las pilas",
+    "arabic": "شحذ الهمة والجدية في العمل والنشاط",
+    "phonetic": "poh-NEHR-seh lahs PEE-lahs",
+    "category": "expressions",
+    "categoryAr": "تعبيرات واصطلاحات",
+    "level": "B1",
+    "exampleEs": "Los exámenes son la próxima semana; ¡hay que ponerse las pilas ya!",
+    "exampleAr": "الامتحانات في الأسبوع المقبل؛ علينا شحذ همتنا والبدء بجدية فوراً!",
+    "quizQuestionAr": "التعبير الشهير \"Ponerse las pilas\" يُقال من أجل:",
+    "quizOptions": [
+      "الاسترخاء والنوم",
+      "التحلي بالنشاط وشحذ الهمة",
+      "شراء بطاريات جديدة",
+      "إطفاء الهاتف"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "استعارة من تركيب البطارية لإعادة الحيوية."
+  },
+  {
+    "id": "vb-01",
+    "spanish": "Lograr",
+    "arabic": "تحقيق الهدف والنجاح في إنجازه",
+    "phonetic": "loh-GRAHR",
+    "category": "verbs",
+    "categoryAr": "الأفعال الأساسية",
+    "level": "B1",
+    "exampleEs": "Con práctica constante y paciencia lograrás hablar español fluido.",
+    "exampleAr": "بالممارسة المستمرة والصبر ستحقق الطلاقة في التحدث بالإسبانية.",
+    "quizQuestionAr": "الفعل الذي يعني \"أن يحقق أو يبلغ هدفه\":",
+    "quizOptions": [
+      "Perder",
+      "Lograr",
+      "Olvidar",
+      "Dudar"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تطابق Achieve بالإنجليزية."
+  },
+  {
+    "id": "vb-02",
+    "spanish": "Desarrollar",
+    "arabic": "تطوير وتنمية المهارات",
+    "phonetic": "deh-sah-roh-YAHR",
+    "category": "verbs",
+    "categoryAr": "الأفعال الأساسية",
+    "level": "B2",
+    "exampleEs": "La academia te ayuda a desarrollar tu confianza comunicativa.",
+    "exampleAr": "تساعدك الأكاديمية على تطوير ثقتك التواصلية وطلاقتك.",
+    "quizQuestionAr": "الفعل المعبر عن التنمية والتطوير التدريجي:",
+    "quizOptions": [
+      "Desarrollar",
+      "Destruir",
+      "Frenar",
+      "Ocultar"
+    ],
+    "quizCorrectIndex": 0,
+    "quizHintAr": "مشابه لفعل Develop."
+  },
+  {
+    "id": "vb-03",
+    "spanish": "Superar",
+    "arabic": "تجاوز الصعوبات والتغلب عليها",
+    "phonetic": "soo-peh-RAHR",
+    "category": "verbs",
+    "categoryAr": "الأفعال الأساسية",
+    "level": "B1",
+    "exampleEs": "He logrado superar el miedo a equivocarme al hablar en público.",
+    "exampleAr": "تمكنت من تجاوز الخوف من ارتكاب الأخطاء عند التحدث أمام الناس.",
+    "quizQuestionAr": "فعل تخطي العوائق والانتصار على التردد:",
+    "quizOptions": [
+      "Rendirse",
+      "Superar",
+      "Caer",
+      "Retroceder"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من السمو والتغلب (Súper)."
+  },
+  {
+    "id": "adv-01",
+    "spanish": "Imprescindible",
+    "arabic": "ضروري وأساسي ولا غنى عنه إطلاقاً",
+    "phonetic": "eem-preh-seen-DEE-bleh",
+    "category": "adjectives",
+    "categoryAr": "الصفات والنعوت",
+    "level": "C1",
+    "exampleEs": "La disciplina diaria es imprescindible para dominar un idioma nuevo.",
+    "exampleAr": "الانضباط اليومي أمر لا غنى عنه إطلاقاً لإتقان لغة جديدة.",
+    "quizQuestionAr": "الكلمة الفصيحة التي تعني \"شيء جوهري لا يمكن الاستغناء عنه\":",
+    "quizOptions": [
+      "Opcional",
+      "Imprescindible",
+      "Secundario",
+      "Inútil"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "تطابق Essential / Indispensable."
+  },
+  {
+    "id": "adv-02",
+    "spanish": "Perspicaz",
+    "arabic": "ثاقب الفكر وحصيف ذو بصيرة نافذة",
+    "phonetic": "pehr-spee-KAHTH",
+    "category": "adjectives",
+    "categoryAr": "الصفات والنعوت",
+    "level": "C2",
+    "exampleEs": "Hizo un análisis muy perspicaz de la situación económica actual.",
+    "exampleAr": "قدم تحليلاً ثاقب الفكر وحصيفاً للغاية للوضع الاقتصادي الحالي.",
+    "quizQuestionAr": "الصفة التي تطلق على الشخص ذي الذكاء النافذ والفطنة العالية:",
+    "quizOptions": [
+      "Distraído",
+      "Perspicaz",
+      "Ingenuo",
+      "Lento"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "القدرة على رؤية ما وراء الظاهر بوضوح."
+  },
+  {
+    "id": "adv-03",
+    "spanish": "Elocuencia",
+    "arabic": "الفصاحة والبيان والقدرة البلاغية الرفيعة",
+    "phonetic": "eh-loh-KWEHN-syah",
+    "category": "nouns",
+    "categoryAr": "الأسماء والأشياء",
+    "level": "C1",
+    "exampleEs": "Su elocuencia al expresarse cautivó por completo a la audiencia.",
+    "exampleAr": "فصاحته وبيانه الرفيع عند التعبير أسرا الحاضرين بالكامل.",
+    "quizQuestionAr": "القدرة الرفيعة على التعبير والحديث الفصيح المؤثر:",
+    "quizOptions": [
+      "Silencio",
+      "Elocuencia",
+      "Confusión",
+      "Tartamudez"
+    ],
+    "quizCorrectIndex": 1,
+    "quizHintAr": "مشتقة من البلاغة والفصاحة Eloquence."
+  }
+]

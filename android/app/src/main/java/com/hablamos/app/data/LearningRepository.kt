@@ -56,14 +56,14 @@ class LearningRepository(private val dao: HablamosDao) {
             dao.upsertStats(
                 UserStatsEntity(
                     id = 1,
-                    userName = "Zakaria Z",
-                    totalXp = 355,
-                    streakDays = 4,
-                    learnedWordsCount = 24,
+                    userName = "طالب الأكاديمية",
+                    totalXp = 0,
+                    streakDays = 0,
+                    learnedWordsCount = 0,
                     dailyGoalMinutes = 15,
                     dailyCompletedMinutes = 0,
                     trainerSecondsToday = 0,
-                    lastStudyEpochDay = currentDay,
+                    lastStudyEpochDay = 0L,
                     ttsRate = 1.0f
                 )
             )
@@ -130,11 +130,12 @@ class LearningRepository(private val dao: HablamosDao) {
                 )
             }
 
+            val masteredCount = vocab.count { it.mastered }
             ProgressSnapshot(
                 userName = userStats.userName,
                 totalXp = userStats.totalXp,
                 streakDays = userStats.streakDays,
-                learnedWordsCount = maxOf(userStats.learnedWordsCount, vocab.count { it.mastered }),
+                learnedWordsCount = masteredCount,
                 dailyGoalMinutes = userStats.dailyGoalMinutes,
                 dailyCompletedMinutes = userStats.dailyCompletedMinutes,
                 trainerSecondsToday = userStats.trainerSecondsToday,
@@ -425,6 +426,12 @@ class LearningRepository(private val dao: HablamosDao) {
         QuizShuffler.shuffleQuiz(questions, shuffleQuestionOrder = true).take(count)
     }
 
+    suspend fun updateUserName(name: String) = withContext(Dispatchers.IO) {
+        val cleaned = name.trim().take(28).ifBlank { "طالب الأكاديمية" }
+        val current = dao.getStats() ?: UserStatsEntity()
+        dao.upsertStats(current.copy(userName = cleaned))
+    }
+
     suspend fun setDailyGoalMinutes(minutes: Int) = withContext(Dispatchers.IO) {
         val current = dao.getStats() ?: UserStatsEntity()
         dao.upsertStats(current.copy(dailyGoalMinutes = minutes.coerceIn(5, 60)))
@@ -436,6 +443,7 @@ class LearningRepository(private val dao: HablamosDao) {
     }
 
     suspend fun resetAllProgress() = withContext(Dispatchers.IO) {
+        val existingName = dao.getStats()?.userName ?: "طالب الأكاديمية"
         dao.resetAllLessonProgress()
         dao.resetAllVocabProgress()
         dao.resetStoryProgress()
@@ -445,14 +453,14 @@ class LearningRepository(private val dao: HablamosDao) {
         dao.upsertStats(
             UserStatsEntity(
                 id = 1,
-                userName = "Zakaria Z",
-                totalXp = 355,
-                streakDays = 4,
-                learnedWordsCount = 24,
+                userName = existingName,
+                totalXp = 0,
+                streakDays = 0,
+                learnedWordsCount = 0,
                 dailyGoalMinutes = 15,
                 dailyCompletedMinutes = 0,
                 trainerSecondsToday = 0,
-                lastStudyEpochDay = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis()),
+                lastStudyEpochDay = 0L,
                 ttsRate = 1.0f
             )
         )

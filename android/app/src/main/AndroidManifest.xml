@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 100% offline native application: requires zero network permissions -->
+    <!-- Required only to detect connectivity status for Don Mateo smart assistant -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:name=".HablamosApp"
         android:allowBackup="false"
