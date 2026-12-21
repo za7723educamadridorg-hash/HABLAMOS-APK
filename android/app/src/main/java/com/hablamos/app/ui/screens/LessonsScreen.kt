@@ -1,6 +1,9 @@
 package com.hablamos.app.ui.screens
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,251 +14,213 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.hablamos.app.data.CefrLevel
-import com.hablamos.app.data.LessonSummary
-import com.hablamos.app.ui.theme.RoyalEmerald
-import com.hablamos.app.ui.theme.RoyalGold
-import com.hablamos.app.ui.theme.RoyalGoldSoft
-import com.hablamos.app.ui.theme.RoyalMuted
-import com.hablamos.app.ui.theme.RoyalSuccess
+import com.hablamos.app.database.GrammarLessonEntity
+import com.hablamos.app.ui.theme.CreamBackground
+import com.hablamos.app.ui.theme.CreamBorder
+import com.hablamos.app.ui.theme.DarkGreen
+import com.hablamos.app.ui.theme.GoldDark
+import com.hablamos.app.ui.theme.GoldPrimary
+import com.hablamos.app.ui.theme.TextSecondary
 
 @Composable
 fun LessonsScreen(
-    lessons: List<LessonSummary>,
-    selectedLevel: CefrLevel,
-    searchQuery: String,
-    showBookmarkedOnly: Boolean,
-    onLevelSelected: (CefrLevel) -> Unit,
-    onSearchChanged: (String) -> Unit,
-    onToggleBookmarkedFilter: () -> Unit,
-    onToggleBookmark: (String) -> Unit,
-    onOpenLesson: (String) -> Unit
+    lessons: List<GrammarLessonEntity>,
+    onBackHome: () -> Unit,
+    onOpenLesson: (String) -> Unit,
+    onToggleBookmark: (String, Boolean) -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = onSearchChanged,
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("ابحث في 140 قاعدة نحوية بالعربية أو الإسبانية...") },
-                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { onSearchChanged("") }) {
-                            Icon(Icons.Rounded.Close, contentDescription = "مسح البحث")
-                        }
-                    }
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp)
-            )
+    var selectedLevel by remember { mutableStateOf("الكل") }
+    var search by remember { mutableStateOf("") }
+    var onlyBookmarked by remember { mutableStateOf(false) }
 
-            LazyRow(
+    val levels = listOf("الكل", "A1", "A2", "B1", "B2", "C1", "C2")
+
+    val filtered = remember(lessons, selectedLevel, search, onlyBookmarked) {
+        lessons.filter { l ->
+            val lvlOk = selectedLevel == "الكل" || l.level == selectedLevel
+            val bmOk = !onlyBookmarked || l.bookmarked
+            val q = search.trim().lowercase()
+            val qOk = q.isEmpty() ||
+                l.titleEs.lowercase().contains(q) ||
+                l.titleAr.contains(q) ||
+                l.summaryAr.contains(q)
+            lvlOk && bmOk && qOk
+        }
+    }
+
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(CreamBackground),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            Card(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(1.dp, CreamBorder),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "أكاديمية القواعد (A1-C2)",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = DarkGreen
+                        )
+                        Text(
+                            text = "${lessons.size} درساً · ${lessons.count { it.completed }} مكتمل · شرح عربي وأمثلة واختبارات",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextSecondary
+                        )
+                    }
+                    BackToHomeButton(onClick = onBackHome)
+                }
+            }
+        }
+
+        item {
+            OutlinedTextField(
+                value = search,
+                onValueChange = { search = it },
+                placeholder = { Text("ابحث في القواعد (مثال: Presente, Ser, Estar)...") },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = TextSecondary) },
+                singleLine = true,
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White,
+                    focusedBorderColor = DarkGreen,
+                    unfocusedBorderColor = CreamBorder
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                item {
-                    FilterChip(
-                        selected = showBookmarkedOnly,
-                        onClick = onToggleBookmarkedFilter,
-                        label = { Text("المحفوظة") },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = if (showBookmarkedOnly) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = RoyalGoldSoft,
-                            selectedLabelColor = RoyalEmerald
-                        )
+                levels.forEach { lvl ->
+                    FilterLevelChip(
+                        label = lvl,
+                        selected = selectedLevel == lvl,
+                        useGoldActive = true,
+                        onClick = { selectedLevel = lvl }
                     )
                 }
-                items(CefrLevel.entries) { level ->
-                    FilterChip(
-                        selected = selectedLevel == level,
-                        onClick = { onLevelSelected(level) },
-                        label = {
-                            Text(if (level == CefrLevel.ALL) level.labelAr else level.code)
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = RoyalEmerald,
-                            selectedLabelColor = Color.White
-                        )
-                    )
-                }
-            }
-
-            Text(
-                text = "عدد الدروس المعروضة: ${lessons.size}",
-                style = MaterialTheme.typography.labelMedium,
-                color = RoyalMuted
-            )
-        }
-
-        if (lessons.isEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = "لا توجد دروس مطابقة لبحثك.",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = RoyalMuted
+                FilterCategoryChip(
+                    label = "المفضلة",
+                    selected = onlyBookmarked,
+                    activeColor = DarkGreen,
+                    onClick = { onlyBookmarked = !onlyBookmarked }
                 )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(items = lessons, key = { it.id }) { lesson ->
-                    LessonListItem(
-                        lesson = lesson,
-                        onClick = { onOpenLesson(lesson.id) },
-                        onToggleBookmark = { onToggleBookmark(lesson.id) }
-                    )
-                }
-            }
         }
-    }
-}
 
-@Composable
-private fun LessonListItem(
-    lesson: LessonSummary,
-    onClick: () -> Unit,
-    onToggleBookmark: () -> Unit
-) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Icon(
-                imageVector = if (lesson.isCompleted) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                contentDescription = null,
-                tint = if (lesson.isCompleted) RoyalSuccess else RoyalMuted.copy(alpha = 0.5f),
+        items(filtered, key = { it.id }) { lesson ->
+            Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(
+                    1.dp,
+                    if (lesson.completed) DarkGreen.copy(alpha = 0.45f) else CreamBorder
+                ),
                 modifier = Modifier
-                    .padding(top = 2.dp)
-                    .size(22.dp)
-            )
-
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    .fillMaxWidth()
+                    .clickable { onOpenLesson(lesson.id) }
+            ) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    LevelBadge(level = lesson.level)
-                    Text(
-                        text = "درس #${lesson.orderIndex}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = RoyalMuted
-                    )
-                    if (lesson.bestQuizScore > 0) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CefrBadge(level = lesson.level)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = "الدرس ${lesson.orderIndex}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = GoldDark,
+                                fontWeight = FontWeight.Bold
+                            )
+                            if (lesson.completed) {
+                                Spacer(Modifier.width(6.dp))
+                                Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = DarkGreen, modifier = Modifier.size(16.dp))
+                            }
+                        }
+                        Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "أفضل نتيجة: ${lesson.bestQuizScore}/${lesson.totalQuizQuestions}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = RoyalSuccess
+                            text = lesson.titleEs,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = DarkGreen,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = lesson.titleAr,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextSecondary
+                        )
+                        if (lesson.totalQuestions > 0) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = "أفضل نتيجة: ${lesson.bestScore}/${lesson.totalQuestions}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = DarkGreen,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                    IconButton(onClick = { onToggleBookmark(lesson.id, lesson.bookmarked) }) {
+                        Icon(
+                            imageVector = if (lesson.bookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                            contentDescription = "حفظ",
+                            tint = if (lesson.bookmarked) GoldPrimary else TextSecondary
                         )
                     }
                 }
-                Text(
-                    text = lesson.titleAr,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = lesson.titleEs,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = RoyalMuted
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = "3 أمثلة مترجمة • 3 تمارين متدرجة",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = RoyalEmerald
-                )
-            }
-
-            IconButton(onClick = onToggleBookmark) {
-                Icon(
-                    imageVector = if (lesson.isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                    contentDescription = "حفظ الدرس",
-                    tint = if (lesson.isBookmarked) RoyalGold else RoyalMuted
-                )
             }
         }
-    }
-}
 
-@Composable
-fun LevelBadge(level: String) {
-    Surface(
-        color = when (level) {
-            "A1", "A2" -> Color(0xFFD1FAE5)
-            "B1", "B2" -> Color(0xFFFEF3C7)
-            else -> Color(0xFFEDE9FE)
-        },
-        shape = RoundedCornerShape(8.dp)
-    ) {
-        Text(
-            text = level,
-            style = MaterialTheme.typography.labelMedium,
-            color = when (level) {
-                "A1", "A2" -> Color(0xFF065F46)
-                "B1", "B2" -> Color(0xFF92400E)
-                else -> Color(0xFF5B21B6)
-            },
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-            fontWeight = FontWeight.Bold
-        )
+        item { Spacer(Modifier.height(14.dp)) }
     }
 }

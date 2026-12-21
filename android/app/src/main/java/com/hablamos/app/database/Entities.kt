@@ -5,8 +5,8 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "lessons")
-data class LessonEntity(
+@Entity(tableName = "grammar_lessons")
+data class GrammarLessonEntity(
     @PrimaryKey val id: String,
     val orderIndex: Int,
     val slug: String,
@@ -14,14 +14,19 @@ data class LessonEntity(
     val topic: String,
     val titleEs: String,
     val titleAr: String,
-    val summaryAr: String
+    val summaryAr: String,
+    val completed: Boolean = false,
+    val bookmarked: Boolean = false,
+    val bestScore: Int = 0,
+    val totalQuestions: Int = 0,
+    val lastStudiedAt: Long = 0L
 )
 
 @Entity(
     tableName = "lesson_examples",
     foreignKeys = [
         ForeignKey(
-            entity = LessonEntity::class,
+            entity = GrammarLessonEntity::class,
             parentColumns = ["id"],
             childColumns = ["lessonId"],
             onDelete = ForeignKey.CASCADE
@@ -29,7 +34,7 @@ data class LessonEntity(
     ],
     indices = [Index("lessonId")]
 )
-data class RuleExampleEntity(
+data class LessonExampleEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val lessonId: String,
     val orderIndex: Int,
@@ -44,7 +49,7 @@ data class RuleExampleEntity(
     tableName = "quiz_questions",
     foreignKeys = [
         ForeignKey(
-            entity = LessonEntity::class,
+            entity = GrammarLessonEntity::class,
             parentColumns = ["id"],
             childColumns = ["lessonId"],
             onDelete = ForeignKey.CASCADE
@@ -60,16 +65,13 @@ data class QuizQuestionEntity(
     val difficultyAr: String,
     val questionEs: String,
     val questionAr: String,
-    val optionA: String,
-    val optionB: String,
-    val optionC: String,
-    val optionD: String,
+    val optionsJson: String,
     val correctIndex: Int,
     val explanationAr: String
 )
 
-@Entity(tableName = "vocabulary")
-data class VocabularyEntity(
+@Entity(tableName = "vocab_words")
+data class VocabWordEntity(
     @PrimaryKey val id: String,
     val spanish: String,
     val arabic: String,
@@ -79,32 +81,58 @@ data class VocabularyEntity(
     val level: String,
     val exampleEs: String,
     val exampleAr: String,
-    val isMastered: Boolean = false
+    val quizQuestionAr: String = "",
+    val quizOptionsJson: String = "[]",
+    val quizCorrectIndex: Int = 0,
+    val quizHintAr: String = "",
+    val mastered: Boolean = false,
+    val saved: Boolean = false
 )
 
-@Entity(tableName = "lesson_progress")
-data class LessonProgressEntity(
+@Entity(tableName = "story_progress")
+data class StoryProgressEntity(
+    @PrimaryKey val storyId: String,
+    val isRead: Boolean = false,
+    val bestScore: Int = 0,
+    val totalQuestions: Int = 0,
+    val updatedAt: Long = 0L
+)
+
+@Entity(tableName = "letter_progress")
+data class LetterProgressEntity(
+    @PrimaryKey val letterId: String,
+    val isRead: Boolean = false,
+    val bestScore: Int = 0,
+    val totalQuestions: Int = 0,
+    val updatedAt: Long = 0L
+)
+
+@Entity(tableName = "pack_lesson_progress")
+data class PackLessonProgressEntity(
     @PrimaryKey val lessonId: String,
-    val isCompleted: Boolean = false,
-    val isBookmarked: Boolean = false,
-    val bestQuizScore: Int = 0,
-    val totalQuizQuestions: Int = 3,
-    val lastStudiedAt: Long = 0L
+    val packId: String,
+    val completed: Boolean = false,
+    val bestScore: Int = 0,
+    val totalQuestions: Int = 0,
+    val updatedAt: Long = 0L
 )
 
-@Entity(tableName = "quiz_attempts")
-data class QuizAttemptEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val lessonId: String,
-    val correctCount: Int,
-    val totalCount: Int,
-    val timestamp: Long
+@Entity(tableName = "saved_sentences")
+data class SavedSentenceEntity(
+    @PrimaryKey val sentenceId: String,
+    val savedAt: Long = 0L
 )
 
 @Entity(tableName = "user_stats")
 data class UserStatsEntity(
     @PrimaryKey val id: Int = 1,
-    val totalXp: Int = 0,
-    val streakDays: Int = 1,
-    val lastActiveDay: Long = 0L
+    val userName: String = "Zakaria Z",
+    val totalXp: Int = 355,
+    val streakDays: Int = 4,
+    val learnedWordsCount: Int = 24,
+    val dailyGoalMinutes: Int = 15,
+    val dailyCompletedMinutes: Int = 0,
+    val trainerSecondsToday: Int = 0,
+    val lastStudyEpochDay: Long = 0L,
+    val ttsRate: Float = 1.0f
 )

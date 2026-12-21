@@ -2,7 +2,12 @@
 <resources>
     <string name="app_name">Hablamos Español 2027</string>
     <string name="nav_home">الرئيسية</string>
-    <string name="nav_lessons">الدروس</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_mycenter">مركزي</string>
+    <string name="nav_packs">الباقات</string>
+    <string name="nav_letters">الرسائل</string>
     <string name="nav_vocabulary">المفردات</string>
-    <string name="nav_progress">التقدم</string>
+    <string name="nav_sentences">الجمل</string>
+    <string name="nav_grammar">القواعد</string>
+    <string name="nav_trainer">المدرب</string>
 </resources>

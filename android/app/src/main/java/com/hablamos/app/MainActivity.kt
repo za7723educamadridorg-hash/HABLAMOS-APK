@@ -1,43 +1,73 @@
 package com.hablamos.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.LocalLibrary
+import androidx.compose.material.icons.rounded.MailOutline
 import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -47,48 +77,59 @@ import androidx.navigation.navArgument
 import com.hablamos.app.ui.screens.HomeScreen
 import com.hablamos.app.ui.screens.LessonDetailScreen
 import com.hablamos.app.ui.screens.LessonsScreen
-import com.hablamos.app.ui.screens.ProgressScreen
+import com.hablamos.app.ui.screens.LetterDetailScreen
+import com.hablamos.app.ui.screens.LettersScreen
+import com.hablamos.app.ui.screens.LibraryScreen
+import com.hablamos.app.ui.screens.MyCenterScreen
+import com.hablamos.app.ui.screens.PackDetailScreen
+import com.hablamos.app.ui.screens.PacksScreen
 import com.hablamos.app.ui.screens.QuizScreen
+import com.hablamos.app.ui.screens.SentencesScreen
+import com.hablamos.app.ui.screens.StoryDetailScreen
+import com.hablamos.app.ui.screens.TrainerScreen
 import com.hablamos.app.ui.screens.VocabularyScreen
-import com.hablamos.app.ui.theme.HablamosTheme
-import com.hablamos.app.ui.theme.RoyalEmerald
-import com.hablamos.app.ui.theme.RoyalEmeraldDeep
-import com.hablamos.app.ui.theme.RoyalGold
-import com.hablamos.app.ui.theme.RoyalIvory
+import com.hablamos.app.ui.theme.CreamBackground
+import com.hablamos.app.ui.theme.CreamBorder
+import com.hablamos.app.ui.theme.DarkGreen
+import com.hablamos.app.ui.theme.GoldDark
+import com.hablamos.app.ui.theme.GoldPrimary
+import com.hablamos.app.ui.theme.GoldSoft
+import com.hablamos.app.ui.theme.HablamosRoyalTheme
+import com.hablamos.app.ui.theme.RoyalNavy
+import com.hablamos.app.ui.theme.RubyRed
+import com.hablamos.app.ui.theme.TextSecondary
 import com.hablamos.app.viewmodel.HablamosViewModel
 
-private sealed class NavRoute(
+private data class NavTab(
     val route: String,
     val label: String,
-    val icon: ImageVector? = null
-) {
-    data object Home : NavRoute("home", "الرئيسية", Icons.Rounded.Home)
-    data object Lessons : NavRoute("lessons", "الدروس", Icons.Rounded.MenuBook)
-    data object Vocabulary : NavRoute("vocabulary", "المفردات", Icons.Rounded.Translate)
-    data object Progress : NavRoute("progress", "التقدم", Icons.Rounded.BarChart)
-    data object LessonDetail : NavRoute("lesson_detail/{lessonId}", "تفاصيل الدرس") {
-        fun create(lessonId: String) = "lesson_detail/$lessonId"
-    }
-    data object Quiz : NavRoute("quiz/{lessonId}", "الاختبار") {
-        fun create(lessonId: String) = "quiz/$lessonId"
-    }
+    val icon: ImageVector
+)
 
-    companion object {
-        val bottomItems = listOf(Home, Lessons, Vocabulary, Progress)
-    }
-}
+private val bottomTabs = listOf(
+    NavTab("home", "الرئيسية", Icons.Rounded.Home),
+    NavTab("library", "المكتبة", Icons.Rounded.LocalLibrary),
+    NavTab("mycenter", "مركزي", Icons.Rounded.Person),
+    NavTab("packs", "الباقات", Icons.Rounded.CollectionsBookmark),
+    NavTab("letters", "الرسائل", Icons.Rounded.MailOutline),
+    NavTab("vocabulary", "المفردات", Icons.Rounded.MenuBook),
+    NavTab("sentences", "الجمل", Icons.Rounded.FormatQuote),
+    NavTab("grammar", "القواعد", Icons.Rounded.School),
+    NavTab("trainer", "المدرب", Icons.Rounded.AutoAwesome)
+)
 
 class MainActivity : ComponentActivity() {
+    private val viewModel: HablamosViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Always allow screenshots and screen recording for learners and social sharing
+        // Allow screenshots & screen recording
         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
 
         setContent {
-            HablamosTheme {
+            HablamosRoyalTheme {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    HablamosNativeApp()
+                    HablamosRootApp(viewModel = viewModel)
                 }
             }
         }
@@ -100,229 +141,579 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HablamosNativeApp(viewModel: HablamosViewModel = viewModel()) {
+private fun HablamosRootApp(viewModel: HablamosViewModel) {
+    val isReady by viewModel.isReady.collectAsState()
+    val progress by viewModel.progress.collectAsState()
+    val lessons by viewModel.lessons.collectAsState()
+    val bookmarkedLessons by viewModel.bookmarkedLessons.collectAsState()
+    val vocabWords by viewModel.vocabWords.collectAsState()
+    val savedVocab by viewModel.savedVocab.collectAsState()
+    val stories by viewModel.stories.collectAsState()
+    val letters by viewModel.letters.collectAsState()
+    val sentences by viewModel.sentences.collectAsState()
+    val packs by viewModel.packs.collectAsState()
+    val selectedLessonDetail by viewModel.selectedLessonDetail.collectAsState()
+    val activeQuizSession by viewModel.activeQuizSession.collectAsState()
+    val trainerMessages by viewModel.trainerMessages.collectAsState()
+
     val navController = rememberNavController()
-    val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = backStackEntry?.destination?.route
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route ?: "home"
+    val context = LocalContext.current
 
-    val isSeeding by viewModel.isSeeding.collectAsStateWithLifecycle()
-    val allLessons by viewModel.allLessons.collectAsStateWithLifecycle()
-    val filteredLessons by viewModel.filteredLessons.collectAsStateWithLifecycle()
-    val selectedLevel by viewModel.selectedLevel.collectAsStateWithLifecycle()
-    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
-    val showBookmarkedOnly by viewModel.showBookmarkedOnly.collectAsStateWithLifecycle()
-    val filteredVocab by viewModel.filteredVocabulary.collectAsStateWithLifecycle()
-    val vocabLevel by viewModel.vocabLevel.collectAsStateWithLifecycle()
-    val vocabSearch by viewModel.vocabSearch.collectAsStateWithLifecycle()
-    val progress by viewModel.progress.collectAsStateWithLifecycle()
-    val detailState by viewModel.detailState.collectAsStateWithLifecycle()
-    val quizState by viewModel.quizState.collectAsStateWithLifecycle()
+    var showSettingsDialog by remember { mutableStateOf(false) }
+    var showInboxDialog by remember { mutableStateOf(false) }
 
-    val isTopLevel = currentRoute in NavRoute.bottomItems.map { it.route }
-    val topBarTitle = when {
-        currentRoute == NavRoute.Home.route -> "Hablamos Español 2027"
-        currentRoute == NavRoute.Lessons.route -> "القواعد الإسبانية (140)"
-        currentRoute == NavRoute.Vocabulary.route -> "المفردات الأساسية"
-        currentRoute == NavRoute.Progress.route -> "تقدمك التعليمي"
-        currentRoute?.startsWith("lesson_detail/") == true -> detailState.lesson?.level?.let { "قاعدة — $it" } ?: "تفاصيل الدرس"
-        currentRoute?.startsWith("quiz/") == true -> "تمارين القاعدة"
-        else -> "Hablamos Español 2027"
+    fun navigateTop(route: String) {
+        navController.navigate(route) {
+            popUpTo("home") { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    if (!isReady) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(CreamBackground),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Image(
+                    painter = painterResource(id = R.drawable.academy_emblem),
+                    contentDescription = "HABLAMOS 2027",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(84.dp)
+                        .clip(CircleShape)
+                        .border(2.dp, GoldPrimary, CircleShape)
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "HABLAMOS 2027",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = DarkGreen,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Spacer(Modifier.height(8.dp))
+                Text("جارٍ تجهيز المحتوى المحلي بالكامل...", color = TextSecondary)
+                Spacer(Modifier.height(16.dp))
+                CircularProgressIndicator(color = GoldPrimary)
+            }
+        }
+        return
     }
 
     Scaffold(
-        containerColor = RoyalIvory,
+        containerColor = CreamBackground,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = topBarTitle,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                },
-                navigationIcon = {
-                    if (!isTopLevel) {
-                        IconButton(onClick = { navController.popBackStack() }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "رجوع",
-                                tint = RoyalGold
-                            )
-                        }
+            HablamosTopBar(
+                userName = progress.userName,
+                onSettingsClick = { showSettingsDialog = true },
+                onMailClick = { showInboxDialog = true },
+                onShareClick = {
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            "Hablamos Español 2027 — 140 درس قواعد، 7 باقات مجانية، 59 مفردة، 11 جملة، رسائل وقصص إسبانية 100% دون إنترنت!"
+                        )
                     }
+                    context.startActivity(Intent.createChooser(shareIntent, "مشاركة Hablamos 2027"))
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = RoyalEmeraldDeep,
-                    titleContentColor = Color.White
-                )
+                onProfileClick = { navigateTop("mycenter") },
+                onLogoClick = { navigateTop("home") }
             )
         },
         bottomBar = {
-            if (isTopLevel) {
-                NavigationBar(
-                    containerColor = RoyalEmeraldDeep,
-                    contentColor = Color.White
-                ) {
-                    NavRoute.bottomItems.forEach { item ->
-                        val selected = currentRoute == item.route
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                navController.navigate(item.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = {
-                                item.icon?.let { Icon(it, contentDescription = item.label) }
-                            },
-                            label = { Text(item.label) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = RoyalEmeraldDeep,
-                                selectedTextColor = RoyalGold,
-                                indicatorColor = RoyalGold,
-                                unselectedIconColor = Color.White.copy(alpha = 0.72f),
-                                unselectedTextColor = Color.White.copy(alpha = 0.72f)
-                            )
-                        )
-                    }
-                }
+            val activeTabRoute = when {
+                currentRoute.startsWith("lesson_detail") -> "grammar"
+                currentRoute.startsWith("story_detail") -> "library"
+                currentRoute.startsWith("letter_detail") -> "letters"
+                currentRoute.startsWith("pack_detail") -> "packs"
+                currentRoute.startsWith("vocab_saved") -> "vocabulary"
+                currentRoute.startsWith("quiz") -> ""
+                else -> currentRoute
+            }
+            if (currentRoute != "quiz") {
+                HablamosBottomNavBar(
+                    activeRoute = activeTabRoute,
+                    onSelectTab = { navigateTop(it) }
+                )
             }
         }
-    ) { innerPadding ->
-        if (isSeeding) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = RoyalEmerald)
-            }
-            return@Scaffold
-        }
-
+    ) { paddingValues ->
         NavHost(
             navController = navController,
-            startDestination = NavRoute.Home.route,
+            startDestination = "home",
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(paddingValues)
         ) {
-            composable(NavRoute.Home.route) {
-                val nextLesson = allLessons.firstOrNull { !it.isCompleted } ?: allLessons.firstOrNull()
+            composable("home") {
                 HomeScreen(
                     progress = progress,
-                    nextLesson = nextLesson,
-                    onOpenLesson = { lessonId ->
-                        navController.navigate(NavRoute.LessonDetail.create(lessonId))
-                    },
-                    onSelectLevel = { level ->
-                        viewModel.setLevelFilter(level)
-                        navController.navigate(NavRoute.Lessons.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onOpenLessonsTab = {
-                        navController.navigate(NavRoute.Lessons.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    onOpenVocabTab = {
-                        navController.navigate(NavRoute.Vocabulary.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
+                    featuredLetter = letters.firstOrNull(),
+                    onOpenPacks = { navigateTop("packs") },
+                    onOpenLibrary = { navigateTop("library") },
+                    onOpenSavedVocab = { navController.navigate("vocab_saved") },
+                    onOpenLetters = { navigateTop("letters") },
+                    onOpenLetterDetail = { id -> navController.navigate("letter_detail/$id") },
+                    onOpenSentences = { navigateTop("sentences") },
+                    onOpenGrammar = { navigateTop("grammar") },
+                    onOpenVocab = { navigateTop("vocabulary") },
+                    onOpenTrainer = { navigateTop("trainer") },
+                    onOpenMyCenter = { navigateTop("mycenter") }
                 )
             }
 
-            composable(NavRoute.Lessons.route) {
-                LessonsScreen(
-                    lessons = filteredLessons,
-                    selectedLevel = selectedLevel,
-                    searchQuery = searchQuery,
-                    showBookmarkedOnly = showBookmarkedOnly,
-                    onLevelSelected = viewModel::setLevelFilter,
-                    onSearchChanged = viewModel::setSearchQuery,
-                    onToggleBookmarkedFilter = viewModel::toggleBookmarkedOnly,
-                    onToggleBookmark = viewModel::toggleBookmark,
-                    onOpenLesson = { lessonId ->
-                        navController.navigate(NavRoute.LessonDetail.create(lessonId))
-                    }
-                )
-            }
-
-            composable(NavRoute.Vocabulary.route) {
-                VocabularyScreen(
-                    words = filteredVocab,
-                    selectedLevel = vocabLevel,
-                    searchQuery = vocabSearch,
-                    onLevelSelected = viewModel::setVocabLevel,
-                    onSearchChanged = viewModel::setVocabSearch,
-                    onSpeakSpanish = viewModel::speakSpanish,
-                    onToggleMastered = viewModel::toggleWordMastered
-                )
-            }
-
-            composable(NavRoute.Progress.route) {
-                ProgressScreen(
-                    progress = progress,
-                    onResetProgress = viewModel::resetAllProgress
+            composable("library") {
+                LibraryScreen(
+                    stories = stories,
+                    savedVocabCount = progress.savedVocabCount,
+                    onBackHome = { navigateTop("home") },
+                    onOpenSavedVocab = { navController.navigate("vocab_saved") },
+                    onOpenStory = { id -> navController.navigate("story_detail/$id") }
                 )
             }
 
             composable(
-                route = NavRoute.LessonDetail.route,
+                route = "story_detail/{storyId}",
+                arguments = listOf(navArgument("storyId") { type = NavType.StringType })
+            ) { backStack ->
+                val id = backStack.arguments?.getString("storyId") ?: ""
+                val story = stories.firstOrNull { it.id == id }
+                StoryDetailScreen(
+                    story = story,
+                    onBack = { navController.popBackStack() },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onMarkRead = { viewModel.markStoryRead(it) },
+                    onSaveVocab = { es, ar, lvl -> viewModel.saveCustomVocab(es, ar, lvl) },
+                    onStartQuiz = {
+                        viewModel.startStoryQuiz(it)
+                        navController.navigate("quiz")
+                    }
+                )
+            }
+
+            composable("mycenter") {
+                MyCenterScreen(
+                    progress = progress,
+                    savedVocab = savedVocab,
+                    bookmarkedLessons = bookmarkedLessons,
+                    onBackHome = { navigateTop("home") },
+                    onAddStudyMinutes = { viewModel.logStudyMinutes(it) },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onOpenLesson = { id -> navController.navigate("lesson_detail/$id") },
+                    onRemoveSavedVocab = { id -> viewModel.toggleVocabSaved(id, true) },
+                    onResetProgress = { viewModel.resetAllProgress() }
+                )
+            }
+
+            composable("packs") {
+                PacksScreen(
+                    packs = packs,
+                    onBackHome = { navigateTop("home") },
+                    onOpenPack = { id -> navController.navigate("pack_detail/$id") }
+                )
+            }
+
+            composable(
+                route = "pack_detail/{packId}",
+                arguments = listOf(navArgument("packId") { type = NavType.StringType })
+            ) { backStack ->
+                val id = backStack.arguments?.getString("packId") ?: ""
+                val pack = packs.firstOrNull { it.id == id }
+                PackDetailScreen(
+                    pack = pack,
+                    onBack = { navController.popBackStack() },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onMarkCompleted = { pId, lId -> viewModel.markPackLessonCompleted(pId, lId) },
+                    onStartQuiz = { pId, lesson ->
+                        viewModel.startPackLessonQuiz(pId, lesson)
+                        navController.navigate("quiz")
+                    }
+                )
+            }
+
+            composable("letters") {
+                LettersScreen(
+                    letters = letters,
+                    onBackHome = { navigateTop("home") },
+                    onOpenLetter = { id -> navController.navigate("letter_detail/$id") }
+                )
+            }
+
+            composable(
+                route = "letter_detail/{letterId}",
+                arguments = listOf(navArgument("letterId") { type = NavType.StringType })
+            ) { backStack ->
+                val id = backStack.arguments?.getString("letterId") ?: ""
+                val letter = letters.firstOrNull { it.id == id }
+                LetterDetailScreen(
+                    letter = letter,
+                    onBack = { navController.popBackStack() },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onMarkRead = { viewModel.markLetterRead(it) },
+                    onStartQuiz = {
+                        viewModel.startLetterQuiz(it)
+                        navController.navigate("quiz")
+                    }
+                )
+            }
+
+            composable("vocabulary") {
+                VocabularyScreen(
+                    words = vocabWords,
+                    initialSavedOnly = false,
+                    onBackHome = { navigateTop("home") },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onToggleSave = { id, cur -> viewModel.toggleVocabSaved(id, cur) },
+                    onToggleMastered = { id, cur -> viewModel.toggleVocabMastered(id, cur) },
+                    onStartVocabQuiz = { savedOnly ->
+                        viewModel.startVocabQuiz(onlySaved = savedOnly)
+                        navController.navigate("quiz")
+                    }
+                )
+            }
+
+            composable("vocab_saved") {
+                VocabularyScreen(
+                    words = vocabWords,
+                    initialSavedOnly = true,
+                    onBackHome = { navigateTop("home") },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onToggleSave = { id, cur -> viewModel.toggleVocabSaved(id, cur) },
+                    onToggleMastered = { id, cur -> viewModel.toggleVocabMastered(id, cur) },
+                    onStartVocabQuiz = { savedOnly ->
+                        viewModel.startVocabQuiz(onlySaved = savedOnly)
+                        navController.navigate("quiz")
+                    }
+                )
+            }
+
+            composable("sentences") {
+                SentencesScreen(
+                    sentences = sentences,
+                    onBackHome = { navigateTop("home") },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onToggleSave = { id, cur -> viewModel.toggleSentenceSaved(id, cur) }
+                )
+            }
+
+            composable("grammar") {
+                LessonsScreen(
+                    lessons = lessons,
+                    onBackHome = { navigateTop("home") },
+                    onOpenLesson = { id -> navController.navigate("lesson_detail/$id") },
+                    onToggleBookmark = { id, cur -> viewModel.toggleBookmark(id, cur) }
+                )
+            }
+
+            composable(
+                route = "lesson_detail/{lessonId}",
                 arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
-            ) { entry ->
-                val lessonId = entry.arguments?.getString("lessonId").orEmpty()
+            ) { backStack ->
+                val lessonId = backStack.arguments?.getString("lessonId") ?: ""
                 LaunchedEffect(lessonId) {
                     viewModel.loadLessonDetail(lessonId)
                 }
                 LessonDetailScreen(
-                    state = detailState,
-                    onSpeakSpanish = viewModel::speakSpanish,
-                    onToggleBookmark = viewModel::toggleBookmark,
-                    onToggleCompleted = viewModel::toggleLessonCompleted,
+                    detail = selectedLessonDetail,
+                    onBack = { navController.popBackStack() },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onToggleBookmark = { id, cur -> viewModel.toggleBookmark(id, cur) },
                     onStartQuiz = { id ->
-                        navController.navigate(NavRoute.Quiz.create(id))
+                        viewModel.startGrammarQuiz(id)
+                        navController.navigate("quiz")
                     }
                 )
             }
 
-            composable(
-                route = NavRoute.Quiz.route,
-                arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
-            ) { entry ->
-                val lessonId = entry.arguments?.getString("lessonId").orEmpty()
-                LaunchedEffect(lessonId) {
-                    viewModel.startQuiz(lessonId)
-                }
-                QuizScreen(
-                    state = quizState,
-                    onSelectOption = viewModel::selectQuizOption,
-                    onCheckAnswer = viewModel::checkQuizAnswer,
-                    onNextQuestion = viewModel::nextQuizQuestion,
-                    onRetryQuiz = { viewModel.startQuiz(lessonId) },
-                    onFinish = { navController.popBackStack() }
+            composable("trainer") {
+                TrainerScreen(
+                    progress = progress,
+                    messages = trainerMessages,
+                    onSendPrompt = { mode, level, loc, text ->
+                        viewModel.sendTrainerPrompt(mode, level, loc, text)
+                    },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onStartRandomQuiz = {
+                        viewModel.startRandomTrainerQuiz()
+                        navController.navigate("quiz")
+                    },
+                    onStartVocabQuiz = { savedOnly ->
+                        viewModel.startVocabQuiz(onlySaved = savedOnly)
+                        navController.navigate("quiz")
+                    },
+                    onOpenSavedVocab = { navController.navigate("vocab_saved") },
+                    onOpenMyCenter = { navigateTop("mycenter") }
                 )
+            }
+
+            composable("quiz") {
+                QuizScreen(
+                    session = activeQuizSession,
+                    onBack = { navController.popBackStack() },
+                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                    onFinishQuiz = { score, total -> viewModel.finishActiveQuiz(score, total) },
+                    onReshuffleRetry = { viewModel.reshuffleActiveQuiz() }
+                )
+            }
+        }
+    }
+
+    if (showInboxDialog) {
+        AlertDialog(
+            onDismissRequest = { showInboxDialog = false },
+            title = { Text("البريد المحلي · الرسائل", color = DarkGreen, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    viewModel.inboxMessages.forEach { msg ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = CreamBackground,
+                            border = BorderStroke(1.dp, CreamBorder),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(10.dp)) {
+                                Text(msg.titleAr, fontWeight = FontWeight.Bold, color = DarkGreen)
+                                Text("${msg.sender} · ${msg.dateLabel}", style = MaterialTheme.typography.labelMedium, color = GoldDark)
+                                Spacer(Modifier.height(4.dp))
+                                Text(msg.bodyAr, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showInboxDialog = false
+                    navigateTop("letters")
+                }) { Text("فتح قسم الرسائل", color = DarkGreen, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSettingsDialog = false; showInboxDialog = false }) { Text("إغلاق") }
+            }
+        )
+    }
+
+    if (showSettingsDialog) {
+        AlertDialog(
+            onDismissRequest = { showSettingsDialog = false },
+            title = { Text("الإعدادات المحلية", color = DarkGreen, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "التطبيق يعمل 100% دون اتصال بالإنترنت وبقاعدة بيانات Room محلية.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text("الهدف اليومي الحالي: ${progress.dailyGoalMinutes} دقيقة", fontWeight = FontWeight.Bold, color = DarkGreen)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(10, 15, 20, 30).forEach { mins ->
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (progress.dailyGoalMinutes == mins) GoldPrimary else CreamBackground,
+                                border = BorderStroke(1.dp, CreamBorder),
+                                modifier = Modifier.clickable { viewModel.setDailyGoalMinutes(mins) }
+                            ) {
+                                Text(
+                                    text = "$mins د",
+                                    color = DarkGreen,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    TextButton(
+                        onClick = {
+                            viewModel.resetAllProgress()
+                            showSettingsDialog = false
+                        }
+                    ) {
+                        Text("إعادة ضبط التقدم", color = RubyRed, fontWeight = FontWeight.Bold)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showSettingsDialog = false }) { Text("حسناً", color = DarkGreen, fontWeight = FontWeight.Bold) }
+            }
+        )
+    }
+}
+
+@Composable
+private fun HablamosTopBar(
+    userName: String,
+    onSettingsClick: () -> Unit,
+    onMailClick: () -> Unit,
+    onShareClick: () -> Unit,
+    onProfileClick: () -> Unit,
+    onLogoClick: () -> Unit
+) {
+    Surface(
+        color = CreamBackground,
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            // Right side in RTL: Emblem + HABLAMOS 2027
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable(onClick = onLogoClick)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.academy_emblem),
+                    contentDescription = "HABLAMOS 2027",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .border(1.dp, GoldPrimary, CircleShape)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = "HABLAMOS 2027",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = DarkGreen,
+                    fontWeight = FontWeight.ExtraBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    fontSize = 13.sp
+                )
+            }
+
+            // Left side in RTL: Profile Zakaria Z + Mail + Share + Settings
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = GoldSoft.copy(alpha = 0.6f),
+                    border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.7f)),
+                    modifier = Modifier.clickable(onClick = onProfileClick)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .background(DarkGreen, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = userName.firstOrNull()?.uppercase() ?: "Z",
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                        }
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = userName,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = DarkGreen,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                TopCircleIcon(icon = Icons.Rounded.MailOutline, description = "البريد", onClick = onMailClick)
+                TopCircleIcon(icon = Icons.Rounded.Share, description = "مشاركة", onClick = onShareClick)
+                TopCircleIcon(icon = Icons.Rounded.Settings, description = "الإعدادات", onClick = onSettingsClick)
+            }
+        }
+    }
+}
+
+@Composable
+private fun TopCircleIcon(
+    icon: ImageVector,
+    description: String,
+    onClick: () -> Unit
+) {
+    Surface(
+        shape = CircleShape,
+        color = Color.White,
+        border = BorderStroke(1.dp, CreamBorder),
+        modifier = Modifier
+            .size(34.dp)
+            .clickable(onClick = onClick)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                imageVector = icon,
+                contentDescription = description,
+                tint = DarkGreen,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun HablamosBottomNavBar(
+    activeRoute: String,
+    onSelectTab: (String) -> Unit
+) {
+    Surface(
+        color = RoyalNavy,
+        shadowElevation = 6.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 8.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            bottomTabs.forEach { tab ->
+                val isSelected = activeRoute == tab.route
+                val shape = RoundedCornerShape(14.dp)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .clip(shape)
+                        .background(if (isSelected) Color(0xFF1F2A38) else Color.Transparent)
+                        .then(
+                            if (isSelected) Modifier.border(1.5.dp, GoldPrimary, shape)
+                            else Modifier
+                        )
+                        .clickable { onSelectTab(tab.route) }
+                        .padding(horizontal = 12.dp, vertical = 7.dp)
+                ) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = tab.label,
+                        tint = if (isSelected) GoldPrimary else Color.White.copy(alpha = 0.78f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = tab.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (isSelected) GoldPrimary else Color.White.copy(alpha = 0.85f),
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1
+                    )
+                }
             }
         }
     }

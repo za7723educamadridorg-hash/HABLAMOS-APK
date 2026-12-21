@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.HablamosRoyal" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@color/royal_emerald</item>
-        <item name="android:navigationBarColor">@color/royal_emerald_dark</item>
-        <item name="android:windowBackground">@color/royal_ivory</item>
+        <item name="android:navigationBarColor">@color/royal_navy</item>
+        <item name="android:windowBackground">@color/royal_cream</item>
     </style>
 </resources>

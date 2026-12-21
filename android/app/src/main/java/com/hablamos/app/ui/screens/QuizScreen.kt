@@ -1,10 +1,11 @@
 package com.hablamos.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,283 +14,390 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EmojiEvents
-import androidx.compose.material.icons.rounded.Error
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.hablamos.app.ui.theme.RoyalEmerald
-import com.hablamos.app.ui.theme.RoyalError
-import com.hablamos.app.ui.theme.RoyalGold
-import com.hablamos.app.ui.theme.RoyalMuted
-import com.hablamos.app.ui.theme.RoyalSuccess
-import com.hablamos.app.viewmodel.QuizUiState
+import com.hablamos.app.data.ActiveQuizSession
+import com.hablamos.app.ui.theme.CreamBackground
+import com.hablamos.app.ui.theme.CreamBorder
+import com.hablamos.app.ui.theme.CreamSurfaceMuted
+import com.hablamos.app.ui.theme.DarkGreen
+import com.hablamos.app.ui.theme.GoldDark
+import com.hablamos.app.ui.theme.GoldPrimary
+import com.hablamos.app.ui.theme.GoldSoft
+import com.hablamos.app.ui.theme.RubyRed
+import com.hablamos.app.ui.theme.RubyRedSoft
+import com.hablamos.app.ui.theme.TextSecondary
 
 @Composable
 fun QuizScreen(
-    state: QuizUiState,
-    onSelectOption: (Int) -> Unit,
-    onCheckAnswer: () -> Unit,
-    onNextQuestion: () -> Unit,
-    onRetryQuiz: () -> Unit,
-    onFinish: () -> Unit
+    session: ActiveQuizSession?,
+    onBack: () -> Unit,
+    onSpeak: (String, Float) -> Unit,
+    onFinishQuiz: (Int, Int) -> Unit,
+    onReshuffleRetry: () -> Unit
 ) {
-    if (state.isLoading) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = RoyalEmerald)
-        }
-        return
-    }
-
-    if (state.isFinished) {
-        val total = state.questions.size
-        val passed = total > 0 && state.correctCount * 2 >= total
+    if (session == null || session.questions.isEmpty()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .background(CreamBackground)
                 .padding(24.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                imageVector = Icons.Rounded.EmojiEvents,
-                contentDescription = null,
-                tint = if (passed) RoyalGold else RoyalMuted,
-                modifier = Modifier.size(72.dp)
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            Text(
-                text = if (passed) "أحسنت! تم إتمام الاختبار" else "أعد المحاولة لترسيخ القاعدة",
-                style = MaterialTheme.typography.headlineSmall
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "النتيجة: ${state.correctCount} / $total",
-                style = MaterialTheme.typography.titleLarge,
-                color = RoyalEmerald
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = state.lessonTitleAr,
-                style = MaterialTheme.typography.bodyMedium,
-                color = RoyalMuted
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            Button(
-                onClick = onFinish,
-                colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                shape = RoundedCornerShape(14.dp),
+            Text("لا توجد أسئلة متاحة حالياً.", style = MaterialTheme.typography.titleLarge, color = DarkGreen)
+            Spacer(Modifier.height(12.dp))
+            BackToHomeButton(onClick = onBack, label = "رجوع")
+        }
+        return
+    }
+
+    // Key by session object reference so every reshuffle resets the UI state cleanly
+    var currentIndex by remember(session) { mutableIntStateOf(0) }
+    var selectedOption by remember(session, currentIndex) { mutableIntStateOf(-1) }
+    var checked by remember(session, currentIndex) { mutableStateOf(false) }
+    var score by remember(session) { mutableIntStateOf(0) }
+    var finished by remember(session) { mutableStateOf(false) }
+
+    val questions = session.questions
+    val total = questions.size
+
+    if (finished) {
+        val ratio = if (total == 0) 0f else score.toFloat() / total.toFloat()
+        val passed = ratio >= 0.5f
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(CreamBackground)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(2.dp, if (passed) GoldPrimary else RubyRed.copy(alpha = 0.5f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("العودة إلى الدرس")
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = onRetryQuiz,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("إعادة الاختبار")
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(
+                        imageVector = if (passed) Icons.Rounded.EmojiEvents else Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = if (passed) GoldPrimary else RubyRed,
+                        modifier = Modifier.size(56.dp)
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = if (passed) "أحسنت! نتيجة ممتازة" else "استمر في المحاولة!",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = DarkGreen
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = session.titleAr,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextSecondary
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = "$score / $total",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = if (passed) DarkGreen else RubyRed,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(Modifier.height(20.dp))
+                    Button(
+                        onClick = onReshuffleRetry,
+                        colors = ButtonDefaults.buttonColors(containerColor = GoldPrimary, contentColor = DarkGreen),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null)
+                        Spacer(Modifier.width(6.dp))
+                        Text("إعادة الاختبار بترتيب جديد", fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = onBack,
+                        border = BorderStroke(1.dp, DarkGreen),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("العودة", color = DarkGreen, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
         return
     }
 
-    val question = state.currentQuestion ?: return
-    val total = state.questions.size
+    val question = questions[currentIndex.coerceIn(0, total - 1)]
+    val progressRatio = (currentIndex + 1).toFloat() / total.toFloat()
 
-    Column(
+    LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .background(CreamBackground),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "السؤال ${state.currentIndex + 1} من $total",
-                style = MaterialTheme.typography.labelMedium,
-                color = RoyalMuted
-            )
-            Surface(
-                color = when (question.difficulty) {
-                    "easy" -> Color(0xFFD1FAE5)
-                    "medium" -> Color(0xFFFEF3C7)
-                    else -> Color(0xFFFEE2E2)
-                },
-                shape = RoundedCornerShape(8.dp)
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                BackToHomeButton(onClick = onBack, label = "خروج")
                 Text(
-                    text = question.difficultyAr,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = when (question.difficulty) {
-                        "easy" -> Color(0xFF065F46)
-                        "medium" -> Color(0xFF92400E)
-                        else -> Color(0xFF991B1B)
-                    },
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    text = "سؤال ${currentIndex + 1} من $total",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = DarkGreen,
                     fontWeight = FontWeight.Bold
                 )
             }
         }
 
-        LinearProgressIndicator(
-            progress = { (state.currentIndex + 1).toFloat() / total.toFloat() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(8.dp)
-                .clip(RoundedCornerShape(8.dp)),
-            color = RoyalEmerald,
-            trackColor = Color(0xFFE7E2D6)
-        )
+        item {
+            LinearProgressIndicator(
+                progress = { progressRatio },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+                    .clip(RoundedCornerShape(4.dp)),
+                color = GoldPrimary,
+                trackColor = Color.White
+            )
+        }
 
-        Card(
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+        item {
+            Card(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                border = BorderStroke(1.dp, CreamBorder),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    text = question.questionAr,
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = question.questionEs,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = RoyalEmerald
-                )
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = question.titleAr.ifBlank { session.titleAr },
+                            style = MaterialTheme.typography.labelLarge,
+                            color = GoldDark,
+                            fontWeight = FontWeight.Bold
+                        )
+                        CefrBadge(level = question.level)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = question.questionAr,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = DarkGreen,
+                        fontWeight = FontWeight.Bold
+                    )
+                    if (question.questionEs.isNotBlank()) {
+                        Spacer(Modifier.height(10.dp))
+                        Card(
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(containerColor = CreamSurfaceMuted),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = if (question.isListening && !checked) "اضغط للاستماع إلى الجملة الصوتية" else question.questionEs,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = DarkGreen,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                OutlinedButton(
+                                    onClick = { onSpeak(question.questionEs, 0.9f) },
+                                    border = BorderStroke(1.dp, DarkGreen),
+                                    shape = RoundedCornerShape(10.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                                ) {
+                                    Icon(Icons.Rounded.VolumeUp, contentDescription = null, tint = DarkGreen, modifier = Modifier.size(16.dp))
+                                }
+                            }
+                        }
+                    }
+                    if (question.hintAr.isNotBlank() && !checked) {
+                        Spacer(Modifier.height(8.dp))
+                        Text("تلميح: ${question.hintAr}", style = MaterialTheme.typography.bodyMedium, color = GoldDark)
+                    }
+                }
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            question.options.forEachIndexed { index, optionText ->
-                val isSelected = state.selectedOption == index
-                val isCorrectOption = index == question.correctIndex
-                val borderColor = when {
-                    !state.isAnswerChecked && isSelected -> RoyalEmerald
-                    state.isAnswerChecked && isCorrectOption -> RoyalSuccess
-                    state.isAnswerChecked && isSelected && !isCorrectOption -> RoyalError
-                    else -> Color(0xFFE2DDD0)
-                }
-                val bgColor = when {
-                    state.isAnswerChecked && isCorrectOption -> Color(0xFFECFDF5)
-                    state.isAnswerChecked && isSelected && !isCorrectOption -> Color(0xFFFEF2F2)
-                    isSelected -> Color(0xFFF0F9F4)
-                    else -> Color.White
-                }
-
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = bgColor),
-                    border = BorderStroke(1.5.dp, borderColor),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = !state.isAnswerChecked) {
-                            onSelectOption(index)
-                        }
-                ) {
-                    Row(
+        // Dynamic shuffled options (2..4+)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                question.options.forEachIndexed { idx, optText ->
+                    val isSelected = selectedOption == idx
+                    val isCorrect = idx == question.correctIndex
+                    val bgColor = when {
+                        checked && isCorrect -> Color(0xFFE6F4EA)
+                        checked && isSelected && !isCorrect -> RubyRedSoft
+                        isSelected -> GoldSoft
+                        else -> Color.White
+                    }
+                    val borderColor = when {
+                        checked && isCorrect -> DarkGreen
+                        checked && isSelected && !isCorrect -> RubyRed
+                        isSelected -> GoldPrimary
+                        else -> CreamBorder
+                    }
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = bgColor),
+                        border = BorderStroke(if (isSelected || (checked && isCorrect)) 2.dp else 1.dp, borderColor),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .clickable(enabled = !checked) { selectedOption = idx }
                     ) {
-                        RadioButton(
-                            selected = isSelected,
-                            onClick = { onSelectOption(index) },
-                            enabled = !state.isAnswerChecked,
-                            colors = RadioButtonDefaults.colors(selectedColor = RoyalEmerald)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = optionText,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (state.isAnswerChecked && isCorrectOption) {
-                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = RoyalSuccess)
-                        } else if (state.isAnswerChecked && isSelected && !isCorrectOption) {
-                            Icon(Icons.Rounded.Error, contentDescription = null, tint = RoyalError)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = isSelected,
+                                onClick = { if (!checked) selectedOption = idx },
+                                colors = RadioButtonDefaults.colors(
+                                    selectedColor = DarkGreen,
+                                    unselectedColor = TextSecondary
+                                )
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = optText,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = DarkGreen,
+                                fontWeight = if (isSelected || (checked && isCorrect)) FontWeight.Bold else FontWeight.Normal,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
             }
         }
 
-        if (state.isAnswerChecked) {
-            val isCorrect = state.selectedOption == question.correctIndex
-            Surface(
-                color = if (isCorrect) Color(0xFFECFDF5) else Color(0xFFFEF2F2),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, if (isCorrect) RoyalSuccess else RoyalError),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+        if (checked && question.explanationAr.isNotBlank()) {
+            item {
+                val gotRight = selectedOption == question.correctIndex
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (gotRight) Color(0xFFE6F4EA) else RubyRedSoft
+                    ),
+                    border = BorderStroke(1.dp, if (gotRight) DarkGreen else RubyRed),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Text(
+                            text = if (gotRight) "إجابة صحيحة!" else "إجابة غير صحيحة — الإجابة الصحيحة موضحة أعلاه",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (gotRight) DarkGreen else RubyRed,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = question.explanationAr,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = DarkGreen
+                        )
+                    }
+                }
+            }
+        }
+
+        item {
+            if (!checked) {
+                Button(
+                    onClick = {
+                        if (selectedOption >= 0) {
+                            checked = true
+                            if (selectedOption == question.correctIndex) {
+                                score += 1
+                            }
+                        }
+                    },
+                    enabled = selectedOption >= 0,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = DarkGreen,
+                        contentColor = GoldPrimary
+                    ),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                ) {
+                    Text("تحقق من الإجابة", fontWeight = FontWeight.Bold)
+                }
+            } else {
+                Button(
+                    onClick = {
+                        if (currentIndex + 1 < total) {
+                            currentIndex += 1
+                        } else {
+                            onFinishQuiz(score, total)
+                            finished = true
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = GoldPrimary,
+                        contentColor = DarkGreen
+                    ),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
                 ) {
                     Text(
-                        text = if (isCorrect) "إجابة صحيحة" else "إجابة غير صحيحة",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (isCorrect) RoyalSuccess else RoyalError
-                    )
-                    Text(
-                        text = question.explanationAr,
-                        style = MaterialTheme.typography.bodyMedium
+                        text = if (currentIndex + 1 < total) "السؤال التالي" else "عرض النتيجة",
+                        fontWeight = FontWeight.ExtraBold
                     )
                 }
             }
         }
 
-        if (!state.isAnswerChecked) {
-            Button(
-                onClick = onCheckAnswer,
-                enabled = state.selectedOption != null,
-                colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("تحقق من الإجابة")
-            }
-        } else {
-            Button(
-                onClick = onNextQuestion,
-                colors = ButtonDefaults.buttonColors(containerColor = RoyalEmerald),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(if (state.currentIndex + 1 >= total) "عرض النتيجة" else "السؤال التالي")
-            }
-        }
+        item { Spacer(Modifier.height(14.dp)) }
     }
 }
