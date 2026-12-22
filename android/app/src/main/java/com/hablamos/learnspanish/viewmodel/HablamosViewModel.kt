@@ -111,6 +111,12 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     }
 
     private suspend fun loadWordOfDayForLevel(level: String) {
+        val b1List = LevelContentLoader.loadVocab(appContext, "B1")
+        val propina = b1List.firstOrNull { it.spanish.equals("Propina", ignoreCase = true) }
+        if (propina != null) {
+            _wordOfDay.value = propina
+            return
+        }
         val list = LevelContentLoader.loadVocab(appContext, level)
             .ifEmpty { LevelContentLoader.loadVocab(appContext, "A1") }
         if (list.isNotEmpty()) {

@@ -93,7 +93,7 @@ object DonMateoEngine {
     private val knownPhrases: List<KnownPhrase> = listOf(
         KnownPhrase(
             canonicalEs = "¿Qué tal?",
-            meaningAr = "كيف حالك؟ / شنو أخبارك؟",
+            meaningAr = "كيف حالك؟ / ما أخبارك؟",
             topic = "greetings",
             replyEs = "¡Todo muy bien por aquí, gracias!",
             replyAr = "كل شيء ممتاز هنا، شكراً لك!",
@@ -795,10 +795,10 @@ object DonMateoEngine {
                     append(follow.es)
                 }
                 val arabicBlock = buildString {
-                    append("قصدتي: التعريف بنفسك.\n")
-                    append("الصحيحة 100%: \"$correctedEs\" أو \"$altEs\"\n")
-                    append("شرح الخطأ: كلمة \"Ana\" ليست ضميراً في الإسبانية (هي كلمة عربية تعني «أنا»، وفي الإسبانية اسم فتاة).\n")
-                    append("غلطتي في ${lessonGreetings.topicLabelAr}، راجع الدرس رقم ${lessonGreetings.number} - ${lessonGreetings.titleAr}\n\n")
+                    append("المقصود: التعريف بنفسك.\n")
+                    append("الصحيح 100%: \"$correctedEs\" أو \"$altEs\"\n")
+                    append("شرح الخطأ: كلمة \"Ana\" ليست ضميراً في الإسبانية (هي كلمة عربية تعني «أنا»، وفي الإسبانية اسم علم مؤنث).\n")
+                    append("أخطأت في ${lessonGreetings.topicLabelAr}، راجع الدرس رقم ${lessonGreetings.number} - ${lessonGreetings.titleAr}\n\n")
                     append("${enc.second}\n")
                     append("تشرفت بمعرفتك يا $properName!\n\n")
                     append(follow.ar)
@@ -953,15 +953,15 @@ object DonMateoEngine {
                 append(follow.es)
             }
             val arabicBlock = buildString {
-                append("قصدتي: \"$corrected\"")
+                append("المقصود: \"$corrected\"")
                 if (!meaningLine.isNullOrBlank()) {
-                    append(" — ومعناها: $meaningLine")
+                    append(" — والمعنى: $meaningLine")
                 }
                 append("\n")
                 hits.distinctBy { it.titleAr }.forEach { hit ->
                     append("• ${hit.explanationAr}\n")
                 }
-                append("غلطتي في ${primaryLesson.topicLabelAr}، راجع الدرس رقم ${primaryLesson.number} - ${primaryLesson.titleAr}\n\n")
+                append("أخطأت في ${primaryLesson.topicLabelAr}، راجع الدرس رقم ${primaryLesson.number} - ${primaryLesson.titleAr}\n\n")
                 append("${enc.second}\n")
                 if (fuzzyMatch != null) {
                     append("${fuzzyMatch.first.replyAr}\n\n")
@@ -1012,11 +1012,11 @@ object DonMateoEngine {
                 append(follow.es)
             }
             val arabicBlock = buildString {
-                append("قصدتي: ${phrase.canonicalEs} — ممتاز!\n")
-                append("الصحيحة 100% هي: ${phrase.canonicalEs}\n")
-                append("هادي كتعني: ${phrase.meaningAr}\n")
+                append("المقصود: ${phrase.canonicalEs} — أحسنت!\n")
+                append("الصحيح 100% هو: ${phrase.canonicalEs}\n")
+                append("المعنى: ${phrase.meaningAr}\n")
                 if (needsAccentOrPunctuation) {
-                    append("غلطتي في ${phrase.lesson.topicLabelAr}، راجع الدرس رقم ${phrase.lesson.number} - ${phrase.lesson.titleAr}\n")
+                    append("أخطأت في ${phrase.lesson.topicLabelAr}، راجع الدرس رقم ${phrase.lesson.number} - ${phrase.lesson.titleAr}\n")
                 }
                 append("\n${phrase.replyAr}\n\n")
                 append(follow.ar)
@@ -1080,10 +1080,10 @@ object DonMateoEngine {
                 append(follow.es)
             }
             val arabicBlock = buildString {
-                append("قصدتي على الأرجح: ${guessedPhrase.canonicalEs}\n")
-                append("الصحيحة 100% هي: ${guessedPhrase.canonicalEs}\n")
-                append("هادي كتعني: ${guessedPhrase.meaningAr}\n")
-                append("غلطتي في ${guessedPhrase.lesson.topicLabelAr}، راجع الدرس رقم ${guessedPhrase.lesson.number} - ${guessedPhrase.lesson.titleAr}\n\n")
+                append("المقصود على الأرجح: ${guessedPhrase.canonicalEs}\n")
+                append("الصحيح 100% هو: ${guessedPhrase.canonicalEs}\n")
+                append("المعنى: ${guessedPhrase.meaningAr}\n")
+                append("أخطأت في ${guessedPhrase.lesson.topicLabelAr}، راجع الدرس رقم ${guessedPhrase.lesson.number} - ${guessedPhrase.lesson.titleAr}\n\n")
                 append("${enc.second}\n")
                 append("${guessedPhrase.replyAr}\n\n")
                 append(follow.ar)
@@ -1135,9 +1135,9 @@ object DonMateoEngine {
                 append(follow.es)
             }
             val arabicBlock = buildString {
-                append("قصدتي: «$rightWord» بدلاً من «$badWord».\n")
-                append("الصحيحة 100% هي: \"$suggestedSentence\"\n")
-                append("غلطتي في ${ref.topicLabelAr}، راجع الدرس رقم ${ref.number} - ${ref.titleAr}\n\n")
+                append("المقصود: «$rightWord» بدلاً من «$badWord».\n")
+                append("الصحيح 100% هو: \"$suggestedSentence\"\n")
+                append("أخطأت في ${ref.topicLabelAr}، راجع الدرس رقم ${ref.number} - ${ref.titleAr}\n\n")
                 append("${enc.second}\n\n")
                 append(follow.ar)
             }

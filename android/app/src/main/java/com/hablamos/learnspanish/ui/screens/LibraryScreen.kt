@@ -94,6 +94,7 @@ private enum class LibraryTab(val index: Int, val icon: ImageVector) {
 fun LibraryScreen(
     strings: AppStrings,
     userLevel: String,
+    initialTab: Int = 0,
     completedLessonIds: Set<String> = emptySet(),
     onSpeak: (String, Float) -> Unit,
     onOpenLesson: (String) -> Unit,
@@ -104,7 +105,7 @@ fun LibraryScreen(
     val context = LocalContext.current
     val levelOptions = listOf("ALL", "A1", "A2", "B1", "B2")
 
-    var selectedTab by remember { mutableIntStateOf(LibraryTab.VOCAB.index) }
+    var selectedTab by remember(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
     var selectedLevel by remember(userLevel) { mutableStateOf(if (userLevel in LevelContentLoader.levels) userLevel else "A1") }
     var searchQuery by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(true) }

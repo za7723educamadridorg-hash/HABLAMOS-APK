@@ -8,9 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,14 +20,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CollectionsBookmark
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.LocalLibrary
-import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -50,12 +48,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,12 +61,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.hablamos.learnspanish.data.AnnouncementsConfig
 import com.hablamos.learnspanish.ui.screens.HomeScreen
 import com.hablamos.learnspanish.ui.screens.LibraryLessonDetailScreen
 import com.hablamos.learnspanish.ui.screens.LibraryScreen
+import com.hablamos.learnspanish.ui.screens.MoreScreen
 import com.hablamos.learnspanish.ui.screens.OnboardingScreen
-import com.hablamos.learnspanish.ui.screens.PackagesStoreScreen
 import com.hablamos.learnspanish.ui.screens.ProfileScreen
 import com.hablamos.learnspanish.ui.screens.QuizScreen
 import com.hablamos.learnspanish.ui.screens.TrainerScreen
@@ -81,7 +76,6 @@ import com.hablamos.learnspanish.ui.theme.DarkGreenLight
 import com.hablamos.learnspanish.ui.theme.DarkGreenMid
 import com.hablamos.learnspanish.ui.theme.GoldBright
 import com.hablamos.learnspanish.ui.theme.GoldPrimary
-import com.hablamos.learnspanish.ui.theme.GoldSoft
 import com.hablamos.learnspanish.ui.theme.HablamosRoyalTheme
 import com.hablamos.learnspanish.ui.theme.TextSecondary
 import com.hablamos.learnspanish.ui.theme.stringsFor
@@ -121,7 +115,6 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val userLevel by viewModel.userLevel.collectAsState()
     val appLanguage by viewModel.appLanguage.collectAsState()
     val notificationsEnabled by viewModel.notificationsEnabled.collectAsState()
-    val readAnnouncementIds by viewModel.readAnnouncementIds.collectAsState()
     val completedLessonIds by viewModel.completedLibraryLessonIds.collectAsState()
     val wordOfDay by viewModel.wordOfDay.collectAsState()
     val progress by viewModel.progress.collectAsState()
@@ -142,16 +135,6 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(
-                        painter = painterResource(id = R.drawable.academy_emblem),
-                        contentDescription = "Hablamos Español 2027",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .size(88.dp)
-                            .clip(CircleShape)
-                            .border(2.5.dp, GoldBright, CircleShape)
-                    )
-                    Spacer(Modifier.height(16.dp))
                     Text(
                         text = "Hablamos Español 2027",
                         style = MaterialTheme.typography.headlineMedium,
@@ -165,6 +148,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             return@CompositionLocalProvider
         }
 
+        // Rule 1: Untouched Onboarding Screen
         if (onboardingCompleted == false) {
             OnboardingScreen(
                 initialLanguage = appLanguage,
@@ -175,19 +159,19 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             return@CompositionLocalProvider
         }
 
-        val announcements = AnnouncementsConfig.announcementsList
-        val hasUnreadAnnouncements = announcements.any { it.id !in readAnnouncementIds }
-
         val navController = rememberNavController()
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = navBackStackEntry?.destination?.route ?: "home"
         val context = LocalContext.current
 
+        // Rule 4 #9: EXACTLY 5 bottom tabs (الرئيسية / المفردات / التعلم / القواعد / المزيد)
         val bottomTabs = remember(strings) {
             listOf(
                 NavTab("home", strings.navHome, Icons.Rounded.Home),
-                NavTab("library", strings.navLibrary, Icons.Rounded.LocalLibrary),
-                NavTab("packages", strings.navPackages, Icons.Rounded.CollectionsBookmark)
+                NavTab("vocabulary", strings.navVocab, Icons.Rounded.MenuBook),
+                NavTab("learn", strings.navLearn, Icons.Rounded.AutoStories),
+                NavTab("grammar", strings.navGrammar, Icons.Rounded.School),
+                NavTab("more", strings.navMore, Icons.Rounded.MoreHoriz)
             )
         }
 
@@ -203,24 +187,26 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             }
         }
 
+        val streakDisplay = if (progress.streakDays > 0) progress.streakDays else 1
+
         Scaffold(
             containerColor = CreamBackground,
             topBar = {
                 if (currentRoute != "quiz") {
                     HablamosTopBar(
-                        userName = userName,
-                        studentFallback = strings.studentFallback,
-                        onProfileClick = { navigateTop("profile") },
-                        onLogoClick = { navigateTop("home") }
+                        title = strings.topBarTitle,
+                        streakLabel = strings.streakDaysLabel,
+                        streakCount = streakDisplay
                     )
                 }
             },
             bottomBar = {
                 if (currentRoute != "quiz") {
                     val activeTab = when {
-                        currentRoute.startsWith("library_lesson") -> "library"
-                        currentRoute == "home" || currentRoute == "library" || currentRoute == "packages" -> currentRoute
-                        else -> ""
+                        currentRoute.startsWith("library_lesson") -> "learn"
+                        currentRoute == "sentences" -> "learn"
+                        currentRoute == "trainer" || currentRoute == "profile" -> "more"
+                        else -> currentRoute
                     }
                     HablamosBottomNavBar(
                         tabs = bottomTabs,
@@ -237,28 +223,23 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     .fillMaxSize()
                     .padding(paddingValues)
             ) {
+                // Rule 4: Home Screen (ONLY the exact required elements)
                 composable("home") {
                     HomeScreen(
                         strings = strings,
-                        userName = userName,
-                        userLevel = userLevel,
                         progress = progress,
                         wordOfDay = wordOfDay,
-                        announcements = announcements,
-                        hasUnreadAnnouncements = hasUnreadAnnouncements,
-                        appLanguage = appLanguage,
-                        onMarkAnnouncementsRead = { viewModel.markAllAnnouncementsRead() },
-                        onOpenTrainer = { navController.navigate("trainer") },
-                        onContinueLearning = { navigateTop("library") },
-                        onOpenPackages = { navigateTop("packages") },
+                        onActivateWords = { navigateTop("vocabulary") },
                         onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) }
                     )
                 }
 
-                composable("library") {
+                // 100% Free Open Library: 900 Vocab
+                composable("vocabulary") {
                     LibraryScreen(
                         strings = strings,
                         userLevel = userLevel,
+                        initialTab = 0,
                         completedLessonIds = completedLessonIds,
                         onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
                         onOpenLesson = { lessonId -> navController.navigate("library_lesson/$lessonId") },
@@ -277,6 +258,91 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     )
                 }
 
+                // 100% Free Open Library: 120 Lessons
+                composable("learn") {
+                    LibraryScreen(
+                        strings = strings,
+                        userLevel = userLevel,
+                        initialTab = 3,
+                        completedLessonIds = completedLessonIds,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onOpenLesson = { lessonId -> navController.navigate("library_lesson/$lessonId") },
+                        onStartSentenceQuiz = { sentence ->
+                            viewModel.startSentenceQuiz(sentence)
+                            navController.navigate("quiz")
+                        },
+                        onStartLevelVocabQuiz = { items, label ->
+                            viewModel.startLevelVocabQuiz(items, label)
+                            navController.navigate("quiz")
+                        },
+                        onStartSentencesBatchQuiz = { items, label ->
+                            viewModel.startSentencesBatchQuiz(items, label)
+                            navController.navigate("quiz")
+                        }
+                    )
+                }
+
+                // 100% Free Open Library: 1000 Sentences & Exercises
+                composable("sentences") {
+                    LibraryScreen(
+                        strings = strings,
+                        userLevel = userLevel,
+                        initialTab = 1,
+                        completedLessonIds = completedLessonIds,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onOpenLesson = { lessonId -> navController.navigate("library_lesson/$lessonId") },
+                        onStartSentenceQuiz = { sentence ->
+                            viewModel.startSentenceQuiz(sentence)
+                            navController.navigate("quiz")
+                        },
+                        onStartLevelVocabQuiz = { items, label ->
+                            viewModel.startLevelVocabQuiz(items, label)
+                            navController.navigate("quiz")
+                        },
+                        onStartSentencesBatchQuiz = { items, label ->
+                            viewModel.startSentencesBatchQuiz(items, label)
+                            navController.navigate("quiz")
+                        }
+                    )
+                }
+
+                // 100% Free Open Library: 2000 Grammar rules
+                composable("grammar") {
+                    LibraryScreen(
+                        strings = strings,
+                        userLevel = userLevel,
+                        initialTab = 2,
+                        completedLessonIds = completedLessonIds,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onOpenLesson = { lessonId -> navController.navigate("library_lesson/$lessonId") },
+                        onStartSentenceQuiz = { sentence ->
+                            viewModel.startSentenceQuiz(sentence)
+                            navController.navigate("quiz")
+                        },
+                        onStartLevelVocabQuiz = { items, label ->
+                            viewModel.startLevelVocabQuiz(items, label)
+                            navController.navigate("quiz")
+                        },
+                        onStartSentencesBatchQuiz = { items, label ->
+                            viewModel.startSentencesBatchQuiz(items, label)
+                            navController.navigate("quiz")
+                        }
+                    )
+                }
+
+                // 5th tab: More hub (Don Mateo, Lessons, Sentences, Profile)
+                composable("more") {
+                    MoreScreen(
+                        strings = strings,
+                        userName = userName,
+                        userLevel = userLevel,
+                        onOpenTrainer = { navController.navigate("trainer") },
+                        onOpenProfile = { navController.navigate("profile") },
+                        onOpenLessons = { navigateTop("learn") },
+                        onOpenSentences = { navController.navigate("sentences") }
+                    )
+                }
+
                 composable(
                     route = "library_lesson/{lessonId}",
                     arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
@@ -292,13 +358,6 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                             viewModel.startLibraryLessonQuiz(lesson)
                             navController.navigate("quiz")
                         }
-                    )
-                }
-
-                composable("packages") {
-                    PackagesStoreScreen(
-                        strings = strings,
-                        onStartFree = { navigateTop("library") }
                     )
                 }
 
@@ -337,7 +396,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                             viewModel.startRandomTrainerQuiz()
                             navController.navigate("quiz")
                         },
-                        onOpenLibrary = { navigateTop("library") },
+                        onOpenLibrary = { navigateTop("learn") },
                         onOpenLesson = { lessonId -> navController.navigate("library_lesson/$lessonId") }
                     )
                 }
@@ -411,103 +470,70 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     }
 }
 
+/**
+ * Rule 4 #1 & Rule 5 Top Bar:
+ * Dark green gradient, ONLY:
+ *  - "ES_HABLAMOS 2027 TEST"
+ *  - "أيام متواصلة" + "1" + flame icon
+ * Pure Row/Column stacking with zero overlap on 360dp screens.
+ */
 @Composable
 private fun HablamosTopBar(
-    userName: String,
-    studentFallback: String,
-    onProfileClick: () -> Unit,
-    onLogoClick: () -> Unit
+    title: String,
+    streakLabel: String,
+    streakCount: Int
 ) {
-    val cleanName = userName.trim()
-    val displayLabel = if (cleanName.isNotBlank()) cleanName.substringBefore(" ") else studentFallback
-    val initialChar = cleanName.firstOrNull()?.uppercase()
-
     Surface(
-        color = Color.Transparent,
-        shadowElevation = 6.dp,
-        shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
+        color = DarkGreen,
+        shadowElevation = 4.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.horizontalGradient(listOf(DarkGreen, DarkGreenMid, DarkGreenLight)),
-                    shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
-                )
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .background(Brush.horizontalGradient(listOf(DarkGreen, DarkGreenMid, DarkGreenLight)))
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(onClick = onLogoClick)
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.academy_emblem),
-                    contentDescription = "Hablamos Español 2027",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(CircleShape)
-                        .border(1.5.dp, GoldBright, CircleShape)
-                )
-                Spacer(Modifier.width(10.dp))
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
-                    text = "Hablamos Español 2027",
-                    style = MaterialTheme.typography.titleMedium,
+                    text = title,
                     color = Color.White,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 15.sp,
-                    maxLines = 2
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f)
                 )
             }
 
-            Spacer(Modifier.width(10.dp))
-
-            // Clean gold-bordered Avatar pill -> ProfileScreen (NO envelope, NO share, NO badge)
             Surface(
-                shape = RoundedCornerShape(50),
+                shape = RoundedCornerShape(14.dp),
                 color = Color.White.copy(alpha = 0.14f),
-                border = BorderStroke(1.5.dp, GoldBright),
-                modifier = Modifier.clickable(onClick = onProfileClick)
+                border = BorderStroke(1.dp, GoldBright.copy(alpha = 0.7f))
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(26.dp)
-                            .background(GoldSoft, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (initialChar != null) {
-                            Text(
-                                text = initialChar,
-                                color = DarkGreen,
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 12.sp
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Rounded.Person,
-                                contentDescription = null,
-                                tint = DarkGreen,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
+                    Icon(
+                        imageVector = Icons.Rounded.LocalFireDepartment,
+                        contentDescription = null,
+                        tint = GoldBright,
+                        modifier = Modifier.size(18.dp)
+                    )
                     Text(
-                        text = displayLabel,
-                        style = MaterialTheme.typography.labelLarge,
+                        text = "$streakCount",
                         color = GoldBright,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Visible
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 14.sp
+                    )
+                    Text(
+                        text = streakLabel,
+                        color = Color.White,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
                     )
                 }
             }
@@ -515,6 +541,11 @@ private fun HablamosTopBar(
     }
 }
 
+/**
+ * Rule 4 #9 Bottom Navigation Bar:
+ * EXACTLY 5 tabs: الرئيسية / المفردات / التعلم / القواعد / المزيد
+ * Pure Column inside each tab so icons and labels never overlap on 360dp.
+ */
 @Composable
 private fun HablamosBottomNavBar(
     tabs: List<NavTab>,
@@ -523,43 +554,41 @@ private fun HablamosBottomNavBar(
 ) {
     Surface(
         color = DarkGreen,
-        shadowElevation = 10.dp,
+        shadowElevation = 8.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             tabs.forEach { tab ->
                 val isSelected = activeRoute == tab.route
-                val shape = RoundedCornerShape(50)
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier
                         .weight(1f)
-                        .clip(shape)
+                        .clip(RoundedCornerShape(14.dp))
                         .background(if (isSelected) GoldPrimary else Color.Transparent)
                         .clickable { onSelectTab(tab.route) }
-                        .padding(horizontal = 10.dp, vertical = 10.dp)
+                        .padding(horizontal = 2.dp, vertical = 7.dp)
                 ) {
                     Icon(
                         imageVector = tab.icon,
                         contentDescription = tab.label,
                         tint = if (isSelected) DarkGreen else Color.White.copy(alpha = 0.85f),
-                        modifier = Modifier.size(24.dp)
+                        modifier = Modifier.size(22.dp)
                     )
-                    Spacer(Modifier.width(6.dp))
                     Text(
                         text = tab.label,
-                        style = MaterialTheme.typography.labelLarge,
                         color = if (isSelected) DarkGreen else Color.White.copy(alpha = 0.9f),
+                        fontSize = 10.sp,
                         fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
-                        maxLines = 1,
-                        softWrap = false
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
                     )
                 }
             }

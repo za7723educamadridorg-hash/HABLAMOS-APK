@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Premium Hablamos Español 2027 Palette
+// Hablamos Español 2027 Palette
 val DarkGreen = Color(0xFF0B3D2E)
 val DarkGreenMid = Color(0xFF0F5C3F)
 val DarkGreenLight = Color(0xFF146B4A)

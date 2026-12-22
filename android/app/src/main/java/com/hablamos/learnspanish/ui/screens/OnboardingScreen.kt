@@ -186,7 +186,12 @@ fun OnboardingScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            listOf("A1", "A2", "B1", "B2").forEach { lvl ->
+                            listOf(
+                                "A1" to strings.onboardingLevelA1,
+                                "A2" to strings.onboardingLevelA2,
+                                "B1" to strings.onboardingLevelB1,
+                                "B2" to strings.onboardingLevelB2
+                            ).forEach { (lvl, subLabel) ->
                                 val active = selectedLevel == lvl
                                 Surface(
                                     shape = RoundedCornerShape(14.dp),
@@ -196,14 +201,27 @@ fun OnboardingScreen(
                                         .weight(1f)
                                         .clickable { selectedLevel = lvl }
                                 ) {
-                                    Text(
-                                        text = lvl,
-                                        color = DarkGreen,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        fontSize = 15.sp,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.padding(vertical = 12.dp)
-                                    )
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                                        modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp)
+                                    ) {
+                                        Text(
+                                            text = lvl,
+                                            color = DarkGreen,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            fontSize = 15.sp,
+                                            textAlign = TextAlign.Center
+                                        )
+                                        Text(
+                                            text = subLabel,
+                                            color = DarkGreen,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -228,6 +246,15 @@ fun OnboardingScreen(
                     }
                 }
             }
+
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = strings.onboardingTerms,
+                style = MaterialTheme.typography.bodySmall,
+                color = Color.White.copy(alpha = 0.8f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 12.dp)
+            )
         }
     }
 }
