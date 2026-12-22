@@ -1,6 +1,11 @@
 package com.hablamos.learnspanish.ui.screens
 
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,9 +56,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import java.io.File
 import com.hablamos.learnspanish.BuildConfig
 import com.hablamos.learnspanish.data.ProgressSnapshot
 import com.hablamos.learnspanish.ui.theme.AppStrings
@@ -77,16 +85,39 @@ fun ProfileScreen(
     appLanguage: String,
     userLevel: String,
     notificationsEnabled: Boolean,
+    profilePhotoPath: String,
     progress: ProgressSnapshot,
     onUpdateProfile: (name: String, language: String, level: String) -> Unit,
     onChangeLanguage: (String) -> Unit,
     onToggleNotifications: (Boolean) -> Unit,
+    onPickProfilePhoto: (Uri) -> Unit,
     onResetProgress: () -> Unit,
     onBack: () -> Unit
 ) {
     var showEditDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
+
+    val imagePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            onPickProfilePhoto(uri)
+        }
+    }
+
+    val avatarBitmap = remember(profilePhotoPath) {
+        if (profilePhotoPath.isNotBlank()) {
+            val file = File(profilePhotoPath)
+            if (file.exists()) {
+                try {
+                    BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap()
+                } catch (_: Exception) {
+                    null
+                }
+            } else null
+        } else null
+    }
 
     val displayName = userName.trim().ifBlank { strings.studentFallback }
     val initialChar = userName.trim().firstOrNull()?.uppercase()
@@ -145,10 +176,20 @@ fun ProfileScreen(
                             .size(76.dp)
                             .clip(CircleShape)
                             .background(GoldSoft)
-                            .border(3.dp, GoldBright, CircleShape),
+                            .border(3.dp, GoldBright, CircleShape)
+                            .clickable { imagePicker.launch("image/*") },
                         contentAlignment = Alignment.Center
                     ) {
-                        if (initialChar != null) {
+                        if (avatarBitmap != null) {
+                            Image(
+                                bitmap = avatarBitmap,
+                                contentDescription = displayName,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(CircleShape)
+                            )
+                        } else if (initialChar != null) {
                             Text(
                                 text = initialChar,
                                 style = MaterialTheme.typography.headlineLarge,

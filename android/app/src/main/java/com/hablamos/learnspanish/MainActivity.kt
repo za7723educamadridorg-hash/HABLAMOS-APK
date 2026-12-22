@@ -8,7 +8,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,13 +22,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,8 +51,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -115,6 +120,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val userLevel by viewModel.userLevel.collectAsState()
     val appLanguage by viewModel.appLanguage.collectAsState()
     val notificationsEnabled by viewModel.notificationsEnabled.collectAsState()
+    val profilePhotoPath by viewModel.profilePhotoPath.collectAsState()
     val completedLessonIds by viewModel.completedLibraryLessonIds.collectAsState()
     val wordOfDay by viewModel.wordOfDay.collectAsState()
     val progress by viewModel.progress.collectAsState()
@@ -164,14 +170,13 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
         val currentRoute = navBackStackEntry?.destination?.route ?: "home"
         val context = LocalContext.current
 
-        // Rule 4 #9: EXACTLY 5 bottom tabs (الرئيسية / المفردات / التعلم / القواعد / المزيد)
+        // FIX 1: Bottom Nav has 4 tabs ONLY (Home / Vocab / Learn / Grammar)
         val bottomTabs = remember(strings) {
             listOf(
                 NavTab("home", strings.navHome, Icons.Rounded.Home),
                 NavTab("vocabulary", strings.navVocab, Icons.Rounded.MenuBook),
                 NavTab("learn", strings.navLearn, Icons.Rounded.AutoStories),
-                NavTab("grammar", strings.navGrammar, Icons.Rounded.School),
-                NavTab("more", strings.navMore, Icons.Rounded.MoreHoriz)
+                NavTab("grammar", strings.navGrammar, Icons.Rounded.School)
             )
         }
 
@@ -196,7 +201,8 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     HablamosTopBar(
                         title = strings.topBarTitle,
                         streakLabel = strings.streakDaysLabel,
-                        streakCount = streakDisplay
+                        streakCount = streakDisplay,
+                        onMoreClick = { navigateTop("more") }
                     )
                 }
             },
@@ -205,7 +211,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     val activeTab = when {
                         currentRoute.startsWith("library_lesson") -> "learn"
                         currentRoute == "sentences" -> "learn"
-                        currentRoute == "trainer" || currentRoute == "profile" -> "more"
+                        currentRoute == "more" || currentRoute == "trainer" || currentRoute == "profile" -> ""
                         else -> currentRoute
                     }
                     HablamosBottomNavBar(
@@ -368,12 +374,14 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                         appLanguage = appLanguage,
                         userLevel = userLevel,
                         notificationsEnabled = notificationsEnabled,
+                        profilePhotoPath = profilePhotoPath,
                         progress = progress,
                         onUpdateProfile = { name, lang, lvl ->
                             viewModel.updateProfile(name, lang, lvl)
                         },
                         onChangeLanguage = { lang -> viewModel.setAppLanguage(lang) },
                         onToggleNotifications = { enabled -> viewModel.setNotificationsEnabled(enabled) },
+                        onPickProfilePhoto = { uri -> viewModel.saveProfilePhoto(uri) },
                         onResetProgress = { viewModel.resetAllProgress() },
                         onBack = { navController.popBackStack() }
                     )
@@ -471,70 +479,103 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
 }
 
 /**
- * Rule 4 #1 & Rule 5 Top Bar:
- * Dark green gradient, ONLY:
- *  - "ES_HABLAMOS 2027 TEST"
- *  - "أيام متواصلة" + "1" + flame icon
- * Pure Row/Column stacking with zero overlap on 360dp screens.
+ * FIX 2 Top Bar: Small, clean, quiet, height EXACTLY 56dp on ALL screens.
+ *  - LEFT: small flame icon + number + streak label
+ *  - RIGHT: circular 32dp app icon + "HABLAMOS" + small 24dp white 3-dots icon (opens More)
+ * Pure horizontal Row with zero overlap on 360dp width.
  */
 @Composable
 private fun HablamosTopBar(
     title: String,
     streakLabel: String,
-    streakCount: Int
+    streakCount: Int,
+    onMoreClick: () -> Unit
 ) {
     Surface(
         color = DarkGreen,
-        shadowElevation = 4.dp,
-        modifier = Modifier.fillMaxWidth()
+        shadowElevation = 2.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Brush.horizontalGradient(listOf(DarkGreen, DarkGreenMid, DarkGreenLight)))
-                .padding(horizontal = 12.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                Text(
-                    text = title,
-                    color = Color.White,
-                    fontWeight = FontWeight.ExtraBold,
-                    fontSize = 14.sp,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = Color.White.copy(alpha = 0.14f),
-                border = BorderStroke(1.dp, GoldBright.copy(alpha = 0.7f))
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Brush.horizontalGradient(listOf(DarkGreen, DarkGreenMid, DarkGreenLight)))
+                    .padding(horizontal = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                // LEFT: small streak + number + flame
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color.White.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, GoldBright.copy(alpha = 0.55f))
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.LocalFireDepartment,
-                        contentDescription = null,
-                        tint = GoldBright,
-                        modifier = Modifier.size(18.dp)
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.LocalFireDepartment,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "$streakCount",
+                            color = GoldBright,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                        Text(
+                            text = streakLabel,
+                            color = Color.White,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                // RIGHT: circular 32dp app icon + "HABLAMOS" + small 24dp white 3-dots
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.academy_emblem),
+                        contentDescription = title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .border(1.dp, GoldBright.copy(alpha = 0.7f), CircleShape)
                     )
                     Text(
-                        text = "$streakCount",
-                        color = GoldBright,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 14.sp
-                    )
-                    Text(
-                        text = streakLabel,
+                        text = title,
                         color = Color.White,
-                        fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        letterSpacing = 1.sp,
                         maxLines = 1
                     )
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .clickable(onClick = onMoreClick),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.MoreVert,
+                            contentDescription = "More",
+                            tint = Color.White,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
             }
         }
@@ -542,8 +583,8 @@ private fun HablamosTopBar(
 }
 
 /**
- * Rule 4 #9 Bottom Navigation Bar:
- * EXACTLY 5 tabs: الرئيسية / المفردات / التعلم / القواعد / المزيد
+ * FIX 1 Bottom Navigation Bar:
+ * EXACTLY 4 tabs: الرئيسية / المفردات / التعلم / القواعد
  * Pure Column inside each tab so icons and labels never overlap on 360dp.
  */
 @Composable
@@ -554,13 +595,13 @@ private fun HablamosBottomNavBar(
 ) {
     Surface(
         color = DarkGreen,
-        shadowElevation = 8.dp,
+        shadowElevation = 6.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 6.dp),
+                .padding(horizontal = 6.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -574,7 +615,7 @@ private fun HablamosBottomNavBar(
                         .clip(RoundedCornerShape(14.dp))
                         .background(if (isSelected) GoldPrimary else Color.Transparent)
                         .clickable { onSelectTab(tab.route) }
-                        .padding(horizontal = 2.dp, vertical = 7.dp)
+                        .padding(horizontal = 4.dp, vertical = 7.dp)
                 ) {
                     Icon(
                         imageVector = tab.icon,
@@ -585,7 +626,7 @@ private fun HablamosBottomNavBar(
                     Text(
                         text = tab.label,
                         color = if (isSelected) DarkGreen else Color.White.copy(alpha = 0.9f),
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
                         textAlign = TextAlign.Center,
                         maxLines = 1

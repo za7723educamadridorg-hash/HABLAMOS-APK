@@ -1,6 +1,7 @@
 package com.hablamos.learnspanish.viewmodel
 
 import android.app.Application
+import android.net.Uri
 import android.speech.tts.TextToSpeech
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -21,6 +22,7 @@ import com.hablamos.learnspanish.data.UnifiedQuizQuestion
 import com.hablamos.learnspanish.util.NetworkMonitor
 import com.hablamos.learnspanish.util.UpdateChecker
 import com.hablamos.learnspanish.util.UpdateInfo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +31,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.util.Calendar
 import java.util.Locale
 import java.util.UUID
@@ -59,6 +63,9 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
 
     val readAnnouncementIds: StateFlow<Set<String>> = preferencesStore.readAnnouncementIds
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val profilePhotoPath: StateFlow<String> = preferencesStore.profilePhotoPath
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
     val completedLibraryLessonIds: StateFlow<Set<String>> = repository.packLessonProgress
         .map { list -> list.filter { it.completed && it.lessonId.startsWith("les-") }.map { it.lessonId }.toSet() }
@@ -148,6 +155,30 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     fun setNotificationsEnabled(enabled: Boolean) {
         viewModelScope.launch {
             preferencesStore.setNotificationsEnabled(enabled)
+        }
+    }
+
+    fun saveProfilePhoto(uri: Uri) {
+        viewModelScope.launch {
+            val savedPath = withContext(Dispatchers.IO) {
+                try {
+                    appContext.filesDir.listFiles { f ->
+                        f.name.startsWith("profile_avatar_") && f.name.endsWith(".jpg")
+                    }?.forEach { it.delete() }
+                    val destFile = File(appContext.filesDir, "profile_avatar_${System.currentTimeMillis()}.jpg")
+                    appContext.contentResolver.openInputStream(uri)?.use { input ->
+                        destFile.outputStream().use { output ->
+                            input.copyTo(output)
+                        }
+                    }
+                    if (destFile.exists() && destFile.length() > 0L) destFile.absolutePath else ""
+                } catch (_: Exception) {
+                    ""
+                }
+            }
+            if (savedPath.isNotBlank()) {
+                preferencesStore.setProfilePhotoPath(savedPath)
+            }
         }
     }
 

@@ -31,6 +31,7 @@ class AppPreferencesStore(private val context: Context) {
         val ASKED_QUESTIONS = stringSetPreferencesKey("asked_questions_history")
         val LAST_TOPIC = stringPreferencesKey("last_topic")
         val READ_ANNOUNCEMENTS = stringSetPreferencesKey("read_announcement_ids")
+        val PROFILE_PHOTO_PATH = stringPreferencesKey("profile_photo_path")
     }
 
     val onboardingCompleted: Flow<Boolean> = context.hablamosDataStore.data
@@ -56,6 +57,9 @@ class AppPreferencesStore(private val context: Context) {
 
     val readAnnouncementIds: Flow<Set<String>> = context.hablamosDataStore.data
         .map { it[Keys.READ_ANNOUNCEMENTS] ?: emptySet() }
+
+    val profilePhotoPath: Flow<String> = context.hablamosDataStore.data
+        .map { it[Keys.PROFILE_PHOTO_PATH] ?: "" }
 
     suspend fun getAskedQuestionsOnce(): Set<String> =
         context.hablamosDataStore.data.first()[Keys.ASKED_QUESTIONS] ?: emptySet()
@@ -116,6 +120,12 @@ class AppPreferencesStore(private val context: Context) {
         context.hablamosDataStore.edit { prefs ->
             val current = prefs[Keys.READ_ANNOUNCEMENTS] ?: emptySet()
             prefs[Keys.READ_ANNOUNCEMENTS] = current + ids
+        }
+    }
+
+    suspend fun setProfilePhotoPath(path: String) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.PROFILE_PHOTO_PATH] = path
         }
     }
 
