@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace 'com.hablamos.app'
+    namespace 'com.hablamos.learnspanish'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.hablamos.app"
+        applicationId "com.hablamos.learnspanish"
         minSdk 24
         targetSdk 34
         versionCode 600
@@ -30,7 +30,6 @@ android {
         }
         debug {
             minifyEnabled false
-            applicationIdSuffix ".debug"
             debuggable true
         }
     }
