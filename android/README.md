@@ -1,4 +1,4 @@
-# Hablamos Español 2027 — 100% Native Android Studio Project
+# Hablamos Fácil — 100% Native Android Studio Project
 
 This directory is a **100% native Android application** built with:
 - **Kotlin 2.0.0**
