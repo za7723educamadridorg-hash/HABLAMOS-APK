@@ -35,21 +35,21 @@ object DonMateoEngine {
         val topicLabelAr: String
     )
 
-    private val lessonGreetings = LessonRef("grm-001", 1, "التحيات والتعريف بالنفس", "التحيات")
-    private val lessonSer = LessonRef("grm-002", 2, "الفعل Ser (الكينونة الثابتة)", "الأفعال (Ser)")
-    private val lessonEstar = LessonRef("grm-003", 3, "الفعل Estar (الحالة والمكان)", "الأفعال (Estar)")
-    private val lessonSerEstar = LessonRef("grm-004", 4, "الفرق بين الفعلين Ser و Estar", "الفرق بين Ser و Estar")
-    private val lessonArticles = LessonRef("grm-005", 5, "أدوات التعريف: El / La / Los / Las", "الأسماء وأدوات التعريف")
-    private val lessonAdjectives = LessonRef("grm-008", 8, "الصفات وموقعها قبل الاسم وبعده", "الصفات والمطابقة")
-    private val lessonPronouns = LessonRef("grm-009", 9, "الضمائر الشخصية للفاعل", "الضمائر")
-    private val lessonTener = LessonRef("grm-010", 10, "الفعل Tener وتعبيراته الشائعة", "الأفعال (Tener)")
-    private val lessonPresentAr = LessonRef("grm-011", 11, "المضارع البسيط: أفعال المجموعة الأولى (-AR)", "الأفعال")
-    private val lessonQuestions = LessonRef("grm-015", 15, "أدوات الاستفهام: ¿Qué? / ¿Dónde? / ¿Cómo? / ¿Cuánto?", "أدوات الاستفهام")
-    private val lessonPorPara = LessonRef("grm-021", 21, "حرفا الجر Por و Para (الاستخدام الأساسي)", "حروف الجر")
-    private val lessonGustar = LessonRef("grm-022", 22, "الفعل Gustar (الإعجاب)", "الأفعال (Gustar)")
-    private val lessonConnectors = LessonRef("grm-048", 48, "الروابط الأساسية: Pero / Y / Porque / Entonces", "الروابط")
-    private val lessonPerfecto = LessonRef("grm-059", 59, "الماضي القريب (Pretérito Perfecto)", "الأفعال (الماضي)")
-    private val lessonSubjuntivo = LessonRef("grm-064", 64, "استخدام Subjuntivo مع أفعال الرغبة (Querer / Esperar / Desear)", "الأفعال (Subjuntivo)")
+    private val lessonGreetings = LessonRef("les-001", 1, "التحيات والتعريف بالنفس", "التحيات")
+    private val lessonSer = LessonRef("les-002", 2, "الفعل Ser: الهوية والجنسية", "الأفعال (Ser)")
+    private val lessonEstar = LessonRef("les-003", 3, "الفعل Estar: الحالة والمكان", "الأفعال (Estar)")
+    private val lessonSerEstar = LessonRef("les-004", 4, "الفرق بين Ser و Estar", "الفرق بين Ser و Estar")
+    private val lessonArticles = LessonRef("les-005", 5, "أدوات التعريف: El / La / Los / Las", "الأسماء وأدوات التعريف")
+    private val lessonAdjectives = LessonRef("les-008", 8, "الصفات وموقعها ومطابقتها", "الصفات والمطابقة")
+    private val lessonPronouns = LessonRef("les-009", 9, "الضمائر الشخصية للفاعل", "الضمائر")
+    private val lessonTener = LessonRef("les-010", 10, "الفعل Tener وتعبيراته اليومية", "الأفعال (Tener)")
+    private val lessonPresentAr = LessonRef("les-011", 11, "المضارع البسيط: أفعال -AR", "الأفعال")
+    private val lessonQuestions = LessonRef("les-015", 15, "أدوات الاستفهام الأساسية", "أدوات الاستفهام")
+    private val lessonPorPara = LessonRef("les-021", 21, "حرفا الجر Por و Para", "حروف الجر")
+    private val lessonGustar = LessonRef("les-022", 22, "الفعل Gustar والإعجاب", "الأفعال (Gustar)")
+    private val lessonConnectors = LessonRef("les-048", 48, "الروابط الأساسية: Pero / Porque / Entonces", "الروابط")
+    private val lessonPerfecto = LessonRef("les-057", 57, "الماضي القريب: Haber + Participio", "الأفعال (الماضي)")
+    private val lessonSubjuntivo = LessonRef("les-063", 63, "Subjuntivo مع الرغبة والتمني", "الأفعال (Subjuntivo)")
 
     private data class RuleHit(
         val titleAr: String,
@@ -752,10 +752,12 @@ object DonMateoEngine {
         location: String,
         userText: String,
         lastTopic: String = "",
-        askedQuestionsHistory: Set<String> = emptySet()
+        askedQuestionsHistory: Set<String> = emptySet(),
+        userName: String = ""
     ): DonMateoReply {
         val original = userText.trim()
         val normalized = normalizeText(original)
+        val cleanProfileName = userName.trim().substringBefore(" ")
         val defaultTopic = when (location) {
             "السفر والمطارات" -> "travel"
             "بيئة العمل" -> "work_study"
@@ -771,7 +773,7 @@ object DonMateoEngine {
         if (anaMatch != null) {
             val candidateName = anaMatch.groupValues[1]
             if (candidateName.lowercase() !in thirdPersonVerbsAfterAna) {
-                val properName = candidateName.replaceFirstChar { it.uppercase() }
+                val properName = if (cleanProfileName.isNotBlank()) cleanProfileName else candidateName.replaceFirstChar { it.uppercase() }
                 val hasGreeting = original.lowercase().startsWith("hola")
                 val correctedEs = if (hasGreeting) "Hola, soy $properName" else "Soy $properName"
                 val altEs = if (hasGreeting) "Hola, me llamo $properName" else "Me llamo $properName"

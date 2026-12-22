@@ -56,7 +56,7 @@ class LearningRepository(private val dao: HablamosDao) {
             dao.upsertStats(
                 UserStatsEntity(
                     id = 1,
-                    userName = "طالب الأكاديمية",
+                    userName = "",
                     totalXp = 0,
                     streakDays = 0,
                     learnedWordsCount = 0,
@@ -86,9 +86,7 @@ class LearningRepository(private val dao: HablamosDao) {
         if (cachedStories.isEmpty()) {
             cachedStories = parseStories(readAsset(context, "data/stories_seed.json"))
         }
-        if (cachedLetters.isEmpty()) {
-            cachedLetters = parseLetters(readAsset(context, "data/letters_seed.json"))
-        }
+        // Letters legacy dataset removed in 2027.6.2
         if (cachedSentences.isEmpty()) {
             cachedSentences = parseSentences(readAsset(context, "data/sentences_seed.json"))
         }
@@ -427,7 +425,7 @@ class LearningRepository(private val dao: HablamosDao) {
     }
 
     suspend fun updateUserName(name: String) = withContext(Dispatchers.IO) {
-        val cleaned = name.trim().take(28).ifBlank { "طالب الأكاديمية" }
+        val cleaned = name.trim().take(28)
         val current = dao.getStats() ?: UserStatsEntity()
         dao.upsertStats(current.copy(userName = cleaned))
     }
@@ -443,7 +441,7 @@ class LearningRepository(private val dao: HablamosDao) {
     }
 
     suspend fun resetAllProgress() = withContext(Dispatchers.IO) {
-        val existingName = dao.getStats()?.userName ?: "طالب الأكاديمية"
+        val existingName = dao.getStats()?.userName ?: ""
         dao.resetAllLessonProgress()
         dao.resetAllVocabProgress()
         dao.resetStoryProgress()

@@ -9,17 +9,15 @@ import com.hablamos.learnspanish.data.ActiveQuizSession
 import com.hablamos.learnspanish.data.AnnouncementsConfig
 import com.hablamos.learnspanish.data.AppPreferencesStore
 import com.hablamos.learnspanish.data.DonMateoEngine
-import com.hablamos.learnspanish.data.LessonDetail
-import com.hablamos.learnspanish.data.PackItem
-import com.hablamos.learnspanish.data.PackLessonItem
+import com.hablamos.learnspanish.data.LevelContentLoader
+import com.hablamos.learnspanish.data.LibraryLessonItem
+import com.hablamos.learnspanish.data.LibrarySentenceItem
+import com.hablamos.learnspanish.data.LibraryVocabItem
 import com.hablamos.learnspanish.data.ProgressSnapshot
 import com.hablamos.learnspanish.data.QuizShuffler
 import com.hablamos.learnspanish.data.QuizSourceType
-import com.hablamos.learnspanish.data.SentenceItem
-import com.hablamos.learnspanish.data.StoryItem
 import com.hablamos.learnspanish.data.TrainerMessage
-import com.hablamos.learnspanish.database.GrammarLessonEntity
-import com.hablamos.learnspanish.database.VocabWordEntity
+import com.hablamos.learnspanish.data.UnifiedQuizQuestion
 import com.hablamos.learnspanish.util.NetworkMonitor
 import com.hablamos.learnspanish.util.UpdateChecker
 import com.hablamos.learnspanish.util.UpdateInfo
@@ -27,25 +25,47 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.json.JSONArray
+import java.util.Calendar
 import java.util.Locale
 import java.util.UUID
 
 class HablamosViewModel(application: Application) : AndroidViewModel(application), TextToSpeech.OnInitListener {
+    private val appContext = application.applicationContext
     private val repository = (application as HablamosApp).repository
     private val preferencesStore = AppPreferencesStore(application)
     private val networkMonitor = NetworkMonitor(application)
 
     val isOnline: StateFlow<Boolean> = networkMonitor.isOnline
 
-    val readAnnouncementIds: StateFlow<Set<String>> = preferencesStore.readAnnouncementIds
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+    val onboardingCompleted: StateFlow<Boolean?> = preferencesStore.onboardingCompleted
+        .map<Boolean, Boolean?> { it }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val userName: StateFlow<String> = preferencesStore.userName
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+    val userLevel: StateFlow<String> = preferencesStore.userLevel
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "A1")
 
     val appLanguage: StateFlow<String> = preferencesStore.appLanguage
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "ar")
+
+    val notificationsEnabled: StateFlow<Boolean> = preferencesStore.notificationsEnabled
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
+    val readAnnouncementIds: StateFlow<Set<String>> = preferencesStore.readAnnouncementIds
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedLibraryLessonIds: StateFlow<Set<String>> = repository.packLessonProgress
+        .map { list -> list.filter { it.completed && it.lessonId.startsWith("les-") }.map { it.lessonId }.toSet() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    private val _wordOfDay = MutableStateFlow<LibraryVocabItem?>(null)
+    val wordOfDay: StateFlow<LibraryVocabItem?> = _wordOfDay.asStateFlow()
 
     private val _availableUpdate = MutableStateFlow<UpdateInfo?>(null)
     val availableUpdate: StateFlow<UpdateInfo?> = _availableUpdate.asStateFlow()
@@ -54,15 +74,8 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
 
-    private val _selectedLessonDetail = MutableStateFlow<LessonDetail?>(null)
-    val selectedLessonDetail: StateFlow<LessonDetail?> = _selectedLessonDetail.asStateFlow()
-
     private val _activeQuizSession = MutableStateFlow<ActiveQuizSession?>(null)
     val activeQuizSession: StateFlow<ActiveQuizSession?> = _activeQuizSession.asStateFlow()
-
-    private val _stories = MutableStateFlow<List<StoryItem>>(emptyList())
-    private val _sentences = MutableStateFlow<List<SentenceItem>>(emptyList())
-    private val _packs = MutableStateFlow<List<PackItem>>(emptyList())
 
     private val _trainerMessages = MutableStateFlow(
         listOf(
@@ -77,47 +90,8 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     )
     val trainerMessages: StateFlow<List<TrainerMessage>> = _trainerMessages.asStateFlow()
 
-    val lessons: StateFlow<List<GrammarLessonEntity>> = repository.allLessons
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val bookmarkedLessons: StateFlow<List<GrammarLessonEntity>> = repository.bookmarkedLessons
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val vocabWords: StateFlow<List<VocabWordEntity>> = repository.allVocab
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val savedVocab: StateFlow<List<VocabWordEntity>> = repository.savedVocab
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
     val progress: StateFlow<ProgressSnapshot> = repository.observeProgressSnapshot()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ProgressSnapshot())
-
-    val stories: StateFlow<List<StoryItem>> = combine(_stories, repository.storyProgress) { base, prog ->
-        val map = prog.associateBy { it.storyId }
-        base.map { s ->
-            val p = map[s.id]
-            if (p == null) s else s.copy(isRead = p.isRead, bestScore = p.bestScore, totalQuestions = p.totalQuestions)
-        }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val sentences: StateFlow<List<SentenceItem>> = combine(_sentences, repository.savedSentences) { base, saved ->
-        val savedIds = saved.map { it.sentenceId }.toSet()
-        base.map { s -> s.copy(saved = s.id in savedIds) }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val packs: StateFlow<List<PackItem>> = combine(_packs, repository.packLessonProgress) { base, prog ->
-        val map = prog.associateBy { it.lessonId }
-        base.map { p ->
-            val updatedLessons = p.lessons.map { ls ->
-                val lp = map[ls.id]
-                if (lp == null) ls else ls.copy(isCompleted = lp.completed, bestScore = lp.bestScore)
-            }
-            p.copy(
-                lessons = updatedLessons,
-                completedCount = updatedLessons.count { it.isCompleted }
-            )
-        }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -127,10 +101,47 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         tts = TextToSpeech(application, this)
         viewModelScope.launch {
             repository.ensureSeededOffline(application)
-            _stories.value = repository.getStoriesSnapshot()
-            _sentences.value = repository.getSentencesSnapshot()
-            _packs.value = repository.getPacksSnapshot()
             _isReady.value = true
+        }
+        viewModelScope.launch {
+            preferencesStore.userLevel.collectLatest { lvl ->
+                loadWordOfDayForLevel(lvl)
+            }
+        }
+    }
+
+    private suspend fun loadWordOfDayForLevel(level: String) {
+        val list = LevelContentLoader.loadVocab(appContext, level)
+            .ifEmpty { LevelContentLoader.loadVocab(appContext, "A1") }
+        if (list.isNotEmpty()) {
+            val dayIndex = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+            _wordOfDay.value = list[dayIndex % list.size]
+        }
+    }
+
+    fun completeOnboarding(name: String, language: String, level: String) {
+        viewModelScope.launch {
+            preferencesStore.completeOnboarding(name, language, level)
+            repository.updateUserName(name)
+        }
+    }
+
+    fun updateProfile(name: String, language: String, level: String) {
+        viewModelScope.launch {
+            preferencesStore.updateProfile(name, language, level)
+            repository.updateUserName(name)
+        }
+    }
+
+    fun setAppLanguage(langCode: String) {
+        viewModelScope.launch {
+            preferencesStore.setAppLanguage(langCode)
+        }
+    }
+
+    fun setNotificationsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesStore.setNotificationsEnabled(enabled)
         }
     }
 
@@ -158,12 +169,6 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun setAppLanguage(langCode: String) {
-        viewModelScope.launch {
-            preferencesStore.setAppLanguage(langCode)
-        }
-    }
-
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             val res = tts?.setLanguage(Locale("es", "ES"))
@@ -184,95 +189,124 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hablamos_tts_${System.nanoTime()}")
     }
 
-    fun loadLessonDetail(lessonId: String) {
-        viewModelScope.launch {
-            _selectedLessonDetail.value = repository.getLessonDetail(lessonId)
-        }
-    }
-
-    fun startGrammarQuiz(lessonId: String) {
-        viewModelScope.launch {
-            val detail = repository.getLessonDetail(lessonId) ?: return@launch
-            val rawQuestions = detail.quiz.mapNotNull { q ->
-                val opts = parseOptions(q.optionsJson)
-                if (opts.size < 2) null else com.hablamos.learnspanish.data.UnifiedQuizQuestion(
-                    id = "gq_${q.id}",
-                    titleAr = "سؤال قواعد",
-                    questionEs = q.questionEs,
-                    questionAr = q.questionAr,
-                    options = opts,
-                    correctIndex = q.correctIndex,
-                    explanationAr = q.explanationAr,
-                    level = detail.lesson.level,
-                    difficultyAr = q.difficultyAr
-                )
-            }
-            val shuffled = QuizShuffler.shuffleQuiz(rawQuestions, shuffleQuestionOrder = false)
-            _activeQuizSession.value = ActiveQuizSession(
-                sourceType = QuizSourceType.GRAMMAR_LESSON,
-                sourceId = detail.lesson.id,
-                titleAr = detail.lesson.titleAr,
-                subtitleEs = detail.lesson.titleEs,
-                questions = shuffled
+    fun startLibraryLessonQuiz(lesson: LibraryLessonItem) {
+        val raw = lesson.quiz.mapNotNull { q ->
+            if (q.options.size < 2) null else UnifiedQuizQuestion(
+                id = "${lesson.id}_${q.id}",
+                titleAr = lesson.titleAr,
+                questionEs = q.questionEs,
+                questionAr = q.questionAr,
+                options = q.options,
+                correctIndex = q.correctIndex,
+                explanationAr = q.explanationAr,
+                level = lesson.level
             )
         }
-    }
-
-    fun startPackLessonQuiz(packId: String, lesson: PackLessonItem) {
-        val shuffled = QuizShuffler.shuffleQuiz(lesson.quiz, shuffleQuestionOrder = false)
+        if (raw.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(raw, shuffleQuestionOrder = true)
         _activeQuizSession.value = ActiveQuizSession(
             sourceType = QuizSourceType.PACK_LESSON,
             sourceId = lesson.id,
             titleAr = lesson.titleAr,
             subtitleEs = lesson.titleEs,
             questions = shuffled,
-            packId = packId
+            packId = "library"
         )
     }
 
-    fun startStoryQuiz(story: StoryItem) {
-        val shuffled = QuizShuffler.shuffleQuiz(story.questions, shuffleQuestionOrder = false)
+    fun startSentenceQuiz(sentence: LibrarySentenceItem) {
+        if (sentence.options.size < 2) return
+        val q = UnifiedQuizQuestion(
+            id = "sent_${sentence.id}",
+            titleAr = sentence.categoryAr,
+            questionEs = sentence.spanish,
+            questionAr = sentence.quizQuestion.ifBlank { sentence.arabic },
+            options = sentence.options,
+            correctIndex = sentence.correctIndex,
+            explanationAr = "${sentence.spanish} = ${sentence.arabic}",
+            level = sentence.level
+        )
+        val shuffled = QuizShuffler.shuffleQuiz(listOf(q), shuffleQuestionOrder = false)
         _activeQuizSession.value = ActiveQuizSession(
-            sourceType = QuizSourceType.STORY,
-            sourceId = story.id,
-            titleAr = story.titleAr,
-            subtitleEs = story.titleEs,
+            sourceType = QuizSourceType.VOCAB,
+            sourceId = "sent_${sentence.id}_${System.nanoTime()}",
+            titleAr = sentence.categoryAr.ifBlank { "تمرين جملة" },
+            subtitleEs = sentence.level,
             questions = shuffled
         )
     }
 
-    fun startVocabQuiz(onlySaved: Boolean = false, count: Int = 10) {
-        viewModelScope.launch {
-            val shuffled = repository.buildVocabQuizQuestions(onlySaved = onlySaved, count = count)
-            _activeQuizSession.value = ActiveQuizSession(
-                sourceType = QuizSourceType.VOCAB,
-                sourceId = if (onlySaved) "vocab_saved_${System.nanoTime()}" else "vocab_all_${System.nanoTime()}",
-                titleAr = if (onlySaved) "اختبار المفردات المحفوظة" else "اختبار المفردات الشامل",
-                subtitleEs = "Práctica de Vocabulario",
-                questions = shuffled
+    fun startSentencesBatchQuiz(items: List<LibrarySentenceItem>, label: String) {
+        val pool = items.filter { it.options.size >= 2 }.map { s ->
+            UnifiedQuizQuestion(
+                id = "sb_${s.id}",
+                titleAr = s.categoryAr,
+                questionEs = s.spanish,
+                questionAr = s.quizQuestion.ifBlank { s.arabic },
+                options = s.options,
+                correctIndex = s.correctIndex,
+                explanationAr = "${s.spanish} = ${s.arabic}",
+                level = s.level
             )
         }
+        if (pool.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(pool, shuffleQuestionOrder = true).take(10)
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.VOCAB,
+            sourceId = "sent_batch_${System.nanoTime()}",
+            titleAr = label,
+            subtitleEs = "Ejercicios de Frases",
+            questions = shuffled
+        )
+    }
+
+    fun startLevelVocabQuiz(items: List<LibraryVocabItem>, label: String) {
+        if (items.size < 4) return
+        val allAr = items.map { it.arabic }.distinct()
+        val raw = items.shuffled().take(10).mapNotNull { v ->
+            val distractors = allAr.filter { it != v.arabic }.shuffled().take(3)
+            if (distractors.size < 2) null else UnifiedQuizQuestion(
+                id = "lvq_${v.id}",
+                titleAr = v.categoryAr,
+                questionEs = v.spanish,
+                questionAr = "ما معنى هذه الكلمة؟",
+                options = listOf(v.arabic) + distractors,
+                correctIndex = 0,
+                explanationAr = "${v.spanish} = ${v.arabic}\n${v.exampleEs}",
+                level = v.level
+            )
+        }
+        if (raw.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(raw, shuffleQuestionOrder = true)
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.VOCAB,
+            sourceId = "lvq_batch_${System.nanoTime()}",
+            titleAr = label,
+            subtitleEs = "Práctica de Vocabulario",
+            questions = shuffled
+        )
     }
 
     fun startRandomTrainerQuiz(count: Int = 10) {
         viewModelScope.launch {
             val shuffled = repository.buildRandomTrainerQuestions(count = count)
-            _activeQuizSession.value = ActiveQuizSession(
-                sourceType = QuizSourceType.RANDOM_TRAINER,
-                sourceId = "random_${System.nanoTime()}",
-                titleAr = "اختبار عشوائي شامل",
-                subtitleEs = "Entrenador Aleatorio",
-                questions = shuffled
-            )
+            if (shuffled.isNotEmpty()) {
+                _activeQuizSession.value = ActiveQuizSession(
+                    sourceType = QuizSourceType.RANDOM_TRAINER,
+                    sourceId = "random_${System.nanoTime()}",
+                    titleAr = "اختبار شامل",
+                    subtitleEs = "Entrenador Aleatorio",
+                    questions = shuffled
+                )
+            }
         }
     }
 
     fun reshuffleActiveQuiz() {
         val current = _activeQuizSession.value ?: return
-        val shuffleOrder = current.sourceType == QuizSourceType.RANDOM_TRAINER || current.sourceType == QuizSourceType.VOCAB
         _activeQuizSession.value = current.copy(
             sourceId = "${current.sourceId.substringBefore("_r_")}_r_${System.nanoTime()}",
-            questions = QuizShuffler.shuffleQuiz(current.questions, shuffleQuestionOrder = shuffleOrder)
+            questions = QuizShuffler.shuffleQuiz(current.questions, shuffleQuestionOrder = true)
         )
     }
 
@@ -281,12 +315,11 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         val baseId = session.sourceId.substringBefore("_r_")
         viewModelScope.launch {
             when (session.sourceType) {
-                QuizSourceType.GRAMMAR_LESSON -> {
-                    repository.recordGrammarQuizCompletion(baseId, score, total)
-                    _selectedLessonDetail.value = repository.getLessonDetail(baseId)
-                }
                 QuizSourceType.PACK_LESSON -> {
                     repository.recordPackLessonCompletion(session.packId, baseId, score, total)
+                }
+                QuizSourceType.GRAMMAR_LESSON -> {
+                    repository.recordGrammarQuizCompletion(baseId, score, total)
                 }
                 QuizSourceType.STORY -> {
                     repository.markStoryRead(baseId, score, total)
@@ -299,53 +332,9 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun markStoryRead(storyId: String) {
-        viewModelScope.launch { repository.markStoryRead(storyId) }
-    }
-
-    fun markPackLessonCompleted(packId: String, lessonId: String) {
-        viewModelScope.launch { repository.recordPackLessonCompletion(packId, lessonId, 0, 0) }
-    }
-
-    fun toggleBookmark(lessonId: String, current: Boolean) {
-        viewModelScope.launch {
-            repository.toggleBookmark(lessonId, current)
-            _selectedLessonDetail.value = repository.getLessonDetail(lessonId)
-        }
-    }
-
-    fun toggleVocabMastered(id: String, current: Boolean) {
-        viewModelScope.launch { repository.toggleVocabMastered(id, current) }
-    }
-
-    fun toggleVocabSaved(id: String, current: Boolean) {
-        viewModelScope.launch { repository.toggleVocabSaved(id, current) }
-    }
-
-    fun saveCustomVocab(spanish: String, arabic: String, level: String, exampleEs: String = "") {
-        viewModelScope.launch { repository.saveVocabWord(spanish, arabic, level, exampleEs) }
-    }
-
-    fun toggleSentenceSaved(sentenceId: String, currentlySaved: Boolean) {
-        viewModelScope.launch { repository.toggleSentenceSaved(sentenceId, currentlySaved) }
-    }
-
-    fun logStudyMinutes(minutes: Int = 5) {
-        viewModelScope.launch { repository.addStudyMinutes(minutes) }
-    }
-
-    fun updateUserName(name: String) {
-        viewModelScope.launch { repository.updateUserName(name) }
-    }
-
-    fun setDailyGoalMinutes(minutes: Int) {
-        viewModelScope.launch { repository.setDailyGoalMinutes(minutes) }
-    }
-
     /**
      * Returns true if message was sent online, false if disconnected.
-     * Persists askedQuestionsHistory and lastTopic in DataStore so Don Mateo never repeats
-     * questions and always stays in context.
+     * Persists askedQuestionsHistory & lastTopic in DataStore and passes dynamic userName.
      */
     fun sendTrainerPrompt(mode: String, level: String, location: String, userText: String): Boolean {
         if (!networkMonitor.checkNow()) {
@@ -358,20 +347,22 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             id = UUID.randomUUID().toString(),
             isTutor = false,
             textEs = prompt,
-            textAr = "رسالتك إلى دون ماتيو"
+            textAr = ""
         )
         _trainerMessages.value = _trainerMessages.value + userMsg
 
         viewModelScope.launch {
             val askedHistory = preferencesStore.getAskedQuestionsOnce()
             val lastTopic = preferencesStore.getLastTopicOnce()
+            val currentName = preferencesStore.getUserNameOnce()
             val reply = DonMateoEngine.analyzeAndReply(
                 mode = mode,
                 level = level,
                 location = location,
                 userText = prompt,
                 lastTopic = lastTopic,
-                askedQuestionsHistory = askedHistory
+                askedQuestionsHistory = askedHistory,
+                userName = currentName
             )
             preferencesStore.recordDonMateoTurn(
                 questionKey = reply.askedQuestionKey,
@@ -386,17 +377,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     fun resetAllProgress() {
         viewModelScope.launch {
             repository.resetAllProgress()
-            _selectedLessonDetail.value = null
             _activeQuizSession.value = null
-        }
-    }
-
-    private fun parseOptions(json: String): List<String> {
-        return try {
-            val arr = JSONArray(json)
-            (0 until arr.length()).map { arr.optString(it, "") }.filter { it.isNotBlank() }
-        } catch (_: Exception) {
-            emptyList()
         }
     }
 

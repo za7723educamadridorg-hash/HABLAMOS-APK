@@ -8,19 +8,12 @@ data class AnnouncementItem(
 )
 
 /**
- * Manual admin announcements ONLY.
- * Update this list directly in code when releasing or changing announcements.
- * The closing footer is appended automatically based on app language.
+ * Manual announcements ONLY.
+ * Kept empty by default so NO banner or fake announcement ever displays.
+ * Can only be edited directly in code.
  */
 object AnnouncementsConfig {
-    val announcementsList: List<AnnouncementItem> = listOf(
-        AnnouncementItem(
-            id = "ann-2027-04-05",
-            title = "تحديث جديد",
-            message = "تمت إضافة دروس جديدة في الباقات",
-            date = "2026-12-22"
-        )
-    )
+    val announcementsList: List<AnnouncementItem> = emptyList()
 
     fun automaticFooter(appLanguage: String): String {
         return when (appLanguage.lowercase()) {

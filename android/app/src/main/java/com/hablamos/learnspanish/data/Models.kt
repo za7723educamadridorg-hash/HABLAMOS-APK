@@ -168,7 +168,7 @@ data class LevelProgress(
 }
 
 data class ProgressSnapshot(
-    val userName: String = "طالب الأكاديمية",
+    val userName: String = "",
     val totalXp: Int = 0,
     val streakDays: Int = 0,
     val learnedWordsCount: Int = 0,
