@@ -6,9 +6,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.hablamos.learnspanish.HablamosApp
 import com.hablamos.learnspanish.data.ActiveQuizSession
+import com.hablamos.learnspanish.data.AnnouncementsConfig
+import com.hablamos.learnspanish.data.AppPreferencesStore
 import com.hablamos.learnspanish.data.DonMateoEngine
 import com.hablamos.learnspanish.data.LessonDetail
-import com.hablamos.learnspanish.data.LetterItem
 import com.hablamos.learnspanish.data.PackItem
 import com.hablamos.learnspanish.data.PackLessonItem
 import com.hablamos.learnspanish.data.ProgressSnapshot
@@ -17,10 +18,11 @@ import com.hablamos.learnspanish.data.QuizSourceType
 import com.hablamos.learnspanish.data.SentenceItem
 import com.hablamos.learnspanish.data.StoryItem
 import com.hablamos.learnspanish.data.TrainerMessage
-import com.hablamos.learnspanish.data.UnifiedQuizQuestion
 import com.hablamos.learnspanish.database.GrammarLessonEntity
 import com.hablamos.learnspanish.database.VocabWordEntity
 import com.hablamos.learnspanish.util.NetworkMonitor
+import com.hablamos.learnspanish.util.UpdateChecker
+import com.hablamos.learnspanish.util.UpdateInfo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,9 +36,20 @@ import java.util.UUID
 
 class HablamosViewModel(application: Application) : AndroidViewModel(application), TextToSpeech.OnInitListener {
     private val repository = (application as HablamosApp).repository
+    private val preferencesStore = AppPreferencesStore(application)
     private val networkMonitor = NetworkMonitor(application)
 
     val isOnline: StateFlow<Boolean> = networkMonitor.isOnline
+
+    val readAnnouncementIds: StateFlow<Set<String>> = preferencesStore.readAnnouncementIds
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val appLanguage: StateFlow<String> = preferencesStore.appLanguage
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "ar")
+
+    private val _availableUpdate = MutableStateFlow<UpdateInfo?>(null)
+    val availableUpdate: StateFlow<UpdateInfo?> = _availableUpdate.asStateFlow()
+    private var updateCheckStarted = false
 
     private val _isReady = MutableStateFlow(false)
     val isReady: StateFlow<Boolean> = _isReady.asStateFlow()
@@ -48,7 +61,6 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     val activeQuizSession: StateFlow<ActiveQuizSession?> = _activeQuizSession.asStateFlow()
 
     private val _stories = MutableStateFlow<List<StoryItem>>(emptyList())
-    private val _letters = MutableStateFlow<List<LetterItem>>(emptyList())
     private val _sentences = MutableStateFlow<List<SentenceItem>>(emptyList())
     private val _packs = MutableStateFlow<List<PackItem>>(emptyList())
 
@@ -57,8 +69,8 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             TrainerMessage(
                 id = "welcome_${System.nanoTime()}",
                 isTutor = true,
-                textEs = "¡Hola! Soy Don Mateo. Escríbeme cualquier frase en español y revisaré ser/estar, género, conjugación y por/para.",
-                textAr = "أهلاً بك! أنا دون ماتيو. اكتب لي أي جملة بالإسبانية وسأراجعها نحوياً وأشرح لك التصحيح مباشرة.",
+                textEs = "¡Hola! Soy Don Mateo. Escríbeme cualquier frase en español y te ayudaré a corregirla y seguir practicando.",
+                textAr = "أهلاً بك! أنا دون ماتيو. اكتب لي أي عبارة بالإسبانية وسأفهم قصدك وأصحّحها لك مع ربطها بالدرس المناسب.",
                 timestampLabel = "الآن"
             )
         )
@@ -85,14 +97,6 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         base.map { s ->
             val p = map[s.id]
             if (p == null) s else s.copy(isRead = p.isRead, bestScore = p.bestScore, totalQuestions = p.totalQuestions)
-        }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val letters: StateFlow<List<LetterItem>> = combine(_letters, repository.letterProgress) { base, prog ->
-        val map = prog.associateBy { it.letterId }
-        base.map { l ->
-            val p = map[l.id]
-            if (p == null) l else l.copy(isRead = p.isRead, bestScore = p.bestScore, totalQuestions = p.totalQuestions)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
@@ -124,7 +128,6 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             repository.ensureSeededOffline(application)
             _stories.value = repository.getStoriesSnapshot()
-            _letters.value = repository.getLettersSnapshot()
             _sentences.value = repository.getSentencesSnapshot()
             _packs.value = repository.getPacksSnapshot()
             _isReady.value = true
@@ -132,6 +135,34 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun checkConnectivityNow(): Boolean = networkMonitor.checkNow()
+
+    fun checkForAppUpdateOnce() {
+        if (updateCheckStarted) return
+        updateCheckStarted = true
+        viewModelScope.launch {
+            val found = UpdateChecker.checkForUpdate()
+            if (found != null) {
+                _availableUpdate.value = found
+            }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _availableUpdate.value = null
+    }
+
+    fun markAllAnnouncementsRead() {
+        val ids = AnnouncementsConfig.announcementsList.map { it.id }
+        viewModelScope.launch {
+            preferencesStore.markAnnouncementsRead(ids)
+        }
+    }
+
+    fun setAppLanguage(langCode: String) {
+        viewModelScope.launch {
+            preferencesStore.setAppLanguage(langCode)
+        }
+    }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
@@ -164,7 +195,7 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             val detail = repository.getLessonDetail(lessonId) ?: return@launch
             val rawQuestions = detail.quiz.mapNotNull { q ->
                 val opts = parseOptions(q.optionsJson)
-                if (opts.size < 2) null else UnifiedQuizQuestion(
+                if (opts.size < 2) null else com.hablamos.learnspanish.data.UnifiedQuizQuestion(
                     id = "gq_${q.id}",
                     titleAr = "سؤال قواعد",
                     questionEs = q.questionEs,
@@ -206,17 +237,6 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             sourceId = story.id,
             titleAr = story.titleAr,
             subtitleEs = story.titleEs,
-            questions = shuffled
-        )
-    }
-
-    fun startLetterQuiz(letter: LetterItem) {
-        val shuffled = QuizShuffler.shuffleQuiz(letter.questions, shuffleQuestionOrder = false)
-        _activeQuizSession.value = ActiveQuizSession(
-            sourceType = QuizSourceType.LETTER,
-            sourceId = letter.id,
-            titleAr = letter.titleAr,
-            subtitleEs = letter.titleEs,
             questions = shuffled
         )
     }
@@ -271,22 +291,16 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
                 QuizSourceType.STORY -> {
                     repository.markStoryRead(baseId, score, total)
                 }
-                QuizSourceType.LETTER -> {
-                    repository.markLetterRead(baseId, score, total)
-                }
                 QuizSourceType.VOCAB, QuizSourceType.RANDOM_TRAINER -> {
                     repository.recordGenericQuizXp(score, secondsSpent = total * 12)
                 }
+                QuizSourceType.LETTER -> Unit
             }
         }
     }
 
     fun markStoryRead(storyId: String) {
         viewModelScope.launch { repository.markStoryRead(storyId) }
-    }
-
-    fun markLetterRead(letterId: String) {
-        viewModelScope.launch { repository.markLetterRead(letterId) }
     }
 
     fun markPackLessonCompleted(packId: String, lessonId: String) {
@@ -330,7 +344,8 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
 
     /**
      * Returns true if message was sent online, false if disconnected.
-     * NEVER runs Don Mateo offline with fake replies.
+     * Persists askedQuestionsHistory and lastTopic in DataStore so Don Mateo never repeats
+     * questions and always stays in context.
      */
     fun sendTrainerPrompt(mode: String, level: String, location: String, userText: String): Boolean {
         if (!networkMonitor.checkNow()) {
@@ -345,9 +360,26 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
             textEs = prompt,
             textAr = "رسالتك إلى دون ماتيو"
         )
-        val reply = DonMateoEngine.analyzeAndReply(mode, level, location, prompt)
-        _trainerMessages.value = _trainerMessages.value + userMsg + reply
-        viewModelScope.launch { repository.addTrainerSeconds(20) }
+        _trainerMessages.value = _trainerMessages.value + userMsg
+
+        viewModelScope.launch {
+            val askedHistory = preferencesStore.getAskedQuestionsOnce()
+            val lastTopic = preferencesStore.getLastTopicOnce()
+            val reply = DonMateoEngine.analyzeAndReply(
+                mode = mode,
+                level = level,
+                location = location,
+                userText = prompt,
+                lastTopic = lastTopic,
+                askedQuestionsHistory = askedHistory
+            )
+            preferencesStore.recordDonMateoTurn(
+                questionKey = reply.askedQuestionKey,
+                topic = reply.topic
+            )
+            _trainerMessages.value = _trainerMessages.value + reply.message
+            repository.addTrainerSeconds(20)
+        }
         return true
     }
 

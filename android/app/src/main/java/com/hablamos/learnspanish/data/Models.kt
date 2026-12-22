@@ -158,14 +158,6 @@ data class PackItem(
     val completedCount: Int = 0
 )
 
-data class InboxMessage(
-    val id: String,
-    val sender: String,
-    val dateLabel: String,
-    val titleAr: String,
-    val bodyAr: String
-)
-
 data class LevelProgress(
     val level: String,
     val total: Int,
@@ -207,13 +199,16 @@ data class TrainerMessage(
     val correctedEs: String = "",
     val ruleTitleAr: String = "",
     val hasError: Boolean = false,
+    val mistakeTopicAr: String = "",
+    val linkedLessonId: String = "",
+    val linkedLessonNumber: Int = 0,
+    val linkedLessonTitleAr: String = "",
     val timestampLabel: String = "الآن"
 )
 
 data class HomeUiState(
     val isLoading: Boolean = true,
     val progress: ProgressSnapshot = ProgressSnapshot(),
-    val featuredLetter: LetterItem? = null,
     val savedVocab: List<VocabWordEntity> = emptyList(),
     val bookmarkedLessons: List<GrammarLessonEntity> = emptyList(),
     val allLevels: List<String> = listOf("A1", "A2", "B1", "B2", "C1", "C2")

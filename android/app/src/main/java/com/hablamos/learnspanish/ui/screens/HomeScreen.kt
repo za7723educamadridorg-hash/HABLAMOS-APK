@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -24,11 +25,11 @@ import androidx.compose.material.icons.rounded.CollectionsBookmark
 import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.LocalLibrary
-import androidx.compose.material.icons.rounded.MailOutline
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -39,16 +40,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.hablamos.learnspanish.data.LetterItem
+import com.hablamos.learnspanish.data.AnnouncementItem
+import com.hablamos.learnspanish.data.AnnouncementsConfig
 import com.hablamos.learnspanish.data.ProgressSnapshot
 import com.hablamos.learnspanish.ui.theme.CreamBackground
 import com.hablamos.learnspanish.ui.theme.CreamBorder
@@ -68,13 +76,14 @@ import com.hablamos.learnspanish.ui.theme.TextSecondary
 @Composable
 fun HomeScreen(
     progress: ProgressSnapshot,
-    featuredLetter: LetterItem?,
     wordOfDay: com.hablamos.learnspanish.database.VocabWordEntity?,
+    announcements: List<AnnouncementItem>,
+    hasUnreadAnnouncements: Boolean,
+    appLanguage: String,
+    onMarkAnnouncementsRead: () -> Unit,
     onOpenPacks: () -> Unit,
     onOpenLibrary: () -> Unit,
     onOpenSavedVocab: () -> Unit,
-    onOpenLetters: () -> Unit,
-    onOpenLetterDetail: (String) -> Unit,
     onOpenSentences: () -> Unit,
     onOpenGrammar: () -> Unit,
     onOpenVocab: () -> Unit,
@@ -86,6 +95,7 @@ fun HomeScreen(
     val greetingTitle = if (isDefaultName) "¡Bienvenido a la Excelencia!" else "Hola, ${progress.userName.substringBefore(" ")}!"
     val goalRatio = if (progress.dailyGoalMinutes <= 0) 0f else
         (progress.dailyCompletedMinutes.toFloat() / progress.dailyGoalMinutes.toFloat()).coerceIn(0f, 1f)
+    var showAnnouncementsDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier
@@ -94,6 +104,56 @@ fun HomeScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        // 0. Small Manual Admin Announcement Banner (shown ONLY if announcements list is non-empty)
+        if (announcements.isNotEmpty()) {
+            item {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = GoldSoft.copy(alpha = 0.72f),
+                    border = BorderStroke(1.dp, GoldPrimary),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            showAnnouncementsDialog = true
+                            onMarkAnnouncementsRead()
+                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "📢 إعلان من الإدارة",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = DarkGreen,
+                                fontWeight = FontWeight.Bold
+                            )
+                            if (hasUnreadAnnouncements) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(9.dp)
+                                        .background(RubyRed, CircleShape)
+                                )
+                            }
+                        }
+                        Text(
+                            text = "عرض",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = GoldDark,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
+
         // 1. Dynamic Profile Hero Card (Real data from Room)
         item {
             Card(
@@ -394,95 +454,6 @@ fun HomeScreen(
             }
         }
 
-        // 4. UNA CARTA DE ESPAÑA Card
-        item {
-            Card(
-                shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.65f)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        if (featuredLetter != null) onOpenLetterDetail(featuredLetter.id) else onOpenLetters()
-                    }
-            ) {
-                Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(44.dp)
-                                    .background(GoldSoft, RoundedCornerShape(12.dp)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.MailOutline,
-                                    contentDescription = null,
-                                    tint = GoldDark,
-                                    modifier = Modifier.size(24.dp)
-                                )
-                            }
-                            Spacer(Modifier.width(12.dp))
-                            Column {
-                                Text(
-                                    text = "UNA CARTA DE ESPAÑA - 0€",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = GoldDark,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = "رسالة اليوم من إسبانيا",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    color = DarkGreen
-                                )
-                            }
-                        }
-                        CefrBadge(level = featuredLetter?.level ?: "A2")
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        text = if (featuredLetter != null)
-                            "${featuredLetter.city}, إسبانيا · من: ${featuredLetter.senderName} · ${featuredLetter.dateLabel}"
-                        else
-                            "اقرأ رسالة إسبانية شخصية قصيرة مصممة لمستواك",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextSecondary
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Button(
-                            onClick = {
-                                if (featuredLetter != null) onOpenLetterDetail(featuredLetter.id) else onOpenLetters()
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = DarkGreen,
-                                contentColor = GoldPrimary
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text("أبدأ القراءة", fontWeight = FontWeight.Bold)
-                        }
-                        OutlinedButton(
-                            onClick = onOpenLetters,
-                            border = BorderStroke(1.dp, CreamBorder),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text("كل الرسائل", color = DarkGreen)
-                        }
-                    }
-                }
-            }
-        }
-
         // 5. موسوعة الجمل والتراكيب الأكاديمية
         item {
             HomeFeatureTile(
@@ -547,6 +518,73 @@ fun HomeScreen(
         }
 
         item { Spacer(Modifier.height(12.dp)) }
+    }
+
+    if (showAnnouncementsDialog) {
+        val footerText = AnnouncementsConfig.automaticFooter(appLanguage)
+        AlertDialog(
+            onDismissRequest = { showAnnouncementsDialog = false },
+            containerColor = Color.White,
+            title = {
+                Text(
+                    text = "📢 إعلانات الإدارة",
+                    color = DarkGreen,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    announcements.forEach { ann ->
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = CreamBackground,
+                            border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.6f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = ann.title,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = DarkGreen,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = ann.date,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = GoldDark
+                                    )
+                                }
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = ann.message,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = DarkGreen
+                                )
+                                Spacer(Modifier.height(10.dp))
+                                Text(
+                                    text = footerText,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = DarkGreen,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAnnouncementsDialog = false }) {
+                    Text("إغلاق", color = DarkGreen, fontWeight = FontWeight.Bold)
+                }
+            }
+        )
     }
 }
 

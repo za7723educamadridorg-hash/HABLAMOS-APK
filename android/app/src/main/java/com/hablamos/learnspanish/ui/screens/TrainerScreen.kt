@@ -92,6 +92,7 @@ fun TrainerScreen(
     onOpenSavedVocab: () -> Unit,
     onOpenMyCenter: () -> Unit,
     onOpenGrammar: () -> Unit,
+    onOpenLesson: (String) -> Unit,
     onOpenVocab: () -> Unit,
     onOpenSentences: () -> Unit
 ) {
@@ -525,6 +526,23 @@ fun TrainerScreen(
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = if (msg.isTutor) TextSecondary else GoldSoft,
                                     modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        }
+                        if (msg.isTutor && msg.linkedLessonId.isNotBlank() && msg.linkedLessonNumber > 0) {
+                            Spacer(Modifier.height(10.dp))
+                            Button(
+                                onClick = { onOpenLesson(msg.linkedLessonId) },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = DarkGreen,
+                                    contentColor = GoldPrimary
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = "📖 افتح الدرس رقم ${msg.linkedLessonNumber} مباشرة",
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }

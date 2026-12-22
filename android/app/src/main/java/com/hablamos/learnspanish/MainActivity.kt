@@ -1,6 +1,7 @@
 package com.hablamos.learnspanish
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -11,7 +12,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,21 +23,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CollectionsBookmark
-import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LocalLibrary
-import androidx.compose.material.icons.rounded.MailOutline
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -74,11 +67,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.hablamos.learnspanish.data.AnnouncementsConfig
 import com.hablamos.learnspanish.ui.screens.HomeScreen
 import com.hablamos.learnspanish.ui.screens.LessonDetailScreen
 import com.hablamos.learnspanish.ui.screens.LessonsScreen
-import com.hablamos.learnspanish.ui.screens.LetterDetailScreen
-import com.hablamos.learnspanish.ui.screens.LettersScreen
 import com.hablamos.learnspanish.ui.screens.LibraryScreen
 import com.hablamos.learnspanish.ui.screens.MyCenterScreen
 import com.hablamos.learnspanish.ui.screens.PackDetailScreen
@@ -91,7 +83,6 @@ import com.hablamos.learnspanish.ui.screens.VocabularyScreen
 import com.hablamos.learnspanish.ui.theme.CreamBackground
 import com.hablamos.learnspanish.ui.theme.CreamBorder
 import com.hablamos.learnspanish.ui.theme.DarkGreen
-import com.hablamos.learnspanish.ui.theme.GoldDark
 import com.hablamos.learnspanish.ui.theme.GoldPrimary
 import com.hablamos.learnspanish.ui.theme.GoldSoft
 import com.hablamos.learnspanish.ui.theme.HablamosRoyalTheme
@@ -110,12 +101,7 @@ private val bottomTabs = listOf(
     NavTab("home", "الرئيسية", Icons.Rounded.Home),
     NavTab("library", "المكتبة", Icons.Rounded.LocalLibrary),
     NavTab("mycenter", "مركزي", Icons.Rounded.Person),
-    NavTab("packs", "الباقات", Icons.Rounded.CollectionsBookmark),
-    NavTab("letters", "الرسائل", Icons.Rounded.MailOutline),
-    NavTab("vocabulary", "المفردات", Icons.Rounded.MenuBook),
-    NavTab("sentences", "الجمل", Icons.Rounded.FormatQuote),
-    NavTab("grammar", "القواعد", Icons.Rounded.School),
-    NavTab("trainer", "المدرب", Icons.Rounded.AutoAwesome)
+    NavTab("packs", "الباقات", Icons.Rounded.CollectionsBookmark)
 )
 
 class MainActivity : ComponentActivity() {
@@ -150,16 +136,20 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val vocabWords by viewModel.vocabWords.collectAsState()
     val savedVocab by viewModel.savedVocab.collectAsState()
     val stories by viewModel.stories.collectAsState()
-    val letters by viewModel.letters.collectAsState()
     val sentences by viewModel.sentences.collectAsState()
     val packs by viewModel.packs.collectAsState()
     val selectedLessonDetail by viewModel.selectedLessonDetail.collectAsState()
     val activeQuizSession by viewModel.activeQuizSession.collectAsState()
     val trainerMessages by viewModel.trainerMessages.collectAsState()
     val isOnline by viewModel.isOnline.collectAsState()
+    val readAnnouncementIds by viewModel.readAnnouncementIds.collectAsState()
+    val appLanguage by viewModel.appLanguage.collectAsState()
+    val availableUpdate by viewModel.availableUpdate.collectAsState()
+
+    val announcements = AnnouncementsConfig.announcementsList
+    val hasUnreadAnnouncements = announcements.any { it.id !in readAnnouncementIds }
 
     val dayIndex = remember { java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR) }
-    val featuredLetterToday = if (letters.isEmpty()) null else letters[dayIndex % letters.size]
     val wordOfDayToday = if (vocabWords.isEmpty()) null else vocabWords[dayIndex % vocabWords.size]
 
     val navController = rememberNavController()
@@ -168,7 +158,12 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val context = LocalContext.current
 
     var showSettingsDialog by remember { mutableStateOf(false) }
-    var showInboxDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isReady) {
+        if (isReady) {
+            viewModel.checkForAppUpdateOnce()
+        }
+    }
 
     fun navigateTop(route: String) {
         navController.navigate(route) {
@@ -217,28 +212,14 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             HablamosTopBar(
                 userName = progress.userName,
                 onSettingsClick = { showSettingsDialog = true },
-                onMailClick = { showInboxDialog = true },
-                onShareClick = {
-                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(
-                            Intent.EXTRA_TEXT,
-                            "Hablamos Español 2027 — 140 درس قواعد، 7 باقات مجانية، 59 مفردة، 11 جملة، رسائل وقصص إسبانية 100% دون إنترنت!"
-                        )
-                    }
-                    context.startActivity(Intent.createChooser(shareIntent, "مشاركة Hablamos 2027"))
-                },
                 onProfileClick = { navigateTop("mycenter") },
                 onLogoClick = { navigateTop("home") }
             )
         },
         bottomBar = {
             val activeTabRoute = when {
-                currentRoute.startsWith("lesson_detail") -> "grammar"
                 currentRoute.startsWith("story_detail") -> "library"
-                currentRoute.startsWith("letter_detail") -> "letters"
                 currentRoute.startsWith("pack_detail") -> "packs"
-                currentRoute.startsWith("vocab_saved") -> "vocabulary"
                 currentRoute.startsWith("quiz") -> ""
                 else -> currentRoute
             }
@@ -260,13 +241,14 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             composable("home") {
                 HomeScreen(
                     progress = progress,
-                    featuredLetter = featuredLetterToday,
                     wordOfDay = wordOfDayToday,
+                    announcements = announcements,
+                    hasUnreadAnnouncements = hasUnreadAnnouncements,
+                    appLanguage = appLanguage,
+                    onMarkAnnouncementsRead = { viewModel.markAllAnnouncementsRead() },
                     onOpenPacks = { navigateTop("packs") },
                     onOpenLibrary = { navigateTop("library") },
                     onOpenSavedVocab = { navController.navigate("vocab_saved") },
-                    onOpenLetters = { navigateTop("letters") },
-                    onOpenLetterDetail = { id -> navController.navigate("letter_detail/$id") },
                     onOpenSentences = { navigateTop("sentences") },
                     onOpenGrammar = { navigateTop("grammar") },
                     onOpenVocab = { navigateTop("vocabulary") },
@@ -341,32 +323,6 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     onMarkCompleted = { pId, lId -> viewModel.markPackLessonCompleted(pId, lId) },
                     onStartQuiz = { pId, lesson ->
                         viewModel.startPackLessonQuiz(pId, lesson)
-                        navController.navigate("quiz")
-                    }
-                )
-            }
-
-            composable("letters") {
-                LettersScreen(
-                    letters = letters,
-                    onBackHome = { navigateTop("home") },
-                    onOpenLetter = { id -> navController.navigate("letter_detail/$id") }
-                )
-            }
-
-            composable(
-                route = "letter_detail/{letterId}",
-                arguments = listOf(navArgument("letterId") { type = NavType.StringType })
-            ) { backStack ->
-                val id = backStack.arguments?.getString("letterId") ?: ""
-                val letter = letters.firstOrNull { it.id == id }
-                LetterDetailScreen(
-                    letter = letter,
-                    onBack = { navController.popBackStack() },
-                    onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
-                    onMarkRead = { viewModel.markLetterRead(it) },
-                    onStartQuiz = {
-                        viewModel.startLetterQuiz(it)
                         navController.navigate("quiz")
                     }
                 )
@@ -461,6 +417,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     onOpenSavedVocab = { navController.navigate("vocab_saved") },
                     onOpenMyCenter = { navigateTop("mycenter") },
                     onOpenGrammar = { navigateTop("grammar") },
+                    onOpenLesson = { id -> navController.navigate("lesson_detail/$id") },
                     onOpenVocab = { navigateTop("vocabulary") },
                     onOpenSentences = { navigateTop("sentences") }
                 )
@@ -478,55 +435,57 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
         }
     }
 
-    if (showInboxDialog) {
-        val dynamicMsgs = buildList {
-            if (featuredLetterToday != null) {
-                add(
-                    Triple(
-                        "رسالة اليوم (${featuredLetterToday.level})",
-                        "${featuredLetterToday.senderName} · ${featuredLetterToday.city}",
-                        featuredLetterToday.titleAr
-                    )
-                )
-            }
-            add(
-                Triple(
-                    "ملخص تقدمك الحالي",
-                    "إحصاءاتك المحلية",
-                    "لديك ${progress.totalXp} XP، و${progress.completedLessons}/${progress.totalLessons} درس قواعد مكتمل، و${progress.savedVocabCount} مفردة محفوظة."
-                )
-            )
-        }
+    val update = availableUpdate
+    if (update != null) {
         AlertDialog(
-            onDismissRequest = { showInboxDialog = false },
-            title = { Text("البريد · رسائل اليوم", color = DarkGreen, fontWeight = FontWeight.Bold) },
+            onDismissRequest = { viewModel.dismissUpdateDialog() },
+            containerColor = Color.White,
+            title = {
+                Text(
+                    text = "كاين تحديث جديد! واش بغيتي تحملو؟",
+                    color = DarkGreen,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    dynamicMsgs.forEach { (title, sub, body) ->
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = CreamBackground,
-                            border = BorderStroke(1.dp, CreamBorder),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.padding(10.dp)) {
-                                Text(title, fontWeight = FontWeight.Bold, color = DarkGreen)
-                                Text(sub, style = MaterialTheme.typography.labelMedium, color = GoldDark)
-                                Spacer(Modifier.height(4.dp))
-                                Text(body, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
-                            }
-                        }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "الإصدار الجديد: ${update.latestVersionName}",
+                        color = DarkGreen,
+                        fontWeight = FontWeight.Bold
+                    )
+                    if (update.updateMessage.isNotBlank()) {
+                        Text(
+                            text = update.updateMessage,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextSecondary
+                        )
                     }
+                    Text(
+                        text = "عند تثبيت التحديث فوق التطبيق الحالي، تبقى جميع بياناتك وتقدّمك محفوظة.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextSecondary
+                    )
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
-                    showInboxDialog = false
-                    navigateTop("letters")
-                }) { Text("فتح قسم الرسائل", color = DarkGreen, fontWeight = FontWeight.Bold) }
+                TextButton(
+                    onClick = {
+                        viewModel.dismissUpdateDialog()
+                        try {
+                            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(update.apkUrl))
+                            context.startActivity(browserIntent)
+                        } catch (_: Exception) {
+                        }
+                    }
+                ) {
+                    Text("تحديث الآن", color = DarkGreen, fontWeight = FontWeight.Bold)
+                }
             },
             dismissButton = {
-                TextButton(onClick = { showInboxDialog = false }) { Text("إغلاق") }
+                TextButton(onClick = { viewModel.dismissUpdateDialog() }) {
+                    Text("لاحقاً", color = TextSecondary)
+                }
             }
         )
     }
@@ -538,9 +497,10 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        "التطبيق يعمل 100% دون اتصال بالإنترنت وبقاعدة بيانات Room محلية.",
+                        "التطبيق يحفظ تقدمك محلياً في قاعدة بيانات Room وDataStore عند التحديث.",
                         style = MaterialTheme.typography.bodyMedium
                     )
+                    Text("الإصدار الحالي: ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium, color = TextSecondary)
                     Text("الهدف اليومي الحالي: ${progress.dailyGoalMinutes} دقيقة", fontWeight = FontWeight.Bold, color = DarkGreen)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(10, 15, 20, 30).forEach { mins ->
@@ -552,6 +512,25 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                             ) {
                                 Text(
                                     text = "$mins د",
+                                    color = DarkGreen,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text("لغة التطبيق / التذييل", fontWeight = FontWeight.Bold, color = DarkGreen)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("ar" to "العربية", "es" to "Español", "en" to "English").forEach { (code, label) ->
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (appLanguage == code) GoldPrimary else CreamBackground,
+                                border = BorderStroke(1.dp, CreamBorder),
+                                modifier = Modifier.clickable { viewModel.setAppLanguage(code) }
+                            ) {
+                                Text(
+                                    text = label,
                                     color = DarkGreen,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -581,8 +560,6 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
 private fun HablamosTopBar(
     userName: String,
     onSettingsClick: () -> Unit,
-    onMailClick: () -> Unit,
-    onShareClick: () -> Unit,
     onProfileClick: () -> Unit,
     onLogoClick: () -> Unit
 ) {
@@ -594,7 +571,7 @@ private fun HablamosTopBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 9.dp),
+                .padding(horizontal = 10.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -614,7 +591,7 @@ private fun HablamosTopBar(
                         .clip(CircleShape)
                         .border(1.dp, GoldPrimary, CircleShape)
                 )
-                Spacer(Modifier.width(5.dp))
+                Spacer(Modifier.width(6.dp))
                 Text(
                     text = "HABLAMOS 2027",
                     style = MaterialTheme.typography.titleMedium,
@@ -622,16 +599,16 @@ private fun HablamosTopBar(
                     fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontSize = 12.sp
+                    fontSize = 13.sp
                 )
             }
 
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(8.dp))
 
-            // Left side in RTL: Dynamic user profile + Mail + Share + Settings
+            // Left side in RTL: Dynamic user profile + Settings (NO Share, NO Messages)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Surface(
                     shape = RoundedCornerShape(50),
@@ -640,7 +617,7 @@ private fun HablamosTopBar(
                     modifier = Modifier.clickable(onClick = onProfileClick)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
@@ -656,7 +633,7 @@ private fun HablamosTopBar(
                                 fontSize = 11.sp
                             )
                         }
-                        Spacer(Modifier.width(3.dp))
+                        Spacer(Modifier.width(4.dp))
                         Text(
                             text = userName.substringBefore(" ").take(9),
                             style = MaterialTheme.typography.labelMedium,
@@ -668,8 +645,6 @@ private fun HablamosTopBar(
                     }
                 }
 
-                TopCircleIcon(icon = Icons.Rounded.MailOutline, description = "البريد", onClick = onMailClick)
-                TopCircleIcon(icon = Icons.Rounded.Share, description = "مشاركة", onClick = onShareClick)
                 TopCircleIcon(icon = Icons.Rounded.Settings, description = "الإعدادات", onClick = onSettingsClick)
             }
         }
@@ -687,7 +662,7 @@ private fun TopCircleIcon(
         color = Color.White,
         border = BorderStroke(1.dp, CreamBorder),
         modifier = Modifier
-            .size(31.dp)
+            .size(32.dp)
             .clickable(onClick = onClick)
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -695,7 +670,7 @@ private fun TopCircleIcon(
                 imageVector = icon,
                 contentDescription = description,
                 tint = DarkGreen,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(17.dp)
             )
         }
     }
@@ -714,9 +689,8 @@ private fun HablamosBottomNavBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
             bottomTabs.forEach { tab ->
@@ -726,6 +700,7 @@ private fun HablamosBottomNavBar(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                     modifier = Modifier
+                        .weight(1f)
                         .clip(shape)
                         .background(if (isSelected) Color(0xFF1F2A38) else Color.Transparent)
                         .then(
@@ -733,13 +708,13 @@ private fun HablamosBottomNavBar(
                             else Modifier
                         )
                         .clickable { onSelectTab(tab.route) }
-                        .padding(horizontal = 12.dp, vertical = 7.dp)
+                        .padding(horizontal = 6.dp, vertical = 7.dp)
                 ) {
                     Icon(
                         imageVector = tab.icon,
                         contentDescription = tab.label,
                         tint = if (isSelected) GoldPrimary else Color.White.copy(alpha = 0.78f),
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(21.dp)
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
