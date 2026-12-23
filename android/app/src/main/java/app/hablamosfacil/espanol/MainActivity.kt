@@ -540,27 +540,27 @@ private fun HablamosTopBar(
                     }
                 }
 
-                // RIGHT: circular 32dp app icon + "HABLAMOS" + small 24dp white 3-dots
+                // RIGHT: small 28x28 rounded square photorealistic app icon + "Hablamos Fácil" + 24dp white 3-dots
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.academy_emblem),
+                        painter = painterResource(id = R.drawable.hablamos_facil_icon),
                         contentDescription = title,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .border(1.dp, GoldBright.copy(alpha = 0.7f), CircleShape)
+                            .size(28.dp)
+                            .clip(RoundedCornerShape(6.dp))
                     )
                     Text(
                         text = title,
                         color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
-                        letterSpacing = 1.sp,
-                        maxLines = 1
+                        letterSpacing = 0.sp,
+                        maxLines = 1,
+                        softWrap = false
                     )
                     Box(
                         modifier = Modifier
