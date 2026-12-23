@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace 'app.hablamosfacil.espanol'
+    namespace 'org.facilespanol.academy2027'
     compileSdk 34
 
     defaultConfig {
-        applicationId "app.hablamosfacil.espanol"
+        applicationId "org.facilespanol.academy2027"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 100
+        versionName "2.1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -73,6 +73,12 @@ android {
     packaging {
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "HablamosFacil-Academy-v${variant.versionName}.apk"
         }
     }
 }

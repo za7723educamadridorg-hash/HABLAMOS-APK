@@ -15,6 +15,10 @@
         android:theme="@style/Theme.HablamosRoyal"
         android:usesCleartextTraffic="false">
 
+        <meta-data
+            android:name="org.facilespanol.academy2027.release_id"
+            android:value="facilespanol-academy-2027-v2.1.0-fresh" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

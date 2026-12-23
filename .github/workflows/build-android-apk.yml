@@ -1,4 +1,4 @@
-name: Build Hablamos Fácil Release APK
+name: Build HablamosFacil Academy Release APK
 
 on: [push, workflow_dispatch]
 
@@ -28,37 +28,37 @@ jobs:
             echo "dir=." >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Configure NEW Signing Key (never reuse old keystore)
+      - name: Generate BRAND-NEW Signing Key (zero reuse of old keystores)
         env:
-          FACIL_KS_B64: ${{ secrets.FACIL_KEYSTORE_BASE64 }}
-          FACIL_KS_PASS: ${{ secrets.FACIL_KEYSTORE_PASSWORD }}
-          FACIL_K_ALIAS: ${{ secrets.FACIL_KEY_ALIAS }}
-          FACIL_K_PASS: ${{ secrets.FACIL_KEY_PASSWORD }}
+          ACADEMY_KS_B64: ${{ secrets.ACADEMY27_KEYSTORE_BASE64 }}
+          ACADEMY_KS_PASS: ${{ secrets.ACADEMY27_KEYSTORE_PASSWORD }}
+          ACADEMY_K_ALIAS: ${{ secrets.ACADEMY27_KEY_ALIAS }}
+          ACADEMY_K_PASS: ${{ secrets.ACADEMY27_KEY_PASSWORD }}
         run: |
-          KS_PATH="$RUNNER_TEMP/hablamos-facil-release.jks"
-          if [ -n "$FACIL_KS_B64" ] && [ -n "$FACIL_KS_PASS" ] && [ -n "$FACIL_K_ALIAS" ] && [ -n "$FACIL_K_PASS" ]; then
-            echo "$FACIL_KS_B64" | base64 -d > "$KS_PATH"
+          KS_PATH="$RUNNER_TEMP/facilespanol-academy-2027.jks"
+          if [ -n "$ACADEMY_KS_B64" ] && [ -n "$ACADEMY_KS_PASS" ] && [ -n "$ACADEMY_K_ALIAS" ] && [ -n "$ACADEMY_K_PASS" ]; then
+            echo "$ACADEMY_KS_B64" | base64 -d > "$KS_PATH"
             echo "KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
-            echo "KEYSTORE_PASSWORD=$FACIL_KS_PASS" >> "$GITHUB_ENV"
-            echo "KEY_ALIAS=$FACIL_K_ALIAS" >> "$GITHUB_ENV"
-            echo "KEY_PASSWORD=$FACIL_K_PASS" >> "$GITHUB_ENV"
-            echo "Loaded new Hablamos Fácil signing key from GitHub Secrets."
+            echo "KEYSTORE_PASSWORD=$ACADEMY_KS_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$ACADEMY_K_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$ACADEMY_K_PASS" >> "$GITHUB_ENV"
+            echo "Loaded dedicated ACADEMY27 signing key from GitHub Secrets."
           else
             RAND_PASS="$(openssl rand -hex 24)"
             keytool -genkeypair -v \
               -keystore "$KS_PATH" \
-              -alias "hablamosfacil" \
+              -alias "facilespanol2027" \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
               -storepass "$RAND_PASS" \
               -keypass "$RAND_PASS" \
-              -dname "CN=Hablamos Facil, OU=Mobile, O=Hablamos Facil, C=ES"
+              -dname "CN=Facil Espanol Academy, OU=Android Release, O=Facil Espanol, C=ES"
             echo "KEYSTORE_PATH=$KS_PATH" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
-            echo "KEY_ALIAS=hablamosfacil" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=facilespanol2027" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$RAND_PASS" >> "$GITHUB_ENV"
-            echo "Generated brand-new release signing key for Hablamos Fácil."
+            echo "Generated brand-new release signing key (alias: facilespanol2027)."
           fi
 
       - name: Grant execute permission
@@ -69,9 +69,20 @@ jobs:
         working-directory: ${{ steps.detect.outputs.dir }}
         run: ./gradlew assembleRelease --stacktrace
 
+      - name: Verify APK identity, SHA-256 hash & signature fingerprint
+        working-directory: ${{ steps.detect.outputs.dir }}
+        run: |
+          APK_FILE=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "=== BUILT APK ==="
+          ls -lh "$APK_FILE"
+          echo "=== APK SHA-256 ==="
+          sha256sum "$APK_FILE"
+          echo "=== SIGNING CERT FINGERPRINT ==="
+          keytool -printcert -jarfile "$APK_FILE" || true
+
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hablamos-Facil-Release-APK
-          path: ${{ steps.detect.outputs.dir }}/app/build/outputs/apk/release/*.apk
+          name: HablamosFacil-Academy-v2.1.0-APK
+          path: ${{ steps.detect.outputs.dir }}/app/build/outputs/apk/release/HablamosFacil-Academy-v2.1.0.apk
           if-no-files-found: error

@@ -5,10 +5,10 @@
 -keep @androidx.room.Entity class * { *; }
 
 # Preserve data models
--keep class app.hablamosfacil.espanol.data.** { *; }
--keep class app.hablamosfacil.espanol.database.** { *; }
--keep class app.hablamosfacil.espanol.MainActivity { *; }
--keep class app.hablamosfacil.espanol.HablamosApp { *; }
+-keep class org.facilespanol.academy2027.data.** { *; }
+-keep class org.facilespanol.academy2027.database.** { *; }
+-keep class org.facilespanol.academy2027.MainActivity { *; }
+-keep class org.facilespanol.academy2027.HablamosApp { *; }
 
 # Keep Kotlin coroutines and Compose debug info clean
 -dontwarn kotlinx.coroutines.**
