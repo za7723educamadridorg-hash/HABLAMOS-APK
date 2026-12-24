@@ -418,20 +418,17 @@ fun AcademyMapScreen(
                     }
 
                     // 3. Original Full-Body Navy & Gold Mascot standing on the path
-                    if (currentStage.code == mascotStageCode || !stageUnlocked.not()) {
-                        val showHere = currentStage.code == mascotStageCode
-                        if (showHere) {
-                            val mx = (animatedMascotX * widthPx).roundToInt()
-                            val my = (animatedMascotY * heightPx).roundToInt()
-                            val mW = with(density) { 46.dp.toPx() }.roundToInt()
-                            val mH = with(density) { 64.dp.toPx() }.roundToInt()
-                            Canvas(
-                                modifier = Modifier
-                                    .offset { IntOffset(mx + (mW * 0.45f).roundToInt(), my - (mH * 0.65f).roundToInt()) }
-                                    .size(width = 46.dp, height = 64.dp)
-                            ) {
-                                drawAcademyMascot(phase = walkPhase)
-                            }
+                    if (currentStage.code == mascotStageCode) {
+                        val mx = (animatedMascotX * widthPx).roundToInt()
+                        val my = (animatedMascotY * heightPx).roundToInt()
+                        val mW = with(density) { 46.dp.toPx() }.roundToInt()
+                        val mH = with(density) { 64.dp.toPx() }.roundToInt()
+                        Canvas(
+                            modifier = Modifier
+                                .offset { IntOffset(mx + (mW * 0.45f).roundToInt(), my - (mH * 0.65f).roundToInt()) }
+                                .size(width = 46.dp, height = 64.dp)
+                        ) {
+                            drawAcademyMascot(phase = walkPhase)
                         }
                     }
                 }
@@ -624,8 +621,8 @@ private fun DrawScope.drawAcademyWorldBackground(
     // Layered 3D hills / terrain valley
     val hillBack = Path().apply {
         moveTo(0f, h * 0.20f)
-        quadraticTo(w * 0.25f, h * 0.09f, w * 0.50f, h * 0.16f)
-        quadraticTo(w * 0.78f, h * 0.08f, w, h * 0.19f)
+        quadraticBezierTo(w * 0.25f, h * 0.09f, w * 0.50f, h * 0.16f)
+        quadraticBezierTo(w * 0.78f, h * 0.08f, w, h * 0.19f)
         lineTo(w, h)
         lineTo(0f, h)
         close()
@@ -634,8 +631,8 @@ private fun DrawScope.drawAcademyWorldBackground(
 
     val terrain = Path().apply {
         moveTo(0f, h * 0.23f)
-        quadraticTo(w * 0.30f, h * 0.17f, w * 0.55f, h * 0.21f)
-        quadraticTo(w * 0.82f, h * 0.15f, w, h * 0.22f)
+        quadraticBezierTo(w * 0.30f, h * 0.17f, w * 0.55f, h * 0.21f)
+        quadraticBezierTo(w * 0.82f, h * 0.15f, w, h * 0.22f)
         lineTo(w, h)
         lineTo(0f, h)
         close()
@@ -652,7 +649,7 @@ private fun DrawScope.drawAcademyWorldBackground(
             val p1 = pts[i + 1]
             val ctrlX = if (i % 2 == 0) (p0.x + p1.x) / 2f - w * 0.12f else (p0.x + p1.x) / 2f + w * 0.12f
             val ctrlY = (p0.y + p1.y) / 2f
-            quadraticTo(ctrlX, ctrlY, p1.x, p1.y)
+            quadraticBezierTo(ctrlX, ctrlY, p1.x, p1.y)
         }
     }
     // Path shadow / raised border
@@ -754,7 +751,7 @@ private fun DrawScope.drawIsometricBuilding(
             )
             val dome = Path().apply {
                 moveTo(cx - 30f, h * 0.36f)
-                quadraticTo(cx, -4f, cx + 30f, h * 0.36f)
+                quadraticBezierTo(cx, -4f, cx + 30f, h * 0.36f)
                 close()
             }
             drawPath(dome, color = GoldPrimary)

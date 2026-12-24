@@ -66,8 +66,19 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Signed Release APK
+        shell: bash
         working-directory: ${{ steps.detect.outputs.dir }}
-        run: ./gradlew assembleRelease --stacktrace
+        run: |
+          set +e
+          ./gradlew assembleRelease --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+          BUILD_EXIT=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_EXIT" -ne 0 ]; then
+            echo ""
+            echo "=== EXACT BUILD ERROR SUMMARY ==="
+            grep -nE "^(e:|FAILURE:|> Task .* FAILED|Execution failed|\* What went wrong:|Caused by:)" "$RUNNER_TEMP/gradle-build.log" | head -n 60 || true
+            exit "$BUILD_EXIT"
+          fi
 
       - name: Verify APK identity, SHA-256 hash & signature fingerprint
         working-directory: ${{ steps.detect.outputs.dir }}
