@@ -16,8 +16,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -44,9 +52,10 @@ import org.facilespanol.academy2027.ui.theme.GoldPrimary
 import org.facilespanol.academy2027.ui.theme.TextSecondary
 
 /**
- * 5th bottom tab ("المزيد"): clean, 100% free hub for Don Mateo,
- * 120 Lessons, 1000 Sentences & Exercises, and Profile/Settings.
- * ZERO payments, ZERO packages, ZERO share, ZERO messages.
+ * Academy Hub ("المزيد"): 100% free access to the 3D Academy Map, Academic Roadmap,
+ * Placement Test, original CEFR studios, preserved 7 Packs (140 lessons), 9 Stories,
+ * Don Mateo, 120 Library Lessons, 1000 Sentences, and Profile/Settings.
+ * ZERO payments, ZERO ads, ZERO subscriptions, ZERO share.
  */
 @Composable
 fun MoreScreen(
@@ -56,7 +65,16 @@ fun MoreScreen(
     onOpenTrainer: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenLessons: () -> Unit,
-    onOpenSentences: () -> Unit
+    onOpenSentences: () -> Unit,
+    onOpenAcademyMap: () -> Unit = {},
+    onOpenRoadmap: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
+    onOpenAcademyLessons: () -> Unit = {},
+    onOpenPacks: () -> Unit = {},
+    onOpenStories: () -> Unit = {},
+    onOpenRealLifeLab: () -> Unit = {},
+    onOpenWriting: () -> Unit = {},
+    onOpenDiffDictionary: () -> Unit = {}
 ) {
     val displayName = userName.trim().ifBlank { strings.studentFallback }
 
@@ -106,6 +124,89 @@ fun MoreScreen(
                     }
                 }
             }
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.Explore,
+                title = "خريطة الأكاديمية ثلاثية الأبعاد",
+                subtitle = "Mapa 3D · 6 عوالم CEFR + ساحة الإتقان وبوابات ذهبية",
+                borderAccent = GoldPrimary,
+                onClick = onOpenAcademyMap
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.Route,
+                title = "خارطة الطريق الأكاديمية",
+                subtitle = "Hoja de Ruta · أعداد حقيقية شفافة بدون إحصاءات وهمية",
+                borderAccent = GoldPrimary.copy(alpha = 0.65f),
+                onClick = onOpenRoadmap
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.Quiz,
+                title = "اختبار تحديد المستوى الحقيقي",
+                subtitle = "Test de Nivel · 24 سؤالاً من A1 إلى C2 مع تحليل نقاط الضعف",
+                onClick = onOpenPlacement
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.School,
+                title = "دروس الأكاديمية الأصلية (13)",
+                subtitle = "A1–C2+ · 11 عنصراً تعليمياً متكاملاً لكل درس",
+                onClick = onOpenAcademyLessons
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.Public,
+                title = "مختبر الحياة الواقعية (8 مواقف)",
+                subtitle = "Laboratorio Real · إعلانات، قطارات، مطاعم، عقود ومراسلات",
+                onClick = onOpenRealLifeLab
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.EditNote,
+                title = "ورشة الكتابة والتصحيح (9 مهام)",
+                subtitle = "Taller de Escritura · مقارنة النص الأصلي والمصحّح مع الشرح",
+                onClick = onOpenWriting
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.CompareArrows,
+                title = "قاموس الفروق الدقيقة (8 ثنائيات)",
+                subtitle = "Ser/Estar · Por/Para · Saber/Conocer · Muy/Mucho...",
+                onClick = onOpenDiffDictionary
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.LibraryBooks,
+                title = "الحزم التعليمية السبع (140 درساً)",
+                subtitle = "محتواك الأصلي محفوظ بالكامل ومجاني 100%",
+                onClick = onOpenPacks
+            )
+        }
+
+        item {
+            MoreMenuCard(
+                icon = Icons.Rounded.AutoStories,
+                title = "مكتبة القراءة والقصص (9 قصص)",
+                subtitle = "قصص متدرجة من A1 إلى C2 مع مفردات واختبار فهم",
+                onClick = onOpenStories
+            )
         }
 
         item {

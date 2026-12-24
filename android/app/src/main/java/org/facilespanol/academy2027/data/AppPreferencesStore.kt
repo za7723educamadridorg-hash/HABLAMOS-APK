@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -32,6 +33,18 @@ class AppPreferencesStore(private val context: Context) {
         val LAST_TOPIC = stringPreferencesKey("last_topic")
         val READ_ANNOUNCEMENTS = stringSetPreferencesKey("read_announcement_ids")
         val PROFILE_PHOTO_PATH = stringPreferencesKey("profile_photo_path")
+        // Academy 3D World & Original Curriculum Progress
+        val COMPLETED_CEFR_LESSONS = stringSetPreferencesKey("academy_completed_cefr_lessons")
+        val COMPLETED_LAB_IDS = stringSetPreferencesKey("academy_completed_lab_ids")
+        val COMPLETED_DIFF_IDS = stringSetPreferencesKey("academy_completed_diff_ids")
+        val COMPLETED_WRITING_IDS = stringSetPreferencesKey("academy_completed_writing_ids")
+        val PASSED_GATE_EXAMS = stringSetPreferencesKey("academy_passed_gate_exams")
+        val COMPLETED_STATIONS = stringSetPreferencesKey("academy_completed_stations")
+        val MASCOT_STAGE_CODE = stringPreferencesKey("academy_mascot_stage")
+        val MASCOT_STATION_INDEX = intPreferencesKey("academy_mascot_station_idx")
+        val PLACEMENT_LEVEL = stringPreferencesKey("academy_placement_level")
+        val PLACEMENT_SCORE = intPreferencesKey("academy_placement_score")
+        val WEAK_TOPICS = stringSetPreferencesKey("academy_weak_topics")
     }
 
     val onboardingCompleted: Flow<Boolean> = context.hablamosDataStore.data
@@ -60,6 +73,39 @@ class AppPreferencesStore(private val context: Context) {
 
     val profilePhotoPath: Flow<String> = context.hablamosDataStore.data
         .map { it[Keys.PROFILE_PHOTO_PATH] ?: "" }
+
+    val completedCefrLessons: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.COMPLETED_CEFR_LESSONS] ?: emptySet() }
+
+    val completedLabIds: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.COMPLETED_LAB_IDS] ?: emptySet() }
+
+    val completedDiffIds: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.COMPLETED_DIFF_IDS] ?: emptySet() }
+
+    val completedWritingIds: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.COMPLETED_WRITING_IDS] ?: emptySet() }
+
+    val passedGateExams: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.PASSED_GATE_EXAMS] ?: emptySet() }
+
+    val completedStations: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.COMPLETED_STATIONS] ?: emptySet() }
+
+    val mascotStageCode: Flow<String> = context.hablamosDataStore.data
+        .map { it[Keys.MASCOT_STAGE_CODE] ?: "A1" }
+
+    val mascotStationIndex: Flow<Int> = context.hablamosDataStore.data
+        .map { it[Keys.MASCOT_STATION_INDEX] ?: 0 }
+
+    val placementRecommendedLevel: Flow<String> = context.hablamosDataStore.data
+        .map { it[Keys.PLACEMENT_LEVEL] ?: "" }
+
+    val placementScore: Flow<Int> = context.hablamosDataStore.data
+        .map { it[Keys.PLACEMENT_SCORE] ?: -1 }
+
+    val weakTopics: Flow<Set<String>> = context.hablamosDataStore.data
+        .map { it[Keys.WEAK_TOPICS] ?: emptySet() }
 
     suspend fun getAskedQuestionsOnce(): Set<String> =
         context.hablamosDataStore.data.first()[Keys.ASKED_QUESTIONS] ?: emptySet()
@@ -129,13 +175,86 @@ class AppPreferencesStore(private val context: Context) {
         }
     }
 
+    suspend fun markCefrLessonCompleted(lessonId: String, stageCode: String) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.COMPLETED_CEFR_LESSONS] = (prefs[Keys.COMPLETED_CEFR_LESSONS] ?: emptySet()) + lessonId
+            prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_0"
+            advanceMascotIfUnlocked(prefs, stageCode, 0)
+        }
+    }
+
+    suspend fun markLabCompleted(labId: String, stageCode: String) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.COMPLETED_LAB_IDS] = (prefs[Keys.COMPLETED_LAB_IDS] ?: emptySet()) + labId
+            prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_5"
+            advanceMascotIfUnlocked(prefs, stageCode, 5)
+        }
+    }
+
+    suspend fun markDiffCompleted(diffId: String, stageCode: String) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.COMPLETED_DIFF_IDS] = (prefs[Keys.COMPLETED_DIFF_IDS] ?: emptySet()) + diffId
+            prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_6"
+            advanceMascotIfUnlocked(prefs, stageCode, 6)
+        }
+    }
+
+    suspend fun markWritingCompleted(promptId: String, stageCode: String) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.COMPLETED_WRITING_IDS] = (prefs[Keys.COMPLETED_WRITING_IDS] ?: emptySet()) + promptId
+            prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_4"
+            advanceMascotIfUnlocked(prefs, stageCode, 4)
+        }
+    }
+
+    suspend fun markStationVisited(stageCode: String, stationIdx: Int) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_$stationIdx"
+            advanceMascotIfUnlocked(prefs, stageCode, stationIdx)
+        }
+    }
+
+    suspend fun recordGateExamResult(stageCode: String, passed: Boolean, weakList: Set<String>) {
+        context.hablamosDataStore.edit { prefs ->
+            if (passed) {
+                prefs[Keys.PASSED_GATE_EXAMS] = (prefs[Keys.PASSED_GATE_EXAMS] ?: emptySet()) + stageCode
+                prefs[Keys.COMPLETED_STATIONS] = (prefs[Keys.COMPLETED_STATIONS] ?: emptySet()) + "${stageCode}_st_7"
+                val stages = AcademyWorldConfig.stages
+                val nextIdx = (AcademyWorldConfig.stageIndex(stageCode) + 1).coerceAtMost(stages.lastIndex)
+                val nextCode = stages[nextIdx].code
+                prefs[Keys.MASCOT_STAGE_CODE] = nextCode
+                prefs[Keys.MASCOT_STATION_INDEX] = 0
+                prefs[Keys.WEAK_TOPICS] = (prefs[Keys.WEAK_TOPICS] ?: emptySet()) - weakList
+            } else {
+                prefs[Keys.WEAK_TOPICS] = (prefs[Keys.WEAK_TOPICS] ?: emptySet()) + weakList
+            }
+        }
+    }
+
+    suspend fun recordPlacementResult(recommendedLevel: String, percentScore: Int, weakList: Set<String>) {
+        context.hablamosDataStore.edit { prefs ->
+            prefs[Keys.PLACEMENT_LEVEL] = recommendedLevel
+            prefs[Keys.PLACEMENT_SCORE] = percentScore
+            prefs[Keys.USER_LEVEL] = normalizeLevel(recommendedLevel)
+            prefs[Keys.WEAK_TOPICS] = weakList
+        }
+    }
+
+    private fun advanceMascotIfUnlocked(prefs: androidx.datastore.preferences.core.MutablePreferences, stageCode: String, completedIdx: Int) {
+        val currentStage = prefs[Keys.MASCOT_STAGE_CODE] ?: "A1"
+        val currentIdx = prefs[Keys.MASCOT_STATION_INDEX] ?: 0
+        if (currentStage == stageCode && completedIdx >= currentIdx && completedIdx < 7) {
+            prefs[Keys.MASCOT_STATION_INDEX] = completedIdx + 1
+        }
+    }
+
     private fun normalizeLang(code: String): String = when (code.lowercase()) {
         "es", "en", "ar" -> code.lowercase()
         else -> "ar"
     }
 
     private fun normalizeLevel(level: String): String = when (level.uppercase()) {
-        "A1", "A2", "B1", "B2" -> level.uppercase()
+        "A1", "A2", "B1", "B2", "C1", "C2" -> level.uppercase()
         else -> "A1"
     }
 }

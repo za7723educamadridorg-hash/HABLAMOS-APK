@@ -6,13 +6,17 @@ import android.speech.tts.TextToSpeech
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import org.facilespanol.academy2027.HablamosApp
+import org.facilespanol.academy2027.data.AcademyContentLoader
 import org.facilespanol.academy2027.data.ActiveQuizSession
 import org.facilespanol.academy2027.data.AnnouncementsConfig
 import org.facilespanol.academy2027.data.AppPreferencesStore
+import org.facilespanol.academy2027.data.CefrAcademyLesson
+import org.facilespanol.academy2027.data.DiffComparisonItem
 import org.facilespanol.academy2027.data.DonMateoEngine
 import org.facilespanol.academy2027.data.LevelContentLoader
 import org.facilespanol.academy2027.data.LibraryLessonItem
 import org.facilespanol.academy2027.data.LibrarySentenceItem
+import org.facilespanol.academy2027.data.RealLifeScenario
 import org.facilespanol.academy2027.data.LibraryVocabItem
 import org.facilespanol.academy2027.data.ProgressSnapshot
 import org.facilespanol.academy2027.data.QuizShuffler
@@ -70,6 +74,39 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
     val completedLibraryLessonIds: StateFlow<Set<String>> = repository.packLessonProgress
         .map { list -> list.filter { it.completed && it.lessonId.startsWith("les-") }.map { it.lessonId }.toSet() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedCefrLessons: StateFlow<Set<String>> = preferencesStore.completedCefrLessons
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedLabIds: StateFlow<Set<String>> = preferencesStore.completedLabIds
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedDiffIds: StateFlow<Set<String>> = preferencesStore.completedDiffIds
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedWritingIds: StateFlow<Set<String>> = preferencesStore.completedWritingIds
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val passedGateExams: StateFlow<Set<String>> = preferencesStore.passedGateExams
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val completedStations: StateFlow<Set<String>> = preferencesStore.completedStations
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    val mascotStageCode: StateFlow<String> = preferencesStore.mascotStageCode
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "A1")
+
+    val mascotStationIndex: StateFlow<Int> = preferencesStore.mascotStationIndex
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    val placementRecommendedLevel: StateFlow<String> = preferencesStore.placementRecommendedLevel
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+    val placementScore: StateFlow<Int> = preferencesStore.placementScore
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), -1)
+
+    private val _pendingGateUnlockStage = MutableStateFlow<String?>(null)
+    val pendingGateUnlockStage: StateFlow<String?> = _pendingGateUnlockStage.asStateFlow()
 
     private val _wordOfDay = MutableStateFlow<LibraryVocabItem?>(null)
     val wordOfDay: StateFlow<LibraryVocabItem?> = _wordOfDay.asStateFlow()
@@ -347,9 +384,147 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
         )
     }
 
+    fun startCefrLessonQuiz(lesson: CefrAcademyLesson) {
+        if (lesson.questions.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(lesson.questions, shuffleQuestionOrder = true)
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.CEFR_LESSON,
+            sourceId = lesson.id,
+            titleAr = lesson.titleAr,
+            subtitleEs = lesson.titleEs,
+            questions = shuffled,
+            stageCode = lesson.level
+        )
+    }
+
+    fun startRealLifeScenarioQuiz(scenario: RealLifeScenario) {
+        if (scenario.questions.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(scenario.questions, shuffleQuestionOrder = true)
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.REAL_LIFE_LAB,
+            sourceId = scenario.id,
+            titleAr = scenario.titleAr,
+            subtitleEs = scenario.categoryEs,
+            questions = shuffled,
+            stageCode = scenario.level
+        )
+    }
+
+    fun startDiffComparisonQuiz(diff: DiffComparisonItem) {
+        if (diff.quiz.isEmpty()) return
+        val shuffled = QuizShuffler.shuffleQuiz(diff.quiz, shuffleQuestionOrder = true)
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.DIFF_DICTIONARY,
+            sourceId = diff.id,
+            titleAr = diff.titleAr,
+            subtitleEs = diff.titleEs,
+            questions = shuffled,
+            stageCode = diff.cefrRange.take(2).ifBlank { "A2" }
+        )
+    }
+
+    fun startGateExam(stageCode: String) {
+        viewModelScope.launch {
+            val cefr = AcademyContentLoader.loadCefrLessons(appContext)
+                .filter { it.level.equals(stageCode, ignoreCase = true) }
+                .flatMap { it.questions }
+            val labs = AcademyContentLoader.loadRealLifeScenarios(appContext)
+                .filter { it.level.equals(stageCode, ignoreCase = true) }
+                .flatMap { it.questions }
+            val placement = AcademyContentLoader.loadPlacementBank(appContext)
+                .filter { it.level.equals(stageCode, ignoreCase = true) }
+                .map {
+                    UnifiedQuizQuestion(
+                        id = "gate_pl_${it.id}",
+                        titleAr = it.skill,
+                        questionEs = it.questionEs,
+                        questionAr = it.questionAr,
+                        options = it.options,
+                        correctIndex = it.correctIndex,
+                        explanationAr = it.explanationAr,
+                        level = it.level
+                    )
+                }
+            val combined = (cefr + labs + placement).distinctBy { it.id }
+            val finalPool = if (combined.size >= 4) combined else repository.buildRandomTrainerQuestions(count = 8)
+            if (finalPool.isNotEmpty()) {
+                _activeQuizSession.value = ActiveQuizSession(
+                    sourceType = QuizSourceType.GATE_EXAM,
+                    sourceId = "gate_$stageCode",
+                    titleAr = "امتحان البوابة الذهبية للمستوى $stageCode (70% للنجاح)",
+                    subtitleEs = "Examen de Puerta Dorada · $stageCode",
+                    questions = QuizShuffler.shuffleQuiz(finalPool, shuffleQuestionOrder = true).take(10),
+                    stageCode = stageCode
+                )
+            }
+        }
+    }
+
+    fun markWritingCompleted(promptId: String, level: String) {
+        viewModelScope.launch {
+            preferencesStore.markWritingCompleted(promptId, level)
+            repository.recordGenericQuizXp(score = 3, secondsSpent = 60)
+        }
+    }
+
+    fun savePlacementResult(recommendedLevel: String, percentScore: Int, weakSkills: Set<String>) {
+        viewModelScope.launch {
+            preferencesStore.recordPlacementResult(recommendedLevel, percentScore, weakSkills)
+        }
+    }
+
+    fun markStationVisited(stageCode: String, stationIdx: Int) {
+        viewModelScope.launch {
+            preferencesStore.markStationVisited(stageCode, stationIdx)
+        }
+    }
+
+    fun clearPendingGateAnimation() {
+        _pendingGateUnlockStage.value = null
+    }
+
+    fun getStoriesSnapshot() = repository.getStoriesSnapshot()
+
+    fun getPacksSnapshot() = repository.getPacksSnapshot()
+
+    fun startStoryQuiz(story: org.facilespanol.academy2027.data.StoryItem) {
+        if (story.questions.isEmpty()) return
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.STORY,
+            sourceId = story.id,
+            titleAr = story.titleAr,
+            subtitleEs = story.titleEs,
+            questions = QuizShuffler.shuffleQuiz(story.questions, shuffleQuestionOrder = true),
+            stageCode = story.level
+        )
+    }
+
+    fun markStoryRead(storyId: String) {
+        viewModelScope.launch { repository.markStoryRead(storyId) }
+    }
+
+    fun saveVocabWordFromStory(spanish: String, arabic: String, level: String) {
+        viewModelScope.launch { repository.saveVocabWord(spanish, arabic, level) }
+    }
+
+    fun startPackLessonQuiz(lesson: org.facilespanol.academy2027.data.PackLessonItem) {
+        if (lesson.quiz.isEmpty()) return
+        _activeQuizSession.value = ActiveQuizSession(
+            sourceType = QuizSourceType.PACK_LESSON,
+            sourceId = lesson.id,
+            titleAr = lesson.titleAr,
+            subtitleEs = lesson.titleEs,
+            questions = QuizShuffler.shuffleQuiz(lesson.quiz, shuffleQuestionOrder = true),
+            packId = lesson.packId,
+            stageCode = lesson.level
+        )
+    }
+
     fun finishActiveQuiz(score: Int, total: Int) {
         val session = _activeQuizSession.value ?: return
         val baseId = session.sourceId.substringBefore("_r_")
+        val pct = if (total == 0) 0 else ((score.toFloat() / total.toFloat()) * 100f).toInt()
+        val passed70 = pct >= 70
         viewModelScope.launch {
             when (session.sourceType) {
                 QuizSourceType.PACK_LESSON -> {
@@ -363,6 +538,32 @@ class HablamosViewModel(application: Application) : AndroidViewModel(application
                 }
                 QuizSourceType.VOCAB, QuizSourceType.RANDOM_TRAINER -> {
                     repository.recordGenericQuizXp(score, secondsSpent = total * 12)
+                }
+                QuizSourceType.CEFR_LESSON -> {
+                    if (passed70) {
+                        preferencesStore.markCefrLessonCompleted(baseId, session.stageCode)
+                    }
+                    repository.recordGenericQuizXp(score, secondsSpent = total * 15)
+                }
+                QuizSourceType.REAL_LIFE_LAB -> {
+                    if (passed70) {
+                        preferencesStore.markLabCompleted(baseId, session.stageCode)
+                    }
+                    repository.recordGenericQuizXp(score, secondsSpent = total * 15)
+                }
+                QuizSourceType.DIFF_DICTIONARY -> {
+                    if (passed70) {
+                        preferencesStore.markDiffCompleted(baseId, session.stageCode)
+                    }
+                    repository.recordGenericQuizXp(score, secondsSpent = total * 15)
+                }
+                QuizSourceType.GATE_EXAM -> {
+                    val weak = if (passed70) emptySet() else setOf(session.stageCode)
+                    preferencesStore.recordGateExamResult(session.stageCode, passed70, weak)
+                    if (passed70) {
+                        _pendingGateUnlockStage.value = session.stageCode
+                        repository.recordGenericQuizXp(score + 10, secondsSpent = total * 20)
+                    }
                 }
                 QuizSourceType.LETTER -> Unit
             }

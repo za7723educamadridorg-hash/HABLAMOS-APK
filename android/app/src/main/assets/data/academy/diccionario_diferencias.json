@@ -1,0 +1,683 @@
+[
+  {
+    "id": "diff-ser-estar",
+    "titleEs": "Ser vs. Estar",
+    "titleAr": "الفرق بين فعل الكينونة Ser وفعل الحالة Estar",
+    "cefrRange": "A1 - B2",
+    "summaryAr": "كلا الفعلين يُترجَمان إلى (يكون)، لكن Ser يعبر عن الهوية والسمات الجوهرية والزمان والملكية، بينما يعبر Estar عن الحالة المؤقتة والموقع الجغرافي والنتيجة الناتجة عن فعل.",
+    "formulaA": "Ser + اسم / جنسية / مهنة / صفة دائمة / ساعة / مادة / ملكية / مكان حدوث فعالية",
+    "formulaB": "Estar + موقع شخص أو شيء / حالة صحية أو نفسية / صفة مؤقتة / Gerundio (-ando/-iendo)",
+    "examples": [
+      {
+        "es": "Lucía es arquitecta en Zaragoza.",
+        "ar": "لوثيا مهندسة معمارية في سرقسطة.",
+        "tag": "Ser — المهنة والهوية"
+      },
+      {
+        "es": "Lucía está cansada hoy porque trabajó toda la mañana.",
+        "ar": "لوثيا متعبة اليوم لأنها عملت طوال الصباح.",
+        "tag": "Estar — حالة مؤقتة"
+      },
+      {
+        "es": "El museo está junto a la estación central.",
+        "ar": "المتحف يقع بجانب المحطة المركزية.",
+        "tag": "Estar — الموقع الجغرافي الثابت أو المؤقت"
+      },
+      {
+        "es": "La ceremonia es en el patio principal.",
+        "ar": "الاحتفال يُقام في الفناء الرئيسي.",
+        "tag": "Ser — مكان إقامة حدث"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "listo/a",
+        "withSerAr": "ذكي وسريع البديهة",
+        "withEstarAr": "جاهز ومستعد"
+      },
+      {
+        "word": "aburrido/a",
+        "withSerAr": "شخص ممل بطبعه",
+        "withEstarAr": "يشعر بالملل الآن"
+      },
+      {
+        "word": "verde",
+        "withSerAr": "لونه أخضر",
+        "withEstarAr": "غير ناضج (للفاكهة)"
+      },
+      {
+        "word": "seguro/a",
+        "withSerAr": "آمن وموثوق",
+        "withEstarAr": "متأكد من أمر"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "La farmacia es cerca de mi casa.",
+        "right": "La farmacia está cerca de mi casa.",
+        "whyAr": "نستخدم Estar لتحديد الموقع المكاني للمباني والأشخاص والأشياء، لا Ser."
+      },
+      {
+        "wrong": "Mi hermana está médica en Valencia.",
+        "right": "Mi hermana es médica en Valencia.",
+        "whyAr": "المهن والصفات التعريفية بالشخص تُبنى مع الفعل Ser دائماً."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-se-1",
+        "type": "mcq",
+        "questionEs": "La reunión anual _____ en el salón del segundo piso.",
+        "questionAr": "اختر الفعل الصحيح للتعبير عن مكان انعقاد الاجتماع:",
+        "options": [
+          "es siempre",
+          "está siempre",
+          "sido siempre",
+          "estuvo siendo"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "عندما نحدد مكان وقوع حدث أو اجتماع أو حفل نستخدم الفعل Ser (تُعقد في)، وليس Estar.",
+        "level": "A2"
+      },
+      {
+        "id": "q-se-2",
+        "type": "mcq",
+        "questionEs": "Esta fruta todavía _____ verde; conviene esperar dos días.",
+        "questionAr": "أي صيغة تعبر عن عدم نضج الفاكهة حالياً؟",
+        "options": [
+          "es muy",
+          "está muy",
+          "fue muy",
+          "sea muy"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "مع الصفة verde بمعنى (غير ناضجة) نستخدم Estar لأنها حالة مؤقتة قابلة للتغير.",
+        "level": "B1"
+      },
+      {
+        "id": "q-se-3",
+        "type": "mcq",
+        "questionEs": "Nuestros vecinos _____ muy contentos con la reforma del patio.",
+        "questionAr": "اختر الفعل الأنسب للتعبير عن شعور الجيران الحالي:",
+        "options": [
+          "son",
+          "fueron",
+          "están",
+          "eramos"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "التعبير عن حالة الرضا أو الفرح المرتبطة بموقف محدد يتطلب الفعل Estar.",
+        "level": "A1"
+      }
+    ]
+  },
+  {
+    "id": "diff-por-para",
+    "titleEs": "Por vs. Para",
+    "titleAr": "الفرق بين حرفي الجر Por و Para",
+    "cefrRange": "A2 - C1",
+    "summaryAr": "يركز Por على السبب والدافع والوسيلة والمسار والمدة والتبادل، بينما يركز Para على الغاية والهدف والمستفيد والموعد النهائي والوجهة.",
+    "formulaA": "Por = سبب / خلال مدة / عبر مكان / بواسطة وسيلة / مقابل سعر / بالنيابة عن",
+    "formulaB": "Para = من أجل هدف / لشخص مستفيد / نحو وجهة / بحلول موعد / في رأي شخص",
+    "examples": [
+      {
+        "es": "Compré estos apuntes para mi compañero de clase.",
+        "ar": "اشتريت هذه الملاحظات من أجل زميلي في الفصل.",
+        "tag": "Para — المستفيد"
+      },
+      {
+        "es": "Pagué quince euros por estos apuntes.",
+        "ar": "دفعت خمسة عشر يورو مقابل هذه الملاحظات.",
+        "tag": "Por — التبادل والثمن"
+      },
+      {
+        "es": "El tren pasó por varios túneles antes de llegar.",
+        "ar": "مرّ القطار عبر عدة أنفاق قبل الوصول.",
+        "tag": "Por — المسار والعبور"
+      },
+      {
+        "es": "El informe debe entregarse para el próximo viernes.",
+        "ar": "يجب تسليم التقرير بحلول الجمعة القادمة.",
+        "tag": "Para — الموعد النهائي"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "Salir",
+        "withSerAr": "salir por: الخروج بحثاً عن / عبر باب",
+        "withEstarAr": "salir para: المغادرة متجهاً إلى مدينة"
+      },
+      {
+        "word": "Trabajar",
+        "withSerAr": "trabajar por: العمل بالنيابة عن شخص",
+        "withEstarAr": "trabajar para: العمل لدى شركة أو هدف"
+      },
+      {
+        "word": "Gracias / Estudiar",
+        "withSerAr": "por tu ayuda: شكراً بسبب مساعدتك",
+        "withEstarAr": "para aprobar: للدراسة بهدف النجاح"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Estudio español por conseguir un empleo mejor.",
+        "right": "Estudio español para conseguir un empleo mejor.",
+        "whyAr": "الهدف أو الغاية من الفعل يُعبَّر عنهما بحرف الجر para مع المصدر، لا por."
+      },
+      {
+        "wrong": "Gracias para enviarme el horario actualizado.",
+        "right": "Gracias por enviarme el horario actualizado.",
+        "whyAr": "بعد كلمة gracias نستخدم دائماً por لذكر سبب الامتنان."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-pp-1",
+        "type": "mcq",
+        "questionEs": "Envíame el documento _____ correo electrónico antes de las cinco.",
+        "questionAr": "اختر حرف الجر المناسب لتحديد وسيلة الإرسال:",
+        "options": [
+          "según",
+          "para",
+          "hacia",
+          "por"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "تُستخدم por لتحديد وسيلة الاتصال أو النقل مثل por correo أو por teléfono.",
+        "level": "A2"
+      },
+      {
+        "id": "q-pp-2",
+        "type": "mcq",
+        "questionEs": "_____ mí, practicar diez minutos diarios es más eficaz que estudiar una hora el domingo.",
+        "questionAr": "ما حرف الجر المستعمل لإبداء الرأي الشخصي؟",
+        "options": [
+          "Para",
+          "Por",
+          "Con",
+          "Sin"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "عبارة para mí تعني (في رأيي / بالنسبة لي)، بينما por mí تعني (عن طيب خاطر أو بسببـي).",
+        "level": "B1"
+      },
+      {
+        "id": "q-pp-3",
+        "type": "mcq",
+        "questionEs": "Caminamos _____ el parque viejo durante media hora.",
+        "questionAr": "اختر الحرف الدال على الحركة داخل المكان وعبوره:",
+        "options": [
+          "para",
+          "por",
+          "hasta",
+          "desde"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "عندما نتجول داخل مكان أو نمر عبره نستخدم por، لأنها تصف المسار لا نقطة الوصول.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "diff-saber-conocer",
+    "titleEs": "Saber vs. Conocer",
+    "titleAr": "الفرق بين الفعلين Saber و Conocer (يعرف)",
+    "cefrRange": "A2 - B2",
+    "summaryAr": "يستخدم Saber مع المعلومات والحقائق والمهارات المكتسبة والجمل المبدوءة بـ que، أما Conocer فيستخدم للتعريف بمعرفة شخص أو مكان أو عمل فني عن تجربة مباشرة.",
+    "formulaA": "Saber + حقيقة / خبر / سؤال غير مباشر / فعل في المصدر (مهارة)",
+    "formulaB": "Conocer + a شخص / مدينة أو مكان / كتاب أو فيلم أو تجربة",
+    "examples": [
+      {
+        "es": "Sé tocar la guitarra desde los doce años.",
+        "ar": "أجيد العزف على القيثارة منذ الثانية عشرة من عمري.",
+        "tag": "Saber — مهارة"
+      },
+      {
+        "es": "¿Sabes a qué hora abre la biblioteca municipal?",
+        "ar": "هل تعرف متى تفتح المكتبة البلدية؟",
+        "tag": "Saber — معلومة وحقيقة"
+      },
+      {
+        "es": "Conozco muy bien el centro histórico de Toledo.",
+        "ar": "أعرف جيداً وسط مدينة طليطلة التاريخي.",
+        "tag": "Conocer — إلمام بمكان"
+      },
+      {
+        "es": "Ayer conocí a la nueva profesora de historia.",
+        "ar": "التقيت أمس بالأستاذة الجديدة للتاريخ وتعرفت عليها.",
+        "tag": "Conocer + a — التعرف على شخص"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "في الماضي البسيط (Pretérito)",
+        "withSerAr": "supe: علمت بالخبر لأول مرة",
+        "withEstarAr": "conocí: التقيت بشخص لأول مرة"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Sé bien a tu hermano mayor.",
+        "right": "Conozco bien a tu hermano mayor.",
+        "whyAr": "معرفة الأشخاص تتطلب الفعل conocer متبوعاً بحرف الجر الشخصي a."
+      },
+      {
+        "wrong": "No conozco dónde queda la parada del autobús.",
+        "right": "No sé dónde queda la parada del autobús.",
+        "whyAr": "السؤال عن معلومة باستخدام أداة استفهام (dónde, cuándo, qué) يتطلب دائماً الفعل saber."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-sc-1",
+        "type": "mcq",
+        "questionEs": "¿_____ conducir coches con cambio manual?",
+        "questionAr": "اختر الفعل الصحيح للسؤال عن مهارة مكتسبة:",
+        "options": [
+          "Conoces",
+          "Llevas",
+          "Sabes",
+          "Tienes"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "عندما نذكر القدرة على أداء مهارة مثل القيادة أو السباحة نستخدم saber متبوعاً بالمصدر.",
+        "level": "A2"
+      },
+      {
+        "id": "q-sc-2",
+        "type": "mcq",
+        "questionEs": "El verano pasado _____ un restaurante pequeño cerca del puerto.",
+        "questionAr": "اختر الصيغة الصحيحة للتعبير عن اكتشاف مكان لأول مرة:",
+        "options": [
+          "supe",
+          "sabía",
+          "conozco",
+          "conocí"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "زيارة مكان والتعرف عليه للمرة الأولى في الماضي يُعبَّر عنها بـ conocí.",
+        "level": "B1"
+      },
+      {
+        "id": "q-sc-3",
+        "type": "mcq",
+        "questionEs": "Todavía no _____ si el vuelo sale puntual.",
+        "questionAr": "اختر الفعل المناسب قبل الجملة الخبرية المبدوءة بـ si:",
+        "options": [
+          "sé",
+          "conozco",
+          "conozca",
+          "conoció"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "المعرفة الذهنية بمعلومة يسبقها si أو que تستلزم الفعل saber.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "diff-muy-mucho",
+    "titleEs": "Muy vs. Mucho",
+    "titleAr": "الفرق بين Muy (جداً) و Mucho (كثير / كثيراً)",
+    "cefrRange": "A1 - B1",
+    "summaryAr": "تأتي muy ثابتة الشكل قبل الصفات والظروف لرفع شدتها، بينما تأتي mucho مع الأسماء (وتتطابق معها في التذكير والتأنيث والعدد) ومع الأفعال والمقارنات الخاصة مثل más و mejor.",
+    "formulaA": "Muy + صفة أو ظرف (لا تتغير أبداً: muy alto / muy rápido)",
+    "formulaB": "Mucho/a/os/as + اسم  |  فعل + mucho  |  mucho + mejor / peor / más / menos",
+    "examples": [
+      {
+        "es": "La explicación del profesor fue muy clara.",
+        "ar": "كان شرح الأستاذ واضحاً جداً.",
+        "tag": "Muy + صفة"
+      },
+      {
+        "es": "Hoy hay mucho tráfico en la avenida principal.",
+        "ar": "توجد حركة مرور كثيفة اليوم في الشارع الرئيسي.",
+        "tag": "Mucho + اسم مفرد مذكر"
+      },
+      {
+        "es": "Leemos muchas páginas cada semana.",
+        "ar": "نقرأ صفحات كثيرة كل أسبوع.",
+        "tag": "Muchas + اسم جمع مؤنث"
+      },
+      {
+        "es": "Con este método avanzo mucho más rápido.",
+        "ar": "بهذه الطريقة أتقدم أسرع بكثير.",
+        "tag": "Mucho + صيغة مقارنة"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "مع الصفات التفضيلية",
+        "withSerAr": "muy bueno / muy malo",
+        "withEstarAr": "mucho mejor / mucho peor / mucho mayor"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Tengo muy frío en esta habitación.",
+        "right": "Tengo mucho frío en esta habitación.",
+        "whyAr": "في الإسبانية (frío) هنا اسم يُستعمل مع tener، لذا يسبقه mucho وليس muy."
+      },
+      {
+        "wrong": "Este ejercicio es muy mejor que el anterior.",
+        "right": "Este ejercicio es mucho mejor que el anterior.",
+        "whyAr": "صيغ المقارنة mejor / peor / mayor / menor / más / menos تتطلب دائماً mucho."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-mm-1",
+        "type": "mcq",
+        "questionEs": "En julio hace _____ calor en Sevilla.",
+        "questionAr": "اختر الكلمة المناسبة مع الاسم calor:",
+        "options": [
+          "muy",
+          "mucho",
+          "mucha",
+          "muchos"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "كلمة calor اسم مذكر مفرد في الإسبانية، لذا نستخدم معها mucho.",
+        "level": "A1"
+      },
+      {
+        "id": "q-mm-2",
+        "type": "mcq",
+        "questionEs": "Esta novela resulta _____ interesante desde el primer capítulo.",
+        "questionAr": "اختر الكلمة المناسبة قبل الصفة interesante:",
+        "options": [
+          "mucho",
+          "mucha",
+          "muy",
+          "muchas"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "لرفع درجة صفة مفردة أو جمع (غير صيغة مقارنة) نستخدم muy دون تغيير.",
+        "level": "A1"
+      },
+      {
+        "id": "q-mm-3",
+        "type": "mcq",
+        "questionEs": "Tu pronunciación suena _____ mejor que el mes pasado.",
+        "questionAr": "أي كلمة تسبق صيغة المقارنة mejor؟",
+        "options": [
+          "muy",
+          "bastantes",
+          "tan",
+          "mucho"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "أمام صيغ المقارنة مثل mejor أو más نضع mucho وليس muy.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "diff-desde-desde-hace",
+    "titleEs": "Desde vs. Desde hace",
+    "titleAr": "الفرق بين Desde (منذ تاريخ/لحظة) و Desde hace (منذ مدة)",
+    "cefrRange": "A2 - C1",
+    "summaryAr": "تُستعمل desde قبل نقطة زمنية محددة (سنة، شهر، يوم، ساعة، جملة زمنية مع que)، بينما تُستعمل desde hace قبل مقدار زمني مستمر (يومين، ثلاثة أشهر، خمس سنوات).",
+    "formulaA": "Desde + نقطة بداية محددة (2022 / el lunes / las ocho / que + فعل)",
+    "formulaB": "Desde hace + مدة زمنية (dos semanas / un año / tres horas)",
+    "examples": [
+      {
+        "es": "Vivo en Granada desde septiembre.",
+        "ar": "أعيش في غرناطة منذ شهر سبتمبر.",
+        "tag": "Desde + نقطة بداية"
+      },
+      {
+        "es": "Vivo en Granada desde hace ocho meses.",
+        "ar": "أعيش في غرناطة منذ ثمانية أشهر.",
+        "tag": "Desde hace + مدة"
+      },
+      {
+        "es": "Desde que empecé a leer en español, entiendo más expresiones.",
+        "ar": "منذ أن بدأت القراءة بالإسبانية، أفهم تعابير أكثر.",
+        "tag": "Desde que + فعل"
+      },
+      {
+        "es": "Hace tres días que no llueve en la costa.",
+        "ar": "مرّت ثلاثة أيام منذ لم تمطر السماء على الساحل.",
+        "tag": "Hace + مدة + que (بنية بديلة)"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "المقارنة الزمنية",
+        "withSerAr": "desde + تاريخ (بداية الحدث)",
+        "withEstarAr": "desde hace + طول الفترة (كم مضى؟)"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Estudio español desde dos años.",
+        "right": "Estudio español desde hace dos años.",
+        "whyAr": "عبارة dos años مدة زمنية لا تاريخ بداية، لذا نستخدم desde hace."
+      },
+      {
+        "wrong": "Trabajo aquí desde hace enero.",
+        "right": "Trabajo aquí desde enero.",
+        "whyAr": "يناير (enero) نقطة زمنية محددة على التقويم، لذا تُستخدم desde وحدها."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-dh-1",
+        "type": "mcq",
+        "questionEs": "Esperamos al entrenador _____ las cuatro de la tarde.",
+        "questionAr": "اختر التركيب الصحيح مع الساعة المحددة:",
+        "options": [
+          "desde",
+          "desde hace",
+          "hace",
+          "durante"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "الساعة الرابعة نقطة بداية محددة، لذا نستخدم desde.",
+        "level": "A2"
+      },
+      {
+        "id": "q-dh-2",
+        "type": "mcq",
+        "questionEs": "Compartimos el mismo piso _____ cuatro años.",
+        "questionAr": "اختر التركيب الصحيح مع المدة الزمنية (أربع سنوات):",
+        "options": [
+          "desde",
+          "desde hace",
+          "desde que",
+          "hasta hace"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "مع المقدار الزمني المستمر حتى الآن نستخدم desde hace مع المضارع.",
+        "level": "A2"
+      },
+      {
+        "id": "q-dh-3",
+        "type": "mcq",
+        "questionEs": "_____ terminó el curso, Marta practica conversación por videollamada.",
+        "questionAr": "أي رابط يسبق الجملة الفعلية الدالة على بداية الحدث؟",
+        "options": [
+          "Desde hace",
+          "Hace que",
+          "Desde que",
+          "Por que"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "عندما تتبع (منذ) جملة تحتوي على فعل مصرف نستخدم desde que.",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "id": "diff-pedir-preguntar",
+    "titleEs": "Pedir vs. Preguntar",
+    "titleAr": "الفرق بين Pedir (يطلب) و Preguntar (يسأل)",
+    "cefrRange": "A2 - B2",
+    "summaryAr": "نستخدم pedir لطلب شيء ملموس أو خدمة أو معروف أو طعام، ونستخدم preguntar لطرح سؤال بهدف الحصول على معلومة أو إجابة.",
+    "formulaA": "Pedir + شيء / طعام / مساعدة / إذن / أن (que + subjuntivo)",
+    "formulaB": "Preguntar + سؤال / por شخص أو مكان / si / أداة استفهام",
+    "examples": [
+      {
+        "es": "En el restaurante pedimos agua sin gas y dos sopas.",
+        "ar": "في المطعم طلبنا ماءً غير غازي وحساءين.",
+        "tag": "Pedir — طلب طعام"
+      },
+      {
+        "es": "Le pregunté al recepcionista a qué hora servían el desayuno.",
+        "ar": "سألت موظف الاستقبال في أي ساعة يُقدَّم الفطور.",
+        "tag": "Preguntar — استفسار عن معلومة"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "في المطعم أو المتجر",
+        "withSerAr": "pedir la cuenta (طلب الفاتورة)",
+        "withEstarAr": "preguntar el precio (السؤال عن السعر)"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Voy a preguntar un café con leche.",
+        "right": "Voy a pedir un café con leche.",
+        "whyAr": "لطلب مشروب أو طعام نستخدم الفعل pedir دائماً."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-ped-1",
+        "type": "mcq",
+        "questionEs": "Necesito _____ permiso al director para salir antes.",
+        "questionAr": "اختر الفعل الأنسب مع كلمة permiso (إذن):",
+        "options": [
+          "preguntar",
+          "explicar",
+          "responder",
+          "pedir"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "طلب الإذن أو المساعدة يُبنى دائماً مع الفعل pedir.",
+        "level": "A2"
+      },
+      {
+        "id": "q-ped-2",
+        "type": "mcq",
+        "questionEs": "Una turista me _____ dónde estaba el mercado central.",
+        "questionAr": "اختر الفعل الصحيح لطرح سؤال عن المكان:",
+        "options": [
+          "preguntó",
+          "solicitó",
+          "pidió",
+          "encargó"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "الاستفسار عن معلومة باستخدام dónde يستوجب الفعل preguntar.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "diff-llevar-traer",
+    "titleEs": "Llevar vs. Traer",
+    "titleAr": "الفرق بين Llevar (يأخذ/يحمل بعيداً) و Traer (يُحضر إلى هنا)",
+    "cefrRange": "A2 - B2",
+    "summaryAr": "يقيس الإسبان الاتجاه بالنسبة لمكان المتحدث: traer يقترب من المتحدث، بينما llevar يبتعد عنه أو يصف ما يرتديه الإنسان.",
+    "formulaA": "Traer = إحضار شيء إلى مكان وجود المتحدث الآن",
+    "formulaB": "Llevar = نقل شيء إلى مكان آخر / ارتداء ملابس / قضاء مدة زمنية (llevar + مدة)",
+    "examples": [
+      {
+        "es": "¿Puedes traer el cuaderno aquí, por favor?",
+        "ar": "هل يمكنك إحضار الدفتر إلى هنا من فضلك؟",
+        "tag": "Traer — نحو المتحدث"
+      },
+      {
+        "es": "Mañana llevaré estos documentos a la oficina.",
+        "ar": "غداً سأخذ هذه المستندات إلى المكتب.",
+        "tag": "Llevar — بعيداً عن المتحدث"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "معنى إضافي",
+        "withSerAr": "llevar una camisa azul: يرتدي قميصاً أزرق",
+        "withEstarAr": "traer buenas noticias: يجلب أخباراً سارة"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "Voy a traer estos libros mañana a tu casa.",
+        "right": "Voy a llevar estos libros mañana a tu casa.",
+        "whyAr": "ما دام المتحدث لا يوجد الآن في بيت المستمع، فإن الحركة بعيداً عنه تُبنى بـ llevar."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-lt-1",
+        "type": "mcq",
+        "questionEs": "Cuando vengas esta tarde a mi casa, _____ tu diccionario.",
+        "questionAr": "المتحدث يتكلم من بيته؛ ما الفعل الأدق؟",
+        "options": [
+          "lleva",
+          "trae",
+          "pone",
+          "deja"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "لأن الشيء سيتجه نحو مكان المتحدث (mi casa) نستخدم traer.",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "id": "diff-acordarse-recordar",
+    "titleEs": "Acordarse de vs. Recordar",
+    "titleAr": "الفرق بين Acordarse de و Recordar (يتذكر)",
+    "cefrRange": "B1 - C1",
+    "summaryAr": "الفعلان يؤديان معنى التذكر نفسه تقريباً، لكن acordarse فعل انعكاسي يتطلب حرف الجر de دائماً، بينما recordar فعل متعدٍ يُتبع بالمفعول به مباشرة.",
+    "formulaA": "Acordarse + DE + شيء / شخص / أن (de que)",
+    "formulaB": "Recordar + شيء / شخص / أن (que) — بدون حرف الجر de",
+    "examples": [
+      {
+        "es": "Me acuerdo muy bien de nuestra primera clase.",
+        "ar": "أتذكر جيداً درسنا الأول.",
+        "tag": "Acordarse + de"
+      },
+      {
+        "es": "Recuerdo muy bien nuestra primera clase.",
+        "ar": "أتذكر جيداً درسنا الأول.",
+        "tag": "Recordar بدون de"
+      }
+    ],
+    "meaningShifts": [
+      {
+        "word": "تنبيه نحوي",
+        "withSerAr": "acordar (بدون ضمير) = يتفق على أمر",
+        "withEstarAr": "recordar a alguien = يذكّر شخصاً بأمر"
+      }
+    ],
+    "commonMistakes": [
+      {
+        "wrong": "No me recuerdo de su número.",
+        "right": "No recuerdo su número. / No me acuerdo de su número.",
+        "whyAr": "يُحظر جمع ضمير الانعكاس مع recordar أو إدخال حرف الجر de بعده."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q-ar-1",
+        "type": "mcq",
+        "questionEs": "¿Te _____ de cerrar la ventana antes de salir?",
+        "questionAr": "اختر الفعل الصحيح قبل حرف الجر de:",
+        "options": [
+          "recordaste",
+          "olvidaste",
+          "acordaste",
+          "sentaste"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "الفعل الانعكاسي acordarse يتطلب حرف الجر de بعده مباشرة.",
+        "level": "B1"
+      }
+    ]
+  }
+]

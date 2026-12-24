@@ -88,75 +88,127 @@ fun QuizScreen(
     var checked by remember(session, currentIndex, retryNonce) { mutableStateOf(false) }
     var score by remember(session) { mutableIntStateOf(0) }
     var finished by remember(session) { mutableStateOf(false) }
+    var missedQuestions by remember(session) { mutableStateOf<List<org.facilespanol.academy2027.data.UnifiedQuizQuestion>>(emptyList()) }
 
     val questions = session.questions
     val total = questions.size
 
     if (finished) {
         val ratio = if (total == 0) 0f else score.toFloat() / total.toFloat()
-        val passed = ratio >= 0.5f
-        Column(
+        val pct = (ratio * 100f).toInt()
+        val passed = pct >= 70
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .background(CreamBackground)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.Center,
+                .background(CreamBackground),
+            contentPadding = PaddingValues(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Card(
-                shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color.White),
-                border = BorderStroke(2.dp, if (passed) GoldPrimary else RubyRed.copy(alpha = 0.5f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+            item {
+                Card(
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                    border = BorderStroke(2.dp, if (passed) GoldPrimary else RubyRed.copy(alpha = 0.55f)),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(
-                        imageVector = if (passed) Icons.Rounded.EmojiEvents else Icons.Rounded.CheckCircle,
-                        contentDescription = null,
-                        tint = if (passed) GoldPrimary else RubyRed,
-                        modifier = Modifier.size(56.dp)
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        text = if (passed) "أحسنت! نتيجة ممتازة" else "استمر في المحاولة!",
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = DarkGreen
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = session.titleAr,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextSecondary
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    Text(
-                        text = "$score / $total",
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = if (passed) DarkGreen else RubyRed,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Spacer(Modifier.height(20.dp))
-                    Button(
-                        onClick = onReshuffleRetry,
-                        colors = ButtonDefaults.buttonColors(containerColor = GoldPrimary, contentColor = DarkGreen),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth()
+                    Column(
+                        modifier = Modifier.padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Icon(Icons.Rounded.Refresh, contentDescription = null)
-                        Spacer(Modifier.width(6.dp))
-                        Text("إعادة الاختبار بترتيب جديد", fontWeight = FontWeight.Bold)
+                        Icon(
+                            imageVector = if (passed) Icons.Rounded.EmojiEvents else Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = if (passed) GoldPrimary else RubyRed,
+                            modifier = Modifier.size(56.dp)
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            text = if (passed) "ممتاز! اجتزت التقييم بنجاح (70%+)" else "لم تبلغ عتبة النجاح (70%) بعد",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = DarkGreen
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = session.titleAr,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = TextSecondary
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            text = "$score / $total  ($pct%)",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = if (passed) DarkGreen else RubyRed,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        if (!passed) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = "راجع الإجابات الخاطئة وتفسيراتها أدناه ثم أعد المحاولة بترتيب أسئلة جديد.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = RubyRed
+                            )
+                        }
+                        Spacer(Modifier.height(18.dp))
+                        Button(
+                            onClick = onReshuffleRetry,
+                            colors = ButtonDefaults.buttonColors(containerColor = GoldPrimary, contentColor = DarkGreen),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Rounded.Refresh, contentDescription = null)
+                            Spacer(Modifier.width(6.dp))
+                            Text("محاولة جديدة بترتيب مختلف", fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(
+                            onClick = onBack,
+                            border = BorderStroke(1.dp, DarkGreen),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("العودة", color = DarkGreen, fontWeight = FontWeight.Bold)
+                        }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedButton(
-                        onClick = onBack,
-                        border = BorderStroke(1.dp, DarkGreen),
-                        shape = RoundedCornerShape(14.dp),
+                }
+            }
+            if (missedQuestions.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "تحليل الأخطاء ونقاط المراجعة (${missedQuestions.size})",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = DarkGreen,
+                        fontWeight = FontWeight.ExtraBold,
                         modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("العودة", color = DarkGreen, fontWeight = FontWeight.Bold)
+                    )
+                }
+                missedQuestions.forEach { mq ->
+                    item(key = "miss_${mq.id}") {
+                        Card(
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = RubyRedSoft),
+                            border = BorderStroke(1.dp, RubyRed.copy(alpha = 0.45f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(mq.questionAr, style = MaterialTheme.typography.labelLarge, color = RubyRed, fontWeight = FontWeight.Bold)
+                                if (mq.questionEs.isNotBlank()) {
+                                    Text(mq.questionEs, style = MaterialTheme.typography.bodyMedium, color = DarkGreen, fontWeight = FontWeight.SemiBold)
+                                }
+                                Text(
+                                    text = "الإجابة الصحيحة: ${mq.options.getOrNull(mq.correctIndex).orEmpty()}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = DarkGreen,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                if (mq.explanationAr.isNotBlank()) {
+                                    Text(mq.explanationAr, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -367,6 +419,8 @@ fun QuizScreen(
                             lastCorrectIndex = question.correctIndex
                             if (selectedOption == question.correctIndex) {
                                 score += 1
+                            } else if (missedQuestions.none { it.id == question.id }) {
+                                missedQuestions = missedQuestions + question
                             }
                         }
                     },

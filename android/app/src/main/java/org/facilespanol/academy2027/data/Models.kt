@@ -35,7 +35,11 @@ enum class QuizSourceType {
     STORY,
     LETTER,
     VOCAB,
-    RANDOM_TRAINER
+    RANDOM_TRAINER,
+    CEFR_LESSON,
+    REAL_LIFE_LAB,
+    DIFF_DICTIONARY,
+    GATE_EXAM
 }
 
 data class ActiveQuizSession(
@@ -44,7 +48,8 @@ data class ActiveQuizSession(
     val titleAr: String,
     val subtitleEs: String,
     val questions: List<UnifiedQuizQuestion>,
-    val packId: String = ""
+    val packId: String = "",
+    val stageCode: String = "A1"
 )
 
 data class StoryVocabItem(

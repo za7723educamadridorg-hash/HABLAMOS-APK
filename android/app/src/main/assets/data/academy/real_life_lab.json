@@ -1,0 +1,361 @@
+[
+  {
+    "id": "lab-school-notice",
+    "level": "A1",
+    "categoryEs": "Aviso escolar",
+    "categoryAr": "إعلان مدرسي",
+    "titleEs": "Cambio de horario en la clase de español",
+    "titleAr": "تغيير موعد حصة اللغة الإسبانية",
+    "documentEs": "COLEGIO PÚBLICO CERVANTES — AVISO A LAS FAMILIAS\n\nEstimadas familias:\nLes informamos de que, debido a las obras en el aula 12, la clase de español del jueves 14 de mayo cambiará de lugar y de hora.\n\n• Nuevo horario: de 10:30 a 11:30 (antes era de 09:00 a 10:00).\n• Nueva aula: Biblioteca de la planta baja.\n• Material necesario: cuaderno azul, bolígrafo y libro de lectura.\n\nEl resto de las clases mantiene su horario habitual.\nAtentamente,\nLa Dirección del Centro",
+    "translationAr": "مدرسة سرفانتس العامة — إعلان للأسر:\n\nنحيطكم علماً بأنه نظراً لأعمال الصيانة في القاعة 12، سيتم تغيير مكان وموعد حصة الإسبانية ليوم الخميس 14 مايو.\n• الموعد الجديد: من 10:30 إلى 11:30 (كان سابقاً من 09:00 إلى 10:00).\n• القاعة الجديدة: المكتبة في الطابق الأرضي.\n• الأدوات المطلوبة: الدفتر الأزرق، قلم حبر، وكتاب القراءة.\n\nباقي الحصص تحافظ على جدولها المعتاد.",
+    "keyFacts": [
+      "السبب: أعمال صيانة في القاعة 12",
+      "الموعد الجديد: الخميس من 10:30 إلى 11:30",
+      "المكان الجديد: المكتبة (الطابق الأرضي)"
+    ],
+    "questions": [
+      {
+        "id": "lsn-1",
+        "questionEs": "¿Dónde tendrá lugar la clase el jueves 14 de mayo?",
+        "questionAr": "أين ستُقام حصة الخميس 14 مايو؟",
+        "options": [
+          "En la biblioteca de la planta baja",
+          "En el aula 12 del primer piso",
+          "En el salón de actos principal",
+          "En el patio exterior del centro"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "يذكر الإعلان صراحةً أن المكان الجديد هو Biblioteca de la planta baja.",
+        "level": "A1"
+      },
+      {
+        "id": "lsn-2",
+        "questionEs": "¿Qué material debe llevar el estudiante según el aviso?",
+        "questionAr": "أي مجموعة أدوات يطلبها الإعلان من الطالب؟",
+        "options": [
+          "Diccionario bilingüe, regla y lápices de color",
+          "Cuaderno azul, bolígrafo y libro de lectura",
+          "Carpeta roja, ordenador portátil y auriculares",
+          "Cuaderno verde, tijeras y mapa de España"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "النص يحدد: cuaderno azul, bolígrafo y libro de lectura.",
+        "level": "A1"
+      },
+      {
+        "id": "lsn-3",
+        "questionEs": "¿Cuánto tiempo dura la nueva clase?",
+        "questionAr": "كم تبلغ مدة الحصة في الموعد الجديد؟",
+        "options": [
+          "Cuarenta y cinco minutos",
+          "Noventa minutos exactos",
+          "Una hora completa",
+          "Dos horas seguidas"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "من الساعة 10:30 إلى 11:30 تساوي ساعة كاملة (60 دقيقة).",
+        "level": "A1"
+      }
+    ]
+  },
+  {
+    "id": "lab-train-info",
+    "level": "A2",
+    "categoryEs": "Estación de tren",
+    "categoryAr": "معلومات القطار",
+    "titleEs": "Panel de salidas — Estación de Atocha",
+    "titleAr": "لوحة المغادرة — محطة أتوتشا",
+    "documentEs": "RENFE — INFORMACIÓN AL VIAJERO\n\n• Tren ALVIA 04120 | Destino: Málaga | Salida: 14:25 | Vía: 6 | Estado: Embarque abierto\n• Tren AVE 02104 | Destino: Sevilla | Salida: 14:40 | Vía: 2 | Estado: Retraso de 15 min\n• Tren MD 18032 | Destino: Toledo | Salida: 15:05 | Vía: 9 | Estado: En hora\n\nNOTA: Las puertas de acceso a la vía cierran exactamente 2 minutos antes de la salida. Presente su billete digital o impreso en el control.",
+    "translationAr": "رينفي — معلومات للمسافر:\n• قطار ALVIA 04120 إلى ملقة: المغادرة 14:25، الرصيف 6، الحالة: الصعود مفتوح.\n• قطار AVE 02104 إلى إشبيلية: المغادرة 14:40، الرصيف 2، الحالة: تأخير 15 دقيقة.\n• قطار MD 18032 إلى طليطلة: المغادرة 15:05، الرصيف 9، الحالة: في الموعد.\n\nملاحظة: تُغلق بوابات الوصول إلى الرصيف قبل المغادرة بدقيقتين تماماً.",
+    "keyFacts": [
+      "قطار إشبيلية سيتأخر 15 دقيقة (المغادرة المتوقعة 14:55)",
+      "قطار طليطلة ينطلق من الرصيف 9 في 15:05",
+      "البوابات تُغلق قبل دقيقتين من الانطلاق"
+    ],
+    "questions": [
+      {
+        "id": "lti-1",
+        "questionEs": "Aproximadamente, ¿a qué hora saldrá el tren AVE hacia Sevilla?",
+        "questionAr": "وفقاً للوحة، في أي وقت سيغادر قطار إشبيلية تقريباً؟",
+        "options": [
+          "A las catorce y veinticinco",
+          "A las quince y veinte",
+          "A las quince y cinco",
+          "A las catorce y cincuenta y cinco"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "موعده الأصلي 14:40 مع تأخير 15 دقيقة، فيكون الإقلاع المتوقع 14:55.",
+        "level": "A2"
+      },
+      {
+        "id": "lti-2",
+        "questionEs": "Si viajas a Toledo, ¿a qué hora como máximo se cierra el acceso?",
+        "questionAr": "إذا كنت متجهاً إلى طليطلة، متى يُغلق الوصول إلى الرصيف كحد أقصى؟",
+        "options": [
+          "A las quince y tres",
+          "A las quince y cinco",
+          "A las quince exactas",
+          "A las catorce y cincuenta"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "القطار يغادر 15:05 والبوابات تُغلق قبل دقيقتين أي الساعة 15:03.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "lab-apartment-ad",
+    "level": "A2",
+    "categoryEs": "Anuncio de vivienda",
+    "categoryAr": "إعلان شقة للإيجار",
+    "titleEs": "Piso luminoso en alquiler — Barrio de Salamanca",
+    "titleAr": "شقة مشمسة للإيجار — حي سالامانكا",
+    "documentEs": "SE ALQUILA PISO EXTERIOR REFORMADO\n\nSuperficie: 68 m² | 2 dormitorios | 1 baño completo | Cocina equipada.\nPlanta: 3.ª con ascensor. Calefacción central incluida en la comunidad.\n\n• Precio mensual: 890 € (gastos de luz y agua aparte).\n• Fianza: 1 mes de alquiler.\n• Condiciones: estancia mínima de 12 meses; no se admiten mascotas.\n• Transporte: metro a 3 minutos andando y parada de autobús frente al portal.\n\nContacto por correo: vivienda.norte@ejemplo.es",
+    "translationAr": "شقة خارجية مجددة للإيجار:\nالمساحة: 68 م² | غرفتا نوم | حمام كامل | مطبخ مجهز.\nالطابق الثالث مع مصعد. التدفئة المركزية مشمولة.\n• الإيجار الشهري: 890 € (الكهرباء والماء غير مشمولين).\n• التأمين: إيجار شهر واحد.\n• الشروط: إقامة دنيا 12 شهراً، لا يُسمح بالحيوانات الأليفة.\n• المواصلات: المترو على بُعد 3 دقائق مشياً وموقف الحافلة أمام البوابة.",
+    "keyFacts": [
+      "المبلغ الأول عند التعاقد: إيجار الشهر + تأمين شهر = 1780 €",
+      "فواتير الماء والكهرباء تُدفع بشكل منفصل",
+      "الحد الأدنى للعقد سنة كاملة"
+    ],
+    "questions": [
+      {
+        "id": "laa-1",
+        "questionEs": "¿Qué gasto SÍ está incluido en el alquiler mensual?",
+        "questionAr": "أي نفقة مشمولة فعلاً ضمن الإيجار الشهري؟",
+        "options": [
+          "El consumo mensual de agua",
+          "La calefacción central del edificio",
+          "El suministro eléctrico básico",
+          "El abono de transporte urbano"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "النص يوضح: Calefacción central incluida بينما الماء والكهرباء منفصلان (aparte).",
+        "level": "A2"
+      },
+      {
+        "id": "laa-2",
+        "questionEs": "¿Qué afirmación coincide con las condiciones del anuncio?",
+        "questionAr": "أي عبارة تطابق شروط الإعلان بدقة؟",
+        "options": [
+          "Se permite entrar con un perro pequeño",
+          "El piso no dispone de ascensor moderno",
+          "El contrato mínimo dura un año completo",
+          "La estación de metro está a media hora"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "المشروط هو estancia mínima de 12 meses أي سنة كاملة.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "lab-restaurant-menu",
+    "level": "A2",
+    "categoryEs": "Carta de restaurante",
+    "categoryAr": "قائمة طعام مطعم",
+    "titleEs": "Menú del día — Mesón El Olivo",
+    "titleAr": "قائمة اليوم — مطعم الزيتونة",
+    "documentEs": "MESÓN EL OLIVO — MENÚ DEL DÍA (14,50 €)\nDisponible de lunes a viernes, de 13:00 a 16:00.\n\nPRIMER PLATO (a elegir uno):\n- Ensalada templada de tomate y aguacate (sin gluten)\n- Crema de calabaza con semillas tostadas (vegetariana)\n- Sopa de lentejas casera con zanahoria\n\nSEGUNDO PLATO (a elegir uno):\n- Merluza a la plancha con patatas al vapor\n- Pechuga de pollo al limón con arroz integral\n- Berenjenas rellenas de verduras y queso\n\nINCLUYE: pan, una bebida (agua o zumo natural) y postre o café.\nSuplemento de terraza: +1,00 € por persona.",
+    "translationAr": "مطعم الزيتونة — قائمة اليوم (14,50 €) من الإثنين إلى الجمعة (13:00 – 16:00):\nطبق أول (اختر واحداً): سلطة طماطم وأفوكادو / حساء يقطين نباتي / حساء عدس منزلي.\nطبق ثانٍ (اختر واحداً): سمك نازلي مشوي / صدر دجاج بالليمون / باذنجان محشو بالخضار والجبن.\nيشمل: خبز، مشروب (ماء أو عصير طبيعي)، وحلوى أو قهوة.\nرسوم الشرفة الخارجية: +1 يورو للشخص.",
+    "keyFacts": [
+      "قائمة اليوم متوفرة أيام الأسبوع فقط (الإثنين–الجمعة)",
+      "الجلوس في الشرفة يرفع السعر إلى 15,50 € للشخص",
+      "يمكن اختيار حلوى أو قهوة لا كليهما معاً"
+    ],
+    "questions": [
+      {
+        "id": "lrm-1",
+        "questionEs": "¿Cuánto pagarán dos personas si comen el menú del día en la terraza?",
+        "questionAr": "كم يدفع شخصان إذا تناولا قائمة اليوم في الشرفة الخارجية؟",
+        "options": [
+          "Veintinueve euros en total",
+          "Treinta euros exactos en total",
+          "Quince euros y medio en total",
+          "Treinta y un euros en total"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "الشخص الواحد يدفع 14,50 + 1,00 = 15,50 €، إذن لشخصين = 31,00 €.",
+        "level": "A2"
+      },
+      {
+        "id": "lrm-2",
+        "questionEs": "¿Cuál de estos platos está marcado como sin gluten?",
+        "questionAr": "أي طبق في القائمة خالٍ من الغلوتين صراحةً؟",
+        "options": [
+          "La ensalada de tomate y aguacate",
+          "La sopa de lentejas casera",
+          "La crema de calabaza tostada",
+          "Las berenjenas rellenas de queso"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "النص يشير بوضوح إلى: Ensalada templada de tomate y aguacate (sin gluten).",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "lab-work-email",
+    "level": "B1",
+    "categoryEs": "Correo profesional",
+    "categoryAr": "بريد إلكتروني مهني",
+    "titleEs": "Reprogramación de la reunión trimestral",
+    "titleAr": "إعادة جدولة الاجتماع الربع سنوي",
+    "documentEs": "De: coordinacion@horizonte.es\nAsunto: Cambio de fecha — Reunión de seguimiento trimestral\n\nBuenos días, equipo:\n\nDebido a un imprevisto en la agenda de la dirección, nos vemos obligados a trasladar la reunión de seguimiento prevista para el martes 19 al jueves 21 de junio, de 11:00 a 12:30, en la sala B.\n\nLes agradecemos que envíen el resumen de resultados de su departamento antes del miércoles a las 17:00 para preparar el orden del día.\n\nSi algún miembro no pudiera asistir presencialmente, podrá conectarse mediante el enlace habitual. Quedo a su disposición para cualquier consulta.\n\nUn cordial saludo,\nLaura Navarro — Coordinadora de Proyectos",
+    "translationAr": "من: إدارة التنسيق | الموضوع: تغيير موعد اجتماع المتابعة الربع سنوي.\nنظراً لظرف طارئ في جدول الإدارة، نضطر لنقل الاجتماع من الثلاثاء 19 إلى الخميس 21 يونيو، من 11:00 إلى 12:30 في القاعة B.\nنرجو إرسال ملخص نتائج كل قسم قبل الأربعاء الساعة 17:00.\nمن يتعذر حضوره شخصياً يمكنه الانضمام عبر الرابط المعتاد.",
+    "keyFacts": [
+      "الموعد الجديد: الخميس 21 يونيو (11:00 – 12:30)",
+      "الموعد النهائي لإرسال الملخص: الأربعاء 17:00",
+      "الحضور عن بُعد متاح عبر الرابط المعتاد"
+    ],
+    "questions": [
+      {
+        "id": "lwe-1",
+        "questionEs": "¿Cuál es el plazo límite para enviar el resumen de resultados?",
+        "questionAr": "ما الموعد النهائي لإرسال ملخص نتائج القسم؟",
+        "options": [
+          "El martes por la mañana antes de las once",
+          "El miércoles antes de las cinco de la tarde",
+          "El jueves después de terminar la reunión",
+          "El viernes a última hora de la jornada"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "النص يذكر: antes del miércoles a las 17:00 (الأربعاء قبل الخامسة مساءً).",
+        "level": "B1"
+      },
+      {
+        "id": "lwe-2",
+        "questionEs": "¿Qué opción ofrece el correo a quien no pueda acudir a la sala B?",
+        "questionAr": "ما البديل المتاح لمن لا يستطيع الحضور شخصياً إلى القاعة B؟",
+        "options": [
+          "Entregar un acta escrita el mes siguiente",
+          "Solicitar una entrevista individual privada",
+          "Conectarse a distancia con el enlace habitual",
+          "Delegar su voto únicamente por teléfono"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "podrá conectarse mediante el enlace habitual تعني الاتصال عن بُعد عبر الرابط المعتاد.",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "id": "lab-medical-letter",
+    "level": "B2",
+    "categoryEs": "Centro de salud",
+    "categoryAr": "مركز صحي وطبي",
+    "titleEs": "Confirmación de cita médica y preparación previa",
+    "titleAr": "تأكيد موعد طبي وإرشادات التحضير",
+    "documentEs": "SERVICIO REGIONAL DE SALUD — RECORDATORIO DE CITA\n\nEstimado paciente:\nLe confirmamos su cita para un análisis de sangre completo el próximo lunes a las 08:20 en el Centro de Salud Norte (planta 1, consulta 4).\n\nIndicaciones imprescindibles:\n1. Acuda en ayunas durante al menos 8 horas previas (puede beber únicamente agua).\n2. Lleve su tarjeta sanitaria y un documento oficial de identidad.\n3. En caso de no poder asistir, cancele o modifique la cita con 24 horas de antelación.\n\nLos resultados estarán disponibles en su carpeta digital en un plazo de tres días hábiles.",
+    "translationAr": "الخدمة الصحية الإقليمية — تذكير بالموعد:\nنؤكد موعد فحص الدم الشامل يوم الإثنين القادم الساعة 08:20 في المركز الصحي الشمالي (الطابق 1، العيادة 4).\nتعليمات ضرورية:\n1. الحضور صائماً لمدة 8 ساعات على الأقل (يُسمح بالماء فقط).\n2. إحضار البطاقة الصحية ووثيقة هوية رسمية.\n3. الإلغاء أو التعديل قبل 24 ساعة في حال تعذر الحضور.\nالنتائج تتوفر رقمياً خلال 3 أيام عمل.",
+    "keyFacts": [
+      "المسموح قبل التحليل: الماء فقط",
+      "مهلة تعديل الموعد: 24 ساعة مسبقاً",
+      "النتائج: خلال 3 أيام عمل رقمياً"
+    ],
+    "questions": [
+      {
+        "id": "lml-1",
+        "questionEs": "¿Qué está permitido consumir durante las 8 horas previas al análisis?",
+        "questionAr": "ما الذي يُسمح بتناوله خلال الساعات الثماني التي تسبق الفحص؟",
+        "options": [
+          "Café solo sin nada de azúcar",
+          "Té verde con una tostada ligera",
+          "Zumo natural de naranja recién hecho",
+          "Únicamente agua sin añadir nada"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "التعليمات تنص بوضوح على: puede beber únicamente agua.",
+        "level": "B2"
+      },
+      {
+        "id": "lml-2",
+        "questionEs": "¿Cuándo podrán consultarse los resultados del análisis?",
+        "questionAr": "متى ستصبح نتائج التحليل متاحة؟",
+        "options": [
+          "En tres días hábiles en formato digital",
+          "Al finalizar la consulta médica",
+          "La misma tarde de la extracción",
+          "Dos semanas después por correo postal"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "النص يشير إلى: en su carpeta digital en un plazo de tres días hábiles.",
+        "level": "B2"
+      }
+    ]
+  },
+  {
+    "id": "lab-rental-clause",
+    "level": "C1",
+    "categoryEs": "Documento legal",
+    "categoryAr": "وثيقة قانونية وعقد",
+    "titleEs": "Cláusula de renovación y preaviso de arrendamiento",
+    "titleAr": "بند تجديد عقد الإيجار والإشعار المسبق",
+    "documentEs": "CLÁUSULA QUINTA — PRÓRROGA Y DESISTIMIENTO\n\nTranscurrido el primer año de vigencia, el contrato se prorrogará tácitamente por periodos anuales sucesivos, salvo que alguna de las partes manifieste su voluntad de no renovarlo mediante notificación fehaciente remitida con, al menos, treinta días naturales de antelación.\n\nEn caso de desistimiento anticipado una vez superados los seis primeros meses, la parte arrendataria deberá abonar una compensación equivalente a la mitad de una mensualidad por cada año pendiente de cumplimiento, aplicándose la parte proporcional en periodos inferiores.",
+    "translationAr": "البند الخامس — التمديد والإنهاء:\nبعد مرور السنة الأولى من السريان، يُجدَّد العقد تلقائياً لفترات سنوية متتالية، ما لم يبلّغ أحد الطرفين بعدم الرغبة في التجديد بإشعار رسمي موثق قبل 30 يوماً تقويمياً على الأقل.\nوفي حال الإنهاء المبكر بعد الأشهر الستة الأولى، يدفع المستأجر تعويضاً يعادل نصف إيجار شهر عن كل سنة متبقية، وبالتناسب للفترات الأقل.",
+    "keyFacts": [
+      "prórroga tácita = تمديد ضمني تلقائي",
+      "30 días naturales = ثلاثون يوماً تقويمياً",
+      "notificación fehaciente = إشعار رسمي موثق يُثبت الاستلام"
+    ],
+    "questions": [
+      {
+        "id": "lrc-1",
+        "questionEs": "¿Qué significa exactamente «se prorrogará tácitamente» en este contrato?",
+        "questionAr": "ماذا تعني عبارة «se prorrogará tácitamente» في سياق العقد؟",
+        "options": [
+          "Se anula automáticamente al terminar el año",
+          "Se renueva sin firma adicional salvo aviso contrario",
+          "Exige negociar un precio nuevo cada seis meses",
+          "Depende de una resolución judicial previa"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "التمديد الضمني (tácitamente) يعني الاستمرار تلقائياً ما لم يُبلّغ أحد الطرفين بعدم التجديد.",
+        "level": "C1"
+      },
+      {
+        "id": "lrc-2",
+        "questionEs": "¿Con qué antelación mínima debe notificarse la no renovación?",
+        "questionAr": "ما الحد الأدنى للمهلة اللازمة للإشعار بعدم التجديد؟",
+        "options": [
+          "Quince días laborables consecutivos",
+          "Sesenta días hábiles desde la firma",
+          "Treinta días naturales por medio fehaciente",
+          "Siete días previos al último pago"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "البند يشترط: treinta días naturales de antelación بإشعار موثق.",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "id": "lab-editorial-note",
+    "level": "C2",
+    "categoryEs": "Ensayo y prensa",
+    "categoryAr": "مقال رأي وصحافة رفيعة",
+    "titleEs": "Nota editorial sobre la lectura lenta en la era digital",
+    "titleAr": "ملاحظة تحريرية حول القراءة المتأنية في العصر الرقمي",
+    "documentEs": "EDITORIAL — EL VALOR DE DETENERSE\n\nNo es la escasez de información lo que hoy merma la comprensión crítica, sino la prisa con la que consumimos cada línea. Quien se habitúa a deslizar titulares rara vez se demora en contrastar fuentes, advertir matices o ponderar una hipótesis contraria. Recuperar la lectura pausada no implica rechazar la tecnología, sino someterla a una disciplina serena que devuelva al lenguaje su densidad original.",
+    "translationAr": "افتتاحية — قيمة التريّث:\nليست ندرة المعلومات هي ما يُضعف الفهم النقدي اليوم، بل العجلة التي نستهلك بها كل سطر. فمن يعتاد تصفح العناوين السريعة نادراً ما يتأنى لمقارنة المصادر أو ملاحظة الفروق الدقيقة أو وزن فرضية مخالفة. واستعادة القراءة المتأنية لا تعني رفض التقنية، بل إخضاعها لانضباط هادئ يعيد للغة كثافتها الأصلية.",
+    "keyFacts": [
+      "الأطروحة المركزية: العجلة لا نقص المعلومات هي العائق أمام الفهم النقدي",
+      "الحل المقترح: الانضباط الهادئ لا نبذ التكنولوجيا"
+    ],
+    "questions": [
+      {
+        "id": "len-1",
+        "questionEs": "¿Cuál es la tesis central que sostiene el editorial?",
+        "questionAr": "ما الأطروحة المركزية التي يدافع عنها المقال التحريري؟",
+        "options": [
+          "Internet carece de contenidos lo bastante fiables",
+          "Los titulares breves mejoran la argumentación",
+          "Las bibliotecas deben sustituir todo soporte digital",
+          "La prisa en la lectura debilita el juicio crítico"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "يقرر المقال بوضوح أن العجلة (la prisa) وليس ندرة المعلومات هي ما يُضعف الفهم النقدي.",
+        "level": "C2"
+      }
+    ]
+  }
+]

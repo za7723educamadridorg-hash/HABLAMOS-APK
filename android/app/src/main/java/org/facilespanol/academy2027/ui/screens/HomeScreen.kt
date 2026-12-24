@@ -69,7 +69,13 @@ fun HomeScreen(
     strings: AppStrings,
     progress: ProgressSnapshot,
     wordOfDay: LibraryVocabItem?,
+    completedCefrCount: Int = 0,
     onActivateWords: () -> Unit,
+    onOpenRoadmap: () -> Unit = {},
+    onOpenPlacement: () -> Unit = {},
+    onOpenRealLifeLab: () -> Unit = {},
+    onOpenWriting: () -> Unit = {},
+    onOpenDiffDictionary: () -> Unit = {},
     onSpeak: (String, Float) -> Unit
 ) {
     val goalMinutes = if (progress.dailyGoalMinutes > 0) progress.dailyGoalMinutes else 15
@@ -77,10 +83,10 @@ fun HomeScreen(
     val goalRatio = (completedMinutes.toFloat() / goalMinutes.toFloat()).coerceIn(0f, 1f)
     val goalPercent = (goalRatio * 100f).toInt()
 
-    // Exact default reference values (53 / 6 / 0) updating cleanly with real progress
-    val activeIndexValue = 53 + progress.masteredVocab
-    val masteredValue = 6 + progress.masteredVocab
-    val activeVocabValue = progress.savedVocabCount
+    // Truthful real progress ONLY — zero simulated or fake baseline offsets!
+    val realCompletedLessons = progress.completedLessons + progress.completedPackLessons + completedCefrCount
+    val realMasteredWords = progress.masteredVocab
+    val realSavedVocab = progress.savedVocabCount
 
     val wodSpanish = wordOfDay?.spanish?.ifBlank { "Propina" } ?: "Propina"
     val wodLevel = wordOfDay?.level?.ifBlank { "B1" } ?: "B1"
@@ -179,7 +185,7 @@ fun HomeScreen(
             }
         }
 
-        // Item 6: Stats row — EXACTLY 3 cards only, pure Column layout (no overlap on 360dp)
+        // Item 6: Stats row — REAL user progress only (zero fake offsets)
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -187,23 +193,23 @@ fun HomeScreen(
             ) {
                 HomeThreeStatCard(
                     label = strings.statActiveIndexLabel,
-                    value = "$activeIndexValue",
+                    value = "$realCompletedLessons",
                     modifier = Modifier.weight(1f)
                 )
                 HomeThreeStatCard(
                     label = strings.statMasteredLabel,
-                    value = "$masteredValue",
+                    value = "$realMasteredWords",
                     modifier = Modifier.weight(1f)
                 )
                 HomeThreeStatCard(
                     label = strings.statActiveVocabLabel,
-                    value = "$activeVocabValue",
+                    value = "$realSavedVocab",
                     modifier = Modifier.weight(1f)
                 )
             }
         }
 
-        // Item 7: Full-width standalone button "تفعيل 6 كلمات كاملة الآن"
+        // Item 7: Primary CTA — Open 3D Interactive Academy Map
         item {
             Column(
                 modifier = Modifier
@@ -221,6 +227,52 @@ fun HomeScreen(
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+
+        // Immediate Academic Depth: Roadmap + Placement + 3 Signature Studios
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                HomeAcademyQuickTile(
+                    title = "خارطة المستويات",
+                    subtitle = "A1 – C2+ (شفاف)",
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenRoadmap
+                )
+                HomeAcademyQuickTile(
+                    title = "تحديد المستوى",
+                    subtitle = "اختبار 24 سؤالاً",
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenPlacement
+                )
+            }
+        }
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                HomeAcademyQuickTile(
+                    title = "مختبر الواقع",
+                    subtitle = "وثائق ومواقف",
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenRealLifeLab
+                )
+                HomeAcademyQuickTile(
+                    title = "ورشة الكتابة",
+                    subtitle = "تصحيح مشروح",
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenWriting
+                )
+                HomeAcademyQuickTile(
+                    title = "قاموس الفروق",
+                    subtitle = "Ser / Estar...",
+                    modifier = Modifier.weight(1f),
+                    onClick = onOpenDiffDictionary
                 )
             }
         }
@@ -375,6 +427,47 @@ private fun HomeThreeStatCard(
                 textAlign = TextAlign.Center,
                 lineHeight = 15.sp,
                 modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeAcademyQuickTile(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = BorderStroke(1.dp, GoldPrimary.copy(alpha = 0.48f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = modifier.clickable(onClick = onClick)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                color = DarkGreen,
+                fontWeight = FontWeight.ExtraBold,
+                textAlign = TextAlign.Center,
+                maxLines = 1
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = GoldDark,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                maxLines = 1
             )
         }
     }

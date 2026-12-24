@@ -66,14 +66,25 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import org.facilespanol.academy2027.data.BuildingType
+import org.facilespanol.academy2027.ui.screens.AcademicRoadmapScreen
+import org.facilespanol.academy2027.ui.screens.AcademyLessonsScreen
+import org.facilespanol.academy2027.ui.screens.AcademyMapScreen
+import org.facilespanol.academy2027.ui.screens.DiffDictionaryScreen
 import org.facilespanol.academy2027.ui.screens.HomeScreen
 import org.facilespanol.academy2027.ui.screens.LibraryLessonDetailScreen
 import org.facilespanol.academy2027.ui.screens.LibraryScreen
 import org.facilespanol.academy2027.ui.screens.MoreScreen
 import org.facilespanol.academy2027.ui.screens.OnboardingScreen
+import org.facilespanol.academy2027.ui.screens.PlacementTestScreen
+import org.facilespanol.academy2027.ui.screens.PreservedPacksBrowserScreen
 import org.facilespanol.academy2027.ui.screens.ProfileScreen
 import org.facilespanol.academy2027.ui.screens.QuizScreen
+import org.facilespanol.academy2027.ui.screens.ReadingStoriesListScreen
+import org.facilespanol.academy2027.ui.screens.RealLifeLabScreen
+import org.facilespanol.academy2027.ui.screens.StoryDetailScreen
 import org.facilespanol.academy2027.ui.screens.TrainerScreen
+import org.facilespanol.academy2027.ui.screens.WritingWorkshopScreen
 import org.facilespanol.academy2027.ui.theme.AppStrings
 import org.facilespanol.academy2027.ui.theme.CreamBackground
 import org.facilespanol.academy2027.ui.theme.DarkGreen
@@ -122,6 +133,17 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
     val notificationsEnabled by viewModel.notificationsEnabled.collectAsState()
     val profilePhotoPath by viewModel.profilePhotoPath.collectAsState()
     val completedLessonIds by viewModel.completedLibraryLessonIds.collectAsState()
+    val completedCefrLessons by viewModel.completedCefrLessons.collectAsState()
+    val completedLabIds by viewModel.completedLabIds.collectAsState()
+    val completedDiffIds by viewModel.completedDiffIds.collectAsState()
+    val completedWritingIds by viewModel.completedWritingIds.collectAsState()
+    val passedGateExams by viewModel.passedGateExams.collectAsState()
+    val completedStations by viewModel.completedStations.collectAsState()
+    val mascotStageCode by viewModel.mascotStageCode.collectAsState()
+    val mascotStationIndex by viewModel.mascotStationIndex.collectAsState()
+    val placementRecommendedLevel by viewModel.placementRecommendedLevel.collectAsState()
+    val placementScore by viewModel.placementScore.collectAsState()
+    val pendingGateUnlockStage by viewModel.pendingGateUnlockStage.collectAsState()
     val wordOfDay by viewModel.wordOfDay.collectAsState()
     val progress by viewModel.progress.collectAsState()
     val activeQuizSession by viewModel.activeQuizSession.collectAsState()
@@ -209,9 +231,21 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
             bottomBar = {
                 if (currentRoute != "quiz") {
                     val activeTab = when {
-                        currentRoute.startsWith("library_lesson") -> "learn"
-                        currentRoute == "sentences" -> "learn"
-                        currentRoute == "more" || currentRoute == "trainer" || currentRoute == "profile" -> ""
+                        currentRoute.startsWith("library_lesson") ||
+                            currentRoute.startsWith("academy_lessons") ||
+                            currentRoute.startsWith("story_detail") ||
+                            currentRoute == "sentences" ||
+                            currentRoute == "stories" ||
+                            currentRoute == "packs" -> "learn"
+                        currentRoute == "more" ||
+                            currentRoute == "trainer" ||
+                            currentRoute == "profile" ||
+                            currentRoute == "academy_map" ||
+                            currentRoute == "roadmap" ||
+                            currentRoute == "real_life_lab" ||
+                            currentRoute == "writing_studio" ||
+                            currentRoute == "diff_dictionary" ||
+                            currentRoute == "placement_test" -> ""
                         else -> currentRoute
                     }
                     HablamosBottomNavBar(
@@ -229,13 +263,19 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     .fillMaxSize()
                     .padding(paddingValues)
             ) {
-                // Rule 4: Home Screen (ONLY the exact required elements)
+                // Home Screen: real progress + direct launch into 3D Academy Map & original studios
                 composable("home") {
                     HomeScreen(
                         strings = strings,
                         progress = progress,
                         wordOfDay = wordOfDay,
-                        onActivateWords = { navigateTop("vocabulary") },
+                        completedCefrCount = completedCefrLessons.size,
+                        onActivateWords = { navigateTop("academy_map") },
+                        onOpenRoadmap = { navController.navigate("roadmap") },
+                        onOpenPlacement = { navController.navigate("placement_test") },
+                        onOpenRealLifeLab = { navController.navigate("real_life_lab") },
+                        onOpenWriting = { navController.navigate("writing_studio") },
+                        onOpenDiffDictionary = { navController.navigate("diff_dictionary") },
                         onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) }
                     )
                 }
@@ -336,7 +376,7 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                     )
                 }
 
-                // 5th tab: More hub (Don Mateo, Lessons, Sentences, Profile)
+                // More / Academy Hub
                 composable("more") {
                     MoreScreen(
                         strings = strings,
@@ -345,7 +385,178 @@ private fun HablamosRootApp(viewModel: HablamosViewModel) {
                         onOpenTrainer = { navController.navigate("trainer") },
                         onOpenProfile = { navController.navigate("profile") },
                         onOpenLessons = { navigateTop("learn") },
-                        onOpenSentences = { navController.navigate("sentences") }
+                        onOpenSentences = { navController.navigate("sentences") },
+                        onOpenAcademyMap = { navController.navigate("academy_map") },
+                        onOpenRoadmap = { navController.navigate("roadmap") },
+                        onOpenPlacement = { navController.navigate("placement_test") },
+                        onOpenAcademyLessons = { navController.navigate("academy_lessons/$userLevel") },
+                        onOpenPacks = { navController.navigate("packs") },
+                        onOpenStories = { navController.navigate("stories") },
+                        onOpenRealLifeLab = { navController.navigate("real_life_lab") },
+                        onOpenWriting = { navController.navigate("writing_studio") },
+                        onOpenDiffDictionary = { navController.navigate("diff_dictionary") }
+                    )
+                }
+
+                // 3D-style Interactive Academy Map
+                composable("academy_map") {
+                    AcademyMapScreen(
+                        completedStations = completedStations,
+                        passedGateExams = passedGateExams,
+                        mascotStageCode = mascotStageCode,
+                        mascotStationIndex = mascotStationIndex,
+                        pendingGateUnlockStage = pendingGateUnlockStage,
+                        onClearGateAnimation = { viewModel.clearPendingGateAnimation() },
+                        onOpenBuilding = { stageCode, station ->
+                            if (station.building == BuildingType.EXAM_CENTER) {
+                                viewModel.startGateExam(stageCode)
+                                navController.navigate("quiz")
+                            } else {
+                                viewModel.markStationVisited(stageCode, station.indexInStage)
+                                when (station.building) {
+                                    BuildingType.SPANISH_ACADEMY -> navController.navigate("academy_lessons/$stageCode")
+                                    BuildingType.GRAMMAR_TOWER -> navigateTop("grammar")
+                                    BuildingType.VOCAB_GARDEN -> navigateTop("vocabulary")
+                                    BuildingType.READING_LIBRARY -> navController.navigate("stories")
+                                    BuildingType.WRITING_WORKSHOP -> navController.navigate("writing_studio")
+                                    BuildingType.REAL_LIFE_LAB -> navController.navigate("real_life_lab")
+                                    BuildingType.CHALLENGE_ARENA -> navController.navigate("diff_dictionary")
+                                    BuildingType.EXAM_CENTER -> Unit
+                                }
+                            }
+                        },
+                        onOpenRoadmap = { navController.navigate("roadmap") },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Transparent Academic Roadmap
+                composable("roadmap") {
+                    AcademicRoadmapScreen(
+                        progress = progress,
+                        passedGateExams = passedGateExams,
+                        completedStations = completedStations,
+                        onOpenMap = { navController.navigate("academy_map") },
+                        onOpenPlacement = { navController.navigate("placement_test") },
+                        onOpenAcademyLessons = { level -> navController.navigate("academy_lessons/$level") },
+                        onOpenRealLifeLab = { navController.navigate("real_life_lab") },
+                        onOpenWriting = { navController.navigate("writing_studio") },
+                        onOpenDiffDictionary = { navController.navigate("diff_dictionary") },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Original CEFR Academy Lessons (A1–C2+)
+                composable(
+                    route = "academy_lessons/{level}",
+                    arguments = listOf(navArgument("level") { type = NavType.StringType })
+                ) { backStack ->
+                    val lvl = backStack.arguments?.getString("level") ?: userLevel
+                    AcademyLessonsScreen(
+                        initialLevel = lvl,
+                        completedLessonIds = completedCefrLessons,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onStartLessonQuiz = { lesson ->
+                            viewModel.startCefrLessonQuiz(lesson)
+                            navController.navigate("quiz")
+                        },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Laboratorio de la Vida Real
+                composable("real_life_lab") {
+                    RealLifeLabScreen(
+                        completedLabIds = completedLabIds,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onStartScenarioQuiz = { scenario ->
+                            viewModel.startRealLifeScenarioQuiz(scenario)
+                            navController.navigate("quiz")
+                        },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Taller de Escritura
+                composable("writing_studio") {
+                    WritingWorkshopScreen(
+                        completedWritingIds = completedWritingIds,
+                        onMarkCompleted = { promptId, level ->
+                            viewModel.markWritingCompleted(promptId, level)
+                        },
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Diccionario de Diferencias
+                composable("diff_dictionary") {
+                    DiffDictionaryScreen(
+                        completedDiffIds = completedDiffIds,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onStartDiffQuiz = { diff ->
+                            viewModel.startDiffComparisonQuiz(diff)
+                            navController.navigate("quiz")
+                        },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Real CEFR Placement Test
+                composable("placement_test") {
+                    PlacementTestScreen(
+                        previousLevel = placementRecommendedLevel,
+                        previousScore = placementScore,
+                        onSaveResult = { recLevel, percent, weak ->
+                            viewModel.savePlacementResult(recLevel, percent, weak)
+                        },
+                        onOpenAcademyMap = { navController.navigate("academy_map") },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                // Preserved Reading Library (9 Stories A1–C2)
+                composable("stories") {
+                    val stories = remember { viewModel.getStoriesSnapshot() }
+                    ReadingStoriesListScreen(
+                        stories = stories,
+                        onOpenStory = { story -> navController.navigate("story_detail/${story.id}") },
+                        onBack = { navController.popBackStack() }
+                    )
+                }
+
+                composable(
+                    route = "story_detail/{storyId}",
+                    arguments = listOf(navArgument("storyId") { type = NavType.StringType })
+                ) { backStack ->
+                    val storyId = backStack.arguments?.getString("storyId") ?: ""
+                    val story = remember(storyId) {
+                        viewModel.getStoriesSnapshot().firstOrNull { it.id == storyId }
+                    }
+                    StoryDetailScreen(
+                        story = story,
+                        onBack = { navController.popBackStack() },
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onMarkRead = { id -> viewModel.markStoryRead(id) },
+                        onSaveVocab = { es, ar, lvl -> viewModel.saveVocabWordFromStory(es, ar, lvl) },
+                        onStartQuiz = { st ->
+                            viewModel.startStoryQuiz(st)
+                            navController.navigate("quiz")
+                        }
+                    )
+                }
+
+                // Preserved 7 Learning Packs (140 Lessons)
+                composable("packs") {
+                    val packs = remember { viewModel.getPacksSnapshot() }
+                    PreservedPacksBrowserScreen(
+                        packs = packs,
+                        onSpeak = { text, speed -> viewModel.speakSpanish(text, speed) },
+                        onStartPackLessonQuiz = { lesson ->
+                            viewModel.startPackLessonQuiz(lesson)
+                            navController.navigate("quiz")
+                        },
+                        onBack = { navController.popBackStack() }
                     )
                 }
 

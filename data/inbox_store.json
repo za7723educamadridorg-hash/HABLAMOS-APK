@@ -8,6 +8,32 @@
   "seededNavidad2026Theme": true,
   "announcements": [
     {
+      "id": "official-hablamos-facil-academy-v2-1-0-2026",
+      "title": "Hablamos Fácil 2.1.0 — ¡Una nueva etapa: Academia 3D y contenido original A1–C2! 💙✨",
+      "content": "¡Querida familia de Hablamos Fácil!\n\nHemos completado una gran actualización educativa y visual nativa para Android, manteniendo intactos vuestras cuentas, vuestro progreso y todo vuestro contenido anterior (7 paquetes / 140 lecciones, 140 reglas de gramática y 9 historias).\n\nNovedades principales en esta versión:\n• Nueva identidad permanente en azul marino profundo y dorado metálico.\n• Mapa interactivo 3D de la Academia con 6 mundos CEFR (A1–C2), la Plaza de Maestría, 8 edificios educativos, personaje oficial y Puertas Doradas animadas.\n• Nuevos espacios originales: Academia Española (13 lecciones A1–C2+), Laboratorio de la Vida Real (8 escenarios), Taller de Escritura con comparación y corrección explicada (9 tareas), Diccionario de Diferencias (8 pares) y Test de Nivel real (24 preguntas).\n• Evaluaciones serias con mínimo del 70%, análisis de errores y hoja de ruta académica transparente.\n\nExplorad el nuevo mundo y avanzad desde A1 hasta C2. ¡Vuestro camino hacia el dominio del español continúa!",
+      "status": "published",
+      "category": "Major Update",
+      "priority": "important",
+      "icon": "🏛️",
+      "actionLabel": "🗺️ خريطة الأكاديمية ثلاثية الأبعاد",
+      "actionUrl": "app://academy-map",
+      "language": "multi",
+      "translations": {
+        "es": {
+          "title": "Hablamos Fácil 2.1.0 — ¡Una nueva etapa: Academia 3D y contenido original A1–C2! 💙✨",
+          "content": "¡Querida familia de Hablamos Fácil!\n\nHemos completado una gran actualización educativa y visual nativa para Android, manteniendo intactos vuestras cuentas, vuestro progreso y todo vuestro contenido anterior (7 paquetes / 140 lecciones, 140 reglas de gramática y 9 historias).\n\nNovedades principales en esta versión:\n• Nueva identidad permanente en azul marino profundo y dorado metálico.\n• Mapa interactivo 3D de la Academia con 6 mundos CEFR (A1–C2), la Plaza de Maestría, 8 edificios educativos, personaje oficial y Puertas Doradas animadas.\n• Nuevos espacios originales: Academia Española (13 lecciones A1–C2+), Laboratorio de la Vida Real (8 escenarios), Taller de Escritura con comparación y corrección explicada (9 tareas), Diccionario de Diferencias (8 pares) y Test de Nivel real (24 preguntas).\n• Evaluaciones serias con mínimo del 70%, análisis de errores y hoja de ruta académica transparente.\n\nExplorad el nuevo mundo y avanzad desde A1 hasta C2. ¡Vuestro camino hacia el dominio del español continúa!"
+        },
+        "ar": {
+          "title": "Hablamos Fácil 2.1.0 — انطلاقة جديدة: خريطة الأكاديمية ثلاثية الأبعاد ومحتوى أصلي من A1 إلى C2! 💙✨",
+          "content": "أهلاً بعائلة Hablamos Fácil الأعزاء!\n\nأنجزنا تحديثاً تعليمياً وبصرياً شاملاً كمشروع أندرويد أصلي (Native Kotlin/Compose)، مع الحفاظ الكامل على حساباتكم وتقدمكم وكافة محتواكم السابق (7 حزم تعليمية / 140 درساً، 140 قاعدة نحوية، و9 قصص متدرجة).\n\nأبرز ما في هذا الإصدار (2.1.0):\n• هوية بصرية دائمة بالأزرق البحري الداكن والذهبي المعدني.\n• خريطة الأكاديمية التفاعلية ثلاثية الأبعاد بـ 6 عوالم CEFR (A1–C2) وساحة الإتقان، 8 مبانٍ تعليمية، شخصية أصلية تتقدم حسب إنجازك الفعلي، وبوابات ذهبية متحركة.\n• أقسام أصلية جديدة: دروس الأكاديمية (13 درساً متكاملاً)، مختبر الحياة الواقعية (8 مواقف)، ورشة الكتابة والتصحيح مع مقارنة النص الأصلي والمصحّح (9 مهام)، قاموس الفروق الدقيقة (8 ثنائيات)، واختبار تحديد مستوى حقيقي (24 سؤالاً).\n• نظام تقييم جاد بنجاح 70% مع تحليل الأخطاء وخارطة طريق أكاديمية شفافة بأرقام حقيقية، ومجاني 100% بلا إعلانات أو اشتراكات.\n\nاكتشفوا العالم الجديد وتقدّموا من A1 حتى C2. رحلتكم نحو إتقان الإسبانية مستمرة!"
+        }
+      },
+      "publishAt": 1798110800000,
+      "createdAt": 1798110800000,
+      "updatedAt": 1798110800000,
+      "createdBy": "owner_admin"
+    },
+    {
       "id": "official-stability-improvements-2027",
       "title": "HABLAMOS — Stability & Technical Improvements",
       "content": "¡Hola! 👋\n\nWe have worked on improving the technical stability of HABLAMOS.\n\nThis update focuses on Android compatibility, application startup, resource loading, security configuration, and overall reliability.\n\nOur goal is to provide a smoother and more dependable learning experience while preserving your existing learning content and progress.\n\nThank you for trusting HABLAMOS! ❤️",
@@ -308,7 +334,8 @@
       "ann_mxi2u9tw_26531ccc": 1797691548575,
       "official-navidad-2026-theme-update": 1797691548583,
       "ann_mx98ctzm_543345f6": 1797691548591,
-      "official-legendary-update-2026-0eur": 1797691548598
+      "official-legendary-update-2026-0eur": 1797691548598,
+      "official-stability-improvements-2027": 1798110314338
     }
   },
   "seededStabilityImprovements": true

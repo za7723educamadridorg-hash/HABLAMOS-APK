@@ -1,0 +1,267 @@
+[
+  {
+    "id": "pl-a1-1",
+    "level": "A1",
+    "skill": "التحية والتعريف",
+    "questionEs": "— Buenos días, ¿cómo _____ usted?\n— Muy bien, gracias.",
+    "questionAr": "اختر الصيغة الرسمية المناسبة مع الضمير usted:",
+    "options": ["estás", "está", "están", "estoy"],
+    "correctIndex": 1,
+    "explanationAr": "الضمير الرسمي للمفرد (usted) يأخذ تصريف المفرد الغائب: está."
+  },
+  {
+    "id": "pl-a1-2",
+    "level": "A1",
+    "skill": "الأدوات والعدد",
+    "questionEs": "En la biblioteca hay _____ libros antiguos y _____ revista nueva.",
+    "questionAr": "اختر أداتي النكرة المتوافقتين مع الجنس والعدد:",
+    "options": ["unos / una", "unas / uno", "un / unas", "uno / un"],
+    "correctIndex": 0,
+    "explanationAr": "libros جمع مذكر فيأخذ unos، وrevista مفرد مؤنث فيأخذ una."
+  },
+  {
+    "id": "pl-a1-3",
+    "level": "A1",
+    "skill": "Ser و Estar",
+    "questionEs": "Mi hermano _____ médico y hoy _____ en el hospital central.",
+    "questionAr": "اختر الفعلين الصحيحين للمهنة والموقع:",
+    "options": ["está / es", "es / está", "son / están", "están / son"],
+    "correctIndex": 1,
+    "explanationAr": "المهنة تُذكر مع Ser (es médico)، والموقع المكاني مع Estar (está en el hospital)."
+  },
+  {
+    "id": "pl-a1-4",
+    "level": "A1",
+    "skill": "المضارع البسيط",
+    "questionEs": "Todos los días nosotros _____ español durante veinte minutos.",
+    "questionAr": "اختر التصريف الصحيح مع الضمير nosotros:",
+    "options": ["estudian", "estudiáis", "estudiamos", "estudio"],
+    "correctIndex": 2,
+    "explanationAr": "الفعل estudiar ينتهي بـ -ar، وتصريفه مع nosotros في المضارع هو estudiamos."
+  },
+  {
+    "id": "pl-a2-1",
+    "level": "A2",
+    "skill": "الماضي القريب والبعيد",
+    "questionEs": "Ayer por la tarde _____ al museo con dos amigos de clase.",
+    "questionAr": "اختر صيغة الماضي المناسبة مع ظرف الزمان المحدد (ayer):",
+    "options": ["iba", "he ido", "fui", "voy"],
+    "correctIndex": 2,
+    "explanationAr": "الظرف ayer يشير إلى حدث مكتمل في زمن مضى، لذلك نستخدم الماضي البسيط fui."
+  },
+  {
+    "id": "pl-a2-2",
+    "level": "A2",
+    "skill": "Por و Para",
+    "questionEs": "Este regalo es _____ mi hermana _____ su cumpleaños.",
+    "questionAr": "اختر حرفي الجر الصحيحين للمستفيد والسبب:",
+    "options": ["por / para", "para / por", "para / para", "por / por"],
+    "correctIndex": 1,
+    "explanationAr": "para تحدد المستفيد من الهدية، وpor توضح السبب والدافع (بمناسبة عيد ميلادها)."
+  },
+  {
+    "id": "pl-a2-3",
+    "level": "A2",
+    "skill": "المقارنة",
+    "questionEs": "El tren de alta velocidad es _____ rápido _____ el autobús.",
+    "questionAr": "اختر أداتي المقارنة الصحيحتين:",
+    "options": ["tan / que", "más / de", "más / que", "tanto / como"],
+    "correctIndex": 2,
+    "explanationAr": "مقارنة التفوق مع الصفات تُبنى بتركيب: más + صفة + que."
+  },
+  {
+    "id": "pl-a2-4",
+    "level": "A2",
+    "skill": "الأفعال الانعكاسية",
+    "questionEs": "Por las mañanas me _____ a las siete menos cuarto.",
+    "questionAr": "اختر التصريف الصحيح للفعل despertarse (يستيقظ):",
+    "options": ["desperto", "despierto", "despiertas", "despierta"],
+    "correctIndex": 1,
+    "explanationAr": "الفعل despertarse يغيّر الحرف e إلى ie مع الضمائر المفردة: me despierto."
+  },
+  {
+    "id": "pl-b1-1",
+    "level": "B1",
+    "skill": "السرد في الماضي",
+    "questionEs": "Mientras _____ por el parque, _____ a mi antiguo profesor.",
+    "questionAr": "اختر الثنائي الأدق بين الحدث المستمر والحدث القاطع:",
+    "options": [
+      "caminé / veía",
+      "caminaba / vi",
+      "he caminado / veía",
+      "camino / vi"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "الحدث الخلفي المستمر يُصرف في Imperfecto (caminaba)، والحدث القاطع المفاجئ في Indefinido (vi)."
+  },
+  {
+    "id": "pl-b1-2",
+    "level": "B1",
+    "skill": "الشرط والاحتمال",
+    "questionEs": "Si _____ más tiempo libre, aprendería a tocar el piano.",
+    "questionAr": "اختر الصيغة الصحيحة لجملة الشرط غير الواقعي في الحاضر:",
+    "options": ["tengo", "tendré", "tuviera", "tenía"],
+    "correctIndex": 2,
+    "explanationAr": "الشرط الافتراضي المتبوع بـ Condicional (aprendería) يتطلب ماضي الشرط (tuviera)."
+  },
+  {
+    "id": "pl-b1-3",
+    "level": "B1",
+    "skill": "الصيغة التمنية الحاضرة",
+    "questionEs": "Ojalá mañana _____ buen tiempo para salir de excursión.",
+    "questionAr": "اختر التصريف المناسب بعد أداة التمني ojalá:",
+    "options": ["hace", "hará", "haga", "hizo"],
+    "correctIndex": 2,
+    "explanationAr": "تستدعي ojalá عند الإشارة إلى أمنية محتملة في المستقبل صيغة Subjuntivo: haga."
+  },
+  {
+    "id": "pl-b1-4",
+    "level": "B1",
+    "skill": "الضمائر المزدوجة",
+    "questionEs": "¿Puedes entregarle el informe a Clara? — Sí, ahora mismo _____ entrego.",
+    "questionAr": "اختر الضميرين البديلين الصحيحين:",
+    "options": ["le lo", "se lo", "la lo", "se la"],
+    "correctIndex": 1,
+    "explanationAr": "الضمير le يتحول إلى se أمام lo، والاسم el informe مذكر مفرد فيُعوض بـ lo."
+  },
+  {
+    "id": "pl-b2-1",
+    "level": "B2",
+    "skill": "الروابط المنطقية",
+    "questionEs": "_____ había mucho tráfico, llegamos puntuales a la conferencia.",
+    "questionAr": "اختر رابط الاستدراك المتبوع بفعل إخباري:",
+    "options": [
+      "A pesar de",
+      "Aunque",
+      "Sin embargo",
+      "Por consiguiente"
+    ],
+    "correctIndex": 1,
+    "explanationAr": "يتبع aunque جملة فعلية كاملة، بينما يتبع a pesar de اسم أو a pesar de que."
+  },
+  {
+    "id": "pl-b2-2",
+    "level": "B2",
+    "skill": "أفعال الرأي والنفي",
+    "questionEs": "No creo que esa propuesta _____ viable sin un presupuesto claro.",
+    "questionAr": "اختر الصيغة الصحيحة بعد تعبير نفي الرأي:",
+    "options": ["es", "será", "sea", "fue"],
+    "correctIndex": 2,
+    "explanationAr": "عبارة No creo que تعبر عن الشك أو النفي فتتطلب Subjuntivo: sea."
+  },
+  {
+    "id": "pl-b2-3",
+    "level": "B2",
+    "skill": "التعبير الزمني المتقدم",
+    "questionEs": "En cuanto _____ noticias del laboratorio, te las comunicaré.",
+    "questionAr": "اختر التصريف الصحيح بعد الرابط الزمني للمستقبل:",
+    "options": ["recibo", "recibiré", "reciba", "recibía"],
+    "correctIndex": 2,
+    "explanationAr": "الرابط الزمني en cuanto عند الدلالة على المستقبل يفرض صيغة Presente de Subjuntivo."
+  },
+  {
+    "id": "pl-b2-4",
+    "level": "B2",
+    "skill": "الدقة المعجمية",
+    "questionEs": "La directora decidió _____ la reunión debido al mal tiempo.",
+    "questionAr": "اختر الفعل الأنسب بمعنى تأجيل الاجتماع:",
+    "options": ["aplazar", "estrenar", "soltar", "apoyar"],
+    "correctIndex": 0,
+    "explanationAr": "الفعل aplazar يعني تأجيل موعد أو فعالية إلى وقت لاحق."
+  },
+  {
+    "id": "pl-c1-1",
+    "level": "C1",
+    "skill": "الأسلوب الأكاديمي",
+    "questionEs": "De haber sabido la verdad antes, _____ otra estrategia distinta.",
+    "questionAr": "اختر صيغة الشرط الماضي المناسبة مع التركيب de + haber + participio:",
+    "options": [
+      "habría adoptado",
+      "había adoptado",
+      "adoptaría ahora",
+      "hubiera sabido"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "جواب الشرط المستحيل في الماضي يتكون من Condicional compuesto: habría adoptado."
+  },
+  {
+    "id": "pl-c1-2",
+    "level": "C1",
+    "skill": "الاستدراك المركب",
+    "questionEs": "_____ lo complejas que eran las normas, el equipo cumplió el plazo.",
+    "questionAr": "اختر الصيغة المتقدمة المناسبة للتعبير عن التناقض:",
+    "options": [
+      "A pesar de",
+      "Gracias a",
+      "Por culpa de",
+      "En función de"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "التركيب A pesar de lo + صفة + que يعد من أبرز بنيات C1 للتعبير عن الاستدراك الراقي."
+  },
+  {
+    "id": "pl-c1-3",
+    "level": "C1",
+    "skill": "المعاني الدقيقة",
+    "questionEs": "El informe presenta argumentos sólidos; _____, omite los costes de mantenimiento.",
+    "questionAr": "اختر أداة الربط الاستدراكية الرسمية المناسبة:",
+    "options": [
+      "no obstante",
+      "por lo tanto",
+      "además de",
+      "es decir que"
+    ],
+    "correctIndex": 0,
+    "explanationAr": "العبارة الرسمية no obstante تعادل sin embargo وتُستعمل للانتقال إلى قيد أو تحفظ."
+  },
+  {
+    "id": "pl-c1-4",
+    "level": "C1",
+    "skill": "البنية المعقدة",
+    "questionEs": "No es que no _____ colaborar, sino que esta semana tengo exceso de trabajo.",
+    "questionAr": "اختر الصيغة الصحيحة بعد التركيب النفي التوضيحي No es que:",
+    "options": ["quiero", "querré", "quiera", "quise"],
+    "correctIndex": 2,
+    "explanationAr": "البنية No es que + Subjuntivo تُستعمل لنفي سبب مفترض وتقديم السبب الحقيقي بعد sino que."
+  },
+  {
+    "id": "pl-c2-1",
+    "level": "C2",
+    "skill": "التعابير الاصطلاحية الدقيقة",
+    "questionEs": "Al leer el contrato con lupa, notó que la cláusula final _____ ambigüedad.",
+    "questionAr": "اختر الفعل الأعلى دقة وملاءمة للأسلوب القانوني والأدبي:",
+    "options": ["entraba en", "incurría en", "salía hacia", "quedaba con"],
+    "correctIndex": 1,
+    "explanationAr": "الفعل الاصطلاحي incurrir en يُستخدم في السجل الرفيع بمعنى الوقوع في خطأ أو غموض أو مخالفة."
+  },
+  {
+    "id": "pl-c2-2",
+    "level": "C2",
+    "skill": "التدقيق الأسلوبي",
+    "questionEs": "_____ sea por cortesía, conviene responder al mensaje en un plazo breve.",
+    "questionAr": "اختر التركيب الفصيح الذي يفيد الشرط التنازلي المخفف:",
+    "options": ["Aunque solo", "Porque ya", "Como tanto", "Mientras más"],
+    "correctIndex": 0,
+    "explanationAr": "Aunque solo sea + سبب يعبر عن الإقرار بأدنى مسوغ للقيام بالسلوك بأسلوب مهذب ومتقن."
+  },
+  {
+    "id": "pl-c2-3",
+    "level": "C2",
+    "skill": "فروق التطابق الدقيق",
+    "questionEs": "Sus palabras no hicieron _____ confirmar lo que ya sospechábamos.",
+    "questionAr": "اختر التعبير الحصري الصحيح بلاغياً:",
+    "options": ["sino", "pero", "como", "cuando"],
+    "correctIndex": 0,
+    "explanationAr": "البنية البلاغية no hacer sino + مصدر تعني (لم تفعل سوى / اقتصرت على)."
+  },
+  {
+    "id": "pl-c2-4",
+    "level": "C2",
+    "skill": "التماسك النصي",
+    "questionEs": "El ensayo es lúcido en su diagnóstico; _____, carece de propuestas ejecutables.",
+    "questionAr": "اختر الرابط الأكثر ملاءمة لمقال نقدي رفيع المستوى:",
+    "options": ["con todo", "si acaso", "a saber", "por si"],
+    "correctIndex": 0,
+    "explanationAr": "تُستخدم con todo بمعنى (ومع ذلك كلّه) للإقرار بفضيلة النص ثم طرح التحفظ الأساسي."
+  }
+]

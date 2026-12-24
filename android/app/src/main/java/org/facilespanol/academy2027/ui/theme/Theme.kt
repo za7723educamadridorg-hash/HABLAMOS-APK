@@ -11,51 +11,71 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Hablamos Fácil Palette
-val DarkGreen = Color(0xFF0B3D2E)
-val DarkGreenMid = Color(0xFF0F5C3F)
-val DarkGreenLight = Color(0xFF146B4A)
-val DarkGreenSurface = Color(0xFF0F5C3F)
-val DarkGreenSoft = Color(0xFFE6F0EB)
+// Official Permanent Hablamos Fácil Visual Identity:
+// Deep Navy Blue + Elegant Metallic Gold + Turquoise / Muted Green / Blue-Gray accents
+val NavyDeep = Color(0xFF0A1628)
+val NavyMid = Color(0xFF122645)
+val NavyLight = Color(0xFF1D3A66)
+val NavySurface = Color(0xFF10213B)
+val NavySoft = Color(0xFFE7EEF7)
 
+// Metallic Gold
 val GoldPrimary = Color(0xFFC9A227)
-val GoldBright = Color(0xFFE6C55A)
-val GoldDark = Color(0xFF9E7B12)
-val GoldSoft = Color(0xFFFBF3D5)
+val GoldBright = Color(0xFFE8C85E)
+val GoldDark = Color(0xFF967312)
+val GoldSoft = Color(0xFFFBF3D6)
 
-val CreamBackground = Color(0xFFF6F8F6)
+// Supporting palette
+val TurquoiseAccent = Color(0xFF1F8A8C)
+val TurquoiseSoft = Color(0xFFE0F2F2)
+val MutedGreen = Color(0xFF2E6F5E)
+val MutedGreenSoft = Color(0xFFE5F2EE)
+val BlueGray = Color(0xFF4C607A)
+val BlueGraySoft = Color(0xFFECF0F5)
+
+// Surfaces & Neutrals
+val CreamBackground = Color(0xFFF4F6FA)
 val CreamCard = Color(0xFFFFFFFF)
-val CreamBorder = Color(0xFFDFE6E1)
-val CreamSurfaceMuted = Color(0xFFEEF2EF)
+val CreamBorder = Color(0xFFD8E0EC)
+val CreamSurfaceMuted = Color(0xFFEBEEF5)
 
-val RoyalNavy = Color(0xFF0B3D2E)
-val RoyalNavySoft = Color(0xFF146B4A)
+// Semantic aliases so all existing screens inherit Deep Navy Blue & Gold consistently
+val DarkGreen = NavyDeep
+val DarkGreenMid = NavyMid
+val DarkGreenLight = NavyLight
+val DarkGreenSurface = NavySurface
+val DarkGreenSoft = NavySoft
 
-val RubyRed = Color(0xFFB91C1C)
-val RubyRedLight = Color(0xFFC62838)
-val RubyRedSoft = Color(0xFFFDECEC)
+val RoyalNavy = NavyDeep
+val RoyalNavySoft = NavyLight
 
-val TextPrimary = Color(0xFF10231B)
-val TextSecondary = Color(0xFF52635B)
+val RubyRed = Color(0xFFB3261E)
+val RubyRedLight = Color(0xFFC93830)
+val RubyRedSoft = Color(0xFFFCECEC)
 
-val EmeraldGradientBrush = Brush.horizontalGradient(
-    listOf(DarkGreen, DarkGreenMid, DarkGreenLight)
+val TextPrimary = Color(0xFF0F1B2E)
+val TextSecondary = Color(0xFF52637A)
+
+val NavyGradientBrush = Brush.horizontalGradient(
+    listOf(NavyDeep, NavyMid, NavyLight)
 )
 
+val EmeraldGradientBrush = NavyGradientBrush
+
 val GoldGradientBrush = Brush.horizontalGradient(
-    listOf(GoldPrimary, GoldBright)
+    listOf(GoldDark, GoldPrimary, GoldBright)
 )
 
 private val HablamosColorScheme = lightColorScheme(
-    primary = DarkGreen,
+    primary = NavyDeep,
     onPrimary = Color.White,
-    primaryContainer = DarkGreenMid,
+    primaryContainer = NavyMid,
     onPrimaryContainer = GoldBright,
     secondary = GoldPrimary,
-    onSecondary = DarkGreen,
+    onSecondary = NavyDeep,
     secondaryContainer = GoldSoft,
-    onSecondaryContainer = DarkGreen,
-    tertiary = DarkGreenLight,
+    onSecondaryContainer = NavyDeep,
+    tertiary = TurquoiseAccent,
     onTertiary = Color.White,
     background = CreamBackground,
     onBackground = TextPrimary,

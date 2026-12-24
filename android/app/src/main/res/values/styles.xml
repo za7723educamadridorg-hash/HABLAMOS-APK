@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.HablamosRoyal" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/royal_emerald</item>
-        <item name="android:navigationBarColor">@color/royal_navy</item>
-        <item name="android:windowBackground">@color/royal_cream</item>
+        <item name="android:statusBarColor">@color/academy_navy_deep</item>
+        <item name="android:navigationBarColor">@color/academy_navy_deep</item>
+        <item name="android:windowBackground">@color/academy_cream_bg</item>
     </style>
 </resources>

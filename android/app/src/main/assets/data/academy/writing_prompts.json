@@ -1,0 +1,110 @@
+[
+  {
+    "id": "wr-a1-intro",
+    "level": "A1",
+    "categoryAr": "جملة تعريفية",
+    "titleEs": "Preséntate en cinco frases",
+    "titleAr": "قدّم نفسك في خمس جمل",
+    "instructionAr": "اكتب 3 إلى 5 جمل بسيطة تعرف فيها باسمك وبلدك أو مدينتك وعملك أو دراستك وهواية تحبها.",
+    "minWords": 12,
+    "targetKeywords": ["me llamo", "soy", "vivo", "me gusta"],
+    "modelEs": "Hola, me llamo Nadia. Soy de Jordania y vivo en Madrid. Estudio español todos los días porque me gusta viajar y conocer nuevas culturas. En mi tiempo libre leo libros y paseo por el parque.",
+    "notesAr": "تذكر استخدام Me llamo + الاسم، وSoy de + البلد، وVivo en + المدينة، وMe gusta + الفعل في المصدر."
+  },
+  {
+    "id": "wr-a1-routine",
+    "level": "A1",
+    "categoryAr": "فقرة قصيرة",
+    "titleEs": "Tu rutina de la mañana",
+    "titleAr": "روتينك الصباحي",
+    "instructionAr": "صف صباحك اليومي باستعمال أفعال مثل despertarse و desayunar و ir، مع ذكر الساعة إن أمكن.",
+    "minWords": 15,
+    "targetKeywords": ["despierto", "desayuno", "luego", "voy"],
+    "modelEs": "Normalmente me despierto a las siete de la mañana. Después me lavo la cara y desayuno café con pan. Luego salgo de casa a las ocho y voy al trabajo en autobús.",
+    "notesAr": "استعمل روابط الترتيب البسيطة: primero / después / luego."
+  },
+  {
+    "id": "wr-a2-message",
+    "level": "A2",
+    "categoryAr": "رسالة شخصية",
+    "titleEs": "Mensaje para invitar a un amigo",
+    "titleAr": "رسالة لدعوة صديق",
+    "instructionAr": "اكتب رسالة ودية لصديق تدعوه فيها للقاء في عطلة نهاية الأسبوع واقترح المكان والوقت.",
+    "minWords": 18,
+    "targetKeywords": ["hola", "este fin de semana", "quieres", "vemos"],
+    "modelEs": "Hola, Carlos. ¿Qué tal estás? Este fin de semana quiero visitar el museo nuevo. ¿Quieres venir conmigo el sábado por la tarde? Podemos tomar un café antes y nos vemos a las cinco frente a la estación.",
+    "notesAr": "حافظ على النبرة الودية مع ضمير tú وعلامتي الاستفهام (¿ ... ?)."
+  },
+  {
+    "id": "wr-a2-weekend",
+    "level": "A2",
+    "categoryAr": "سرد في الماضي",
+    "titleEs": "Qué hiciste el domingo pasado",
+    "titleAr": "ماذا فعلت يوم الأحد الماضي؟",
+    "instructionAr": "اكتب فقرة قصيرة عن يومك الأحد الماضي باستخدام أفعال في الماضي البسيط (fui, comí, vi, hablé).",
+    "minWords": 20,
+    "targetKeywords": ["pasado", "fui", "con", "porque"],
+    "modelEs": "El domingo pasado fui a la playa con mi familia. Comimos paella cerca del mar y caminamos mucho por la tarde. Me gustó mucho el día porque hizo buen tiempo y descansé bien.",
+    "notesAr": "انتبه لاختيار الماضي البسيط (Pretérito Indefinido) للأحداث المكتملة يوم الأحد الماضي."
+  },
+  {
+    "id": "wr-b1-email",
+    "level": "B1",
+    "categoryAr": "بريد رسمي",
+    "titleEs": "Correo para pedir información sobre un curso",
+    "titleAr": "بريد للاستفسار عن دورة تعليمية",
+    "instructionAr": "اكتب بريداً رسمياً لمعهد لغة تطلب فيه معلومات عن الجدول الزمني والسعر والمستوى باستخدام usted.",
+    "minWords": 28,
+    "targetKeywords": ["estimados", "quisiera", "información", "saludo"],
+    "modelEs": "Estimados señores: Les escribo porque quisiera recibir información sobre el curso intensivo de español de nivel B1. ¿Podrían indicarme los horarios disponibles y el precio total? Agradezco de antemano su atención. Un cordial saludo.",
+    "notesAr": "استخدم صيغة الاحترام (Estimados / Les / Podrían) وتجنب الخلط بين tú و usted."
+  },
+  {
+    "id": "wr-b1-opinion",
+    "level": "B1",
+    "categoryAr": "رأي قصير",
+    "titleEs": "Ventajas de aprender un segundo idioma",
+    "titleAr": "فوائد تعلم لغة ثانية",
+    "instructionAr": "عبّر عن رأيك حول أهمية تعلم لغة أجنبية، وادعم فكرتك بسببيْن ورابط مثل además أو porque.",
+    "minWords": 30,
+    "targetKeywords": ["creo que", "además", "porque", "por eso"],
+    "modelEs": "En mi opinión, aprender otro idioma abre muchas puertas profesionales y personales. Creo que es muy útil porque permite viajar con mayor confianza y entender otras culturas. Además, fortalece la memoria. Por eso recomiendo practicar unos minutos cada día.",
+    "notesAr": "ابدأ برأيك (En mi opinión / Creo que) ثم برّر واختم بخلاصة."
+  },
+  {
+    "id": "wr-b2-complaint",
+    "level": "B2",
+    "categoryAr": "رسالة رسمية",
+    "titleEs": "Reclamación formal por un retraso",
+    "titleAr": "رسالة شكوى رسمية بسبب تأخير",
+    "instructionAr": "اكتب رسالة رسمية مهذبة تطلب فيها تعويضاً أو تفسيراً بسبب تأخر شحنة أو قطار.",
+    "minWords": 38,
+    "targetKeywords": ["por la presente", "sin embargo", "solicito", "atentamente"],
+    "modelEs": "A la atención del departamento de atención al cliente: Por la presente deseo comunicarles el retraso sufrido en el envío realizado el lunes. Aunque el plazo garantizado era de dos días, el paquete llegó una semana tarde. Sin embargo, valoro su disposición para resolverlo y solicito la devolución del coste de transporte. Atentamente.",
+    "notesAr": "اجمع بين النبرة الحازمة واللباقة الرسمية مع روابط الاستدراك (aunque / sin embargo)."
+  },
+  {
+    "id": "wr-c1-argument",
+    "level": "C1",
+    "categoryAr": "مقال حجاجي",
+    "titleEs": "Teletrabajo: productividad y equilibrio",
+    "titleAr": "العمل عن بُعد: الإنتاجية والتوازن",
+    "instructionAr": "اكتب فقرة حجاجية متوازنة تعرض فيها مزايا وتحديات العمل عن بُعد مستخدماً روابط أكاديمية.",
+    "minWords": 45,
+    "targetKeywords": ["no obstante", "por un lado", "por otro lado", "en conclusión"],
+    "modelEs": "Por un lado, el teletrabajo favorece una gestión más flexible del tiempo y reduce notablemente los desplazamientos urbanos. No obstante, por otro lado, puede dificultar la cohesión de los equipos cuando no existen protocolos claros de comunicación. En conclusión, un modelo híbrido bien planificado resulta más equilibrado a largo plazo.",
+    "notesAr": "اعتنِ بالتدرج الحجاجي والروابط الرسمية مثل no obstante و por consiguiente و cabe destacar."
+  },
+  {
+    "id": "wr-c2-synthesis",
+    "level": "C2",
+    "categoryAr": "نص رفيع المستوى",
+    "titleEs": "Precisión léxica y comunicación pública",
+    "titleAr": "الدقة المعجمية والتواصل العام",
+    "instructionAr": "حرّر فقرة مركزة تناقش أثر الدقة في اختيار المفردات على جودة النقاش العام بأسلوب رفيع.",
+    "minWords": 50,
+    "targetKeywords": ["con todo", "en efecto", "sino", "matiz"],
+    "modelEs": "En efecto, la imprecisión léxica rara vez es un defecto meramente estético, sino un síntoma de pensamiento apresurado. Cuando se descuida el matiz de cada término, el debate público se empobrece y cede terreno a consignas vacías. Con todo, recuperar el rigor expresivo exige una escucha atenta y el hábito constante de revisar lo que afirmamos.",
+    "notesAr": "وظف التراكيب البلاغية الرفيعة مثل no ... sino و con todo وتجنب التكرار المعجمي."
+  }
+]

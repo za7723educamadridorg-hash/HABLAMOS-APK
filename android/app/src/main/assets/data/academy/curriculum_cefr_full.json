@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "cefr-a1-01",
+    "level": "A1",
+    "orderIndex": 1,
+    "subjectArea": "التحية والتعريف وبناء الجملة",
+    "titleEs": "Primer encuentro y presentación personal",
+    "titleAr": "اللقاء الأول والتعريف بالنفس",
+    "objectiveAr": "أن تتقن التحية الرسمية وغير الرسمية، وتقدّم اسمك وجنسيتك ومهنتك بجمل إسبانية صحيحة مع التمييز بين tú و usted.",
+    "explanationAr": "في الإسبانية يختلف أسلوب المخاطبة حسب درجة الرسمية: نستخدم tú مع الأصدقاء والعائلة والشباب (¿Cómo estás?)، بينما نستخدم usted مع كبار السن والغرباء وفي العمل الرسمي (¿Cómo está usted?). لتقديم الاسم نستعمل الفعل الانعكاسي llamarse (Me llamo...)، وللجنسية والمهنة نستعمل الفعل Ser بدون أداة نكرة قبل المهنة (Soy ingeniero، وليس Soy un ingeniero). كما تبدأ الجملة الاستفهامية دائماً بعلامة (¿) مقلوبة وتنتهي بـ (?).",
+    "examples": [
+      {
+        "es": "Buenos días, me llamo Samir y soy estudiante de informática.",
+        "ar": "صباح الخير، اسمي سمير وأنا طالب هندسة حاسوب."
+      },
+      {
+        "es": "Mucho gusto, señora. ¿De dónde es usted?",
+        "ar": "تشرفت بلقائكِ يا سيدتي. من أين أنتِ؟"
+      },
+      {
+        "es": "Vivo en Alicante desde septiembre, pero trabajo en remoto.",
+        "ar": "أعيش في أليكانتي منذ سبتمبر، لكنني أعمل عن بُعد."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Encantado / Encantada",
+        "ar": "سعيد بلقائك",
+        "phonetic": "en-kan-TA-do",
+        "contextEs": "Encantada de conocerte, Marta."
+      },
+      {
+        "es": "Nacionalidad",
+        "ar": "الجنسية",
+        "phonetic": "na-sio-na-li-DAD",
+        "contextEs": "Mi nacionalidad es marroquí."
+      },
+      {
+        "es": "Apellido",
+        "ar": "اللقب العائلي",
+        "phonetic": "a-pe-YI-do",
+        "contextEs": "¿Cuál es su primer apellido?"
+      },
+      {
+        "es": "Profesión",
+        "ar": "المهنة",
+        "phonetic": "pro-fe-SION",
+        "contextEs": "Su profesión es muy creativa."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Elena",
+        "es": "Hola, buenos días. Soy Elena, la coordinadora del grupo.",
+        "ar": "مرحباً، صباح الخير. أنا إيلينا، منسقة المجموعة."
+      },
+      {
+        "speaker": "Tariq",
+        "es": "Mucho gusto, Elena. Me llamo Tariq. ¿Dónde está el aula tres?",
+        "ar": "تشرفت بك يا إيلينا. اسمي طارق. أين تقع القاعة الثالثة؟"
+      },
+      {
+        "speaker": "Elena",
+        "es": "Está en la primera planta, a la derecha de la biblioteca.",
+        "ar": "إنها في الطابق الأول، على يمين المكتبة."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "أكمل الجملة لتعريف نفسك رسمياً: Buenos días, ____ usted muy amable.",
+        "answerEs": "es",
+        "hintAr": "الفعل Ser مع الضمير الرسمي usted"
+      },
+      {
+        "promptAr": "ترجم إلى الإسبانية: أنا طبيبة وأعمل في مدريد.",
+        "answerEs": "Soy médica y trabajo en Madrid.",
+        "hintAr": "لا تضع أداة نكرة (una) قبل المهنة المفردة"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ca1-1-q1",
+        "type": "mcq",
+        "questionEs": "¿Cuál es la presentación más correcta en español?",
+        "questionAr": "أي جملة تعريف بالنفس صحيحة نحوياً تماماً؟",
+        "options": [
+          "Me llamo Karim y soy profesor",
+          "Me llamo Karim y soy un profesor",
+          "Me llamo Karim y estoy profesor",
+          "Yo llamo Karim y soy profesor"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "نستخدم الضمير الانعكاسي me مع llamo، ولا نضع أداة النكرة un قبل المهنة المنفردة مع الفعل Ser.",
+        "level": "A1"
+      },
+      {
+        "id": "ca1-1-q2",
+        "type": "mcq",
+        "questionEs": "En una entrevista de trabajo, ¿cómo saludas al director?",
+        "questionAr": "في مقابلة عمل، ما صيغة السؤال الرسمية الأنسب للمدير؟",
+        "options": [
+          "Hola tío, ¿qué tal andas hoy?",
+          "Buenos días, ¿cómo está usted?",
+          "Oye, ¿cómo te encuentras tú?",
+          "Buenas, ¿todo bien por ahí?"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "السجل الرسمي يتطلب التحية الكاملة Buenos días والضمير الاحترامي usted.",
+        "level": "A1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-a1-02",
+    "level": "A1",
+    "orderIndex": 2,
+    "subjectArea": "النطق والأدوات والمضارع البسيط",
+    "titleEs": "Artículos, género y rutina diaria en presente",
+    "titleAr": "الأدوات والتذكير والتأنيث والروتين اليومي",
+    "objectiveAr": "أن تميز بين المذكر والمؤنث وتستخدم أدوات التعريف والنكرة وتصرف الأفعال المنتظمة (-ar / -er / -ir) لوصف يومك.",
+    "explanationAr": "تنتهي أغلب الأسماء المذكرة بحرف -o وتأخذ el / un، بينما تنتهي أغلب المؤنثة بحرف -a أو -ción / -dad وتأخذ la / una. وتُستثنى كلمات مهمة مثل el día و el mapa و el problema (مذكرة)، و la mano و la foto (مؤنثة). لتصريف الأفعال في المضارع البسيط نحذف النهاية (-ar / -er / -ir) ونضيف النهايات المنتظمة المناسبة لكل ضمير.",
+    "examples": [
+      {
+        "es": "La problema? No: el problema es fácil cuando estudiamos paso a paso.",
+        "ar": "المشكلة سهلة عندما ندرس خطوة بخطوة (كلمة problema مذكرة)."
+      },
+      {
+        "es": "Por la mañana abro la ventana, leo las noticias y tomo un té.",
+        "ar": "في الصباح أفتح النافذة وأقرأ الأخبار وأشرب شاياً."
+      },
+      {
+        "es": "En este barrio hay una panadería excelente y dos farmacias.",
+        "ar": "في هذا الحي يوجد مخبز ممتاز وصيدليتان."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Panadería",
+        "ar": "مخبز",
+        "phonetic": "pa-na-de-RI-a",
+        "contextEs": "Compro pan fresco en la panadería."
+      },
+      {
+        "es": "Horario",
+        "ar": "جدول المواعيد",
+        "phonetic": "o-RA-rio",
+        "contextEs": "Mi horario de clase empieza a las nueve."
+      },
+      {
+        "es": "Abrir",
+        "ar": "يفتح",
+        "phonetic": "a-BRIR",
+        "contextEs": "La tienda abre de lunes a sábado."
+      },
+      {
+        "es": "Desayunar",
+        "ar": "يتناول الفطور",
+        "phonetic": "de-sa-yu-NAR",
+        "contextEs": "Desayunamos fruta y tostadas."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Nadia",
+        "es": "¿A qué hora empiezas a estudiar normalmente?",
+        "ar": "في أي ساعة تبدأ الدراسة عادةً؟"
+      },
+      {
+        "speaker": "Pablo",
+        "es": "Empiezo a las ocho y media. Primero reviso el vocabulario.",
+        "ar": "أبدأ الساعة الثامنة والنصف. أولاً أراجع المفردات."
+      },
+      {
+        "speaker": "Nadia",
+        "es": "Muy buena rutina. Yo prefiero practicar después de cenar.",
+        "ar": "روتين ممتاز. أنا أفضل التدرب بعد العشاء."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "ضع أداة التعريف المناسبة: ____ canción, ____ mapa, ____ libertad",
+        "answerEs": "la canción, el mapa, la libertad",
+        "hintAr": "كلمة mapa استثناء مذكر رغم نهايتها بـ a"
+      },
+      {
+        "promptAr": "صرّف الفعل vivir مع الضمير nosotros:",
+        "answerEs": "vivimos",
+        "hintAr": "أفعال -ir تأخذ -imos مع nosotros"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ca1-2-q1",
+        "type": "mcq",
+        "questionEs": "Señala el grupo donde todas las palabras son masculinas:",
+        "questionAr": "اختر المجموعة التي تحتوي على أسماء مذكرة فقط:",
+        "options": [
+          "agua, calle, noche",
+          "mano, foto, canción",
+          "día, mapa, problema",
+          "tarde, ciudad, leche"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "كلمات el día و el mapa و el problema كلها أسماء مذكرة في الإسبانية.",
+        "level": "A1"
+      },
+      {
+        "id": "ca1-2-q2",
+        "type": "mcq",
+        "questionEs": "¿Qué opción completa correctamente: «Vosotros _____ la lección con calma»?",
+        "questionAr": "اختر التصريف الصحيح للفعل leer مع الضمير vosotros:",
+        "options": [
+          "leemos",
+          "lees",
+          "leen",
+          "leéis"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "مع الضمير vosotros في المضارع تأخذ أفعال -er النهاية -éis فتصبح leéis.",
+        "level": "A1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-a2-01",
+    "level": "A2",
+    "orderIndex": 3,
+    "subjectArea": "الماضي البسيط والماضي القريب",
+    "titleEs": "Relatar experiencias pasadas con claridad",
+    "titleAr": "سرد التجارب والأحداث الماضية بوضوح",
+    "objectiveAr": "أن تميّز بدقة بين Pretérito Perfecto (he hablado) و Pretérito Indefinido (hablé) حسب ارتباط الزمان بالحاضر.",
+    "explanationAr": "في الإسبانية القياسية، يُستخدم Pretérito Perfecto (haber + participio) مع أطر زمنية ما زالت مستمرة ومرتبطة باللحظة الحالية مثل: hoy, esta semana, este mes, todavía no. أما Pretérito Indefinido فيُستخدم مع أزمنة مكتملة ومفصولة عن الحاضر مثل: ayer, el lunes pasado, en 2021, hace dos años.",
+    "examples": [
+      {
+        "es": "Esta semana he practicado escritura tres veces.",
+        "ar": "هذا الأسبوع تدربت على الكتابة ثلاث مرات."
+      },
+      {
+        "es": "La semana pasada escribí un correo formal al director.",
+        "ar": "الأسبوع الماضي كتبت بريداً رسمياً للمدير."
+      },
+      {
+        "es": "Todavía no hemos visitado el museo de historia.",
+        "ar": "لم نزر متحف التاريخ بعد."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Todavía no",
+        "ar": "ليس بعد",
+        "phonetic": "to-da-BI-a no",
+        "contextEs": "Todavía no he terminado el ejercicio."
+      },
+      {
+        "es": "Anoche",
+        "ar": "ليلة أمس",
+        "phonetic": "a-NO-che",
+        "contextEs": "Anoche cenamos temprano en casa."
+      },
+      {
+        "es": "Recientemente",
+        "ar": "مؤخراً",
+        "phonetic": "re-sien-te-MEN-te",
+        "contextEs": "Han abierto una librería recientemente."
+      },
+      {
+        "es": "Aprobar",
+        "ar": "ينجح في اختبار",
+        "phonetic": "a-pro-BAR",
+        "contextEs": "Aprobé el examen con buena nota."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Sofía",
+        "es": "¿Qué tal tu viaje a Córdoba? ¿Te gustó la Mezquita?",
+        "ar": "كيف كانت رحلتك إلى قرطبة؟ هل أعجبك المسجد الجامع؟"
+      },
+      {
+        "speaker": "Omar",
+        "es": "Fue inolvidable. Llegué el viernes y recorrí el casco antiguo a pie.",
+        "ar": "كانت لا تُنسى. وصلت الجمعة وتجولت في الحي القديم مشياً."
+      },
+      {
+        "speaker": "Sofía",
+        "es": "Yo todavía no he ido, pero este año pienso visitarla.",
+        "ar": "أنا لم أذهب بعد، لكنني أنوي زيارتها هذا العام."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "اختر الزمن الأنسب مع ayer: Ayer (he visto / vi) una película española.",
+        "answerEs": "vi",
+        "hintAr": "الأمس إطار زمني مكتمل ومفصول عن اليوم"
+      },
+      {
+        "promptAr": "أكمل مع hoy: Hoy no ____ (tener) tiempo para leer.",
+        "answerEs": "he tenido",
+        "hintAr": "اليوم ما زال مفتوحاً ومستمرّاً"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ca2-1-q1",
+        "type": "mcq",
+        "questionEs": "¿En qué frase está bien usado el marcador temporal?",
+        "questionAr": "في أي جملة يتوافق زمن الفعل تماماً مع المؤشر الزمني؟",
+        "options": [
+          "Este mes he leído cuatro artículos breves",
+          "En 2019 hemos viajado por todo el norte",
+          "Ayer he comprado dos diccionarios nuevos",
+          "La semana pasada he visitado a mi primo"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "Este mes فترة غير منتهية فتناسب Pretérito Perfecto (he leído).",
+        "level": "A2"
+      },
+      {
+        "id": "ca2-1-q2",
+        "type": "mcq",
+        "questionEs": "Elige la forma correcta del pretérito indefinido: «Ellos _____ la cena a las nueve».",
+        "questionAr": "اختر التصريف الصحيح للفعل hacer مع الضمير ellos في الماضي البسيط:",
+        "options": [
+          "hacieron",
+          "hicieron",
+          "hacían",
+          "han hecho"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "الفعل hacer فعل شاذ في الماضي البسيط وجذره hic- فيكون التصريف hicieron.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "cefr-a2-02",
+    "level": "A2",
+    "orderIndex": 4,
+    "subjectArea": "السفر والتسوق والمقارنة",
+    "titleEs": "Compras, transporte y comparaciones cotidianas",
+    "titleAr": "التسوق والمواصلات والمقارنات اليومية",
+    "objectiveAr": "أن تقارن بين الأسعار والخيارات وتطلب التذاكر أو الملابس بأدب ووضوح في مواقف الحياة اليومية.",
+    "explanationAr": "للمقارنة في الإسبانية نستعمل ثلاث بنى رئيسية: التفوق (más + صفة/اسم + que)، النقصان (menos + صفة/اسم + que)، والمساواة (tan + صفة/ظرف + como، أو tanto/a/os/as + اسم + como). كما ننتبه إلى المقارنات الشاذة: bueno → mejor، malo → peor، grande → mayor، pequeño → menor.",
+    "examples": [
+      {
+        "es": "El abono mensual sale mucho más económico que comprar billetes sueltos.",
+        "ar": "الاشتراك الشهري أوفر بكثير من شراء تذاكر منفردة."
+      },
+      {
+        "es": "Esta chaqueta es tan cómoda como la negra, pero cuesta menos.",
+        "ar": "هذه السترة مريحة مثل السوداء تماماً، لكنها أرخص."
+      },
+      {
+        "es": "¿Tiene este modelo en una talla más grande?",
+        "ar": "هل يتوفر هذا الموديل بمقاس أكبر؟"
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Abono mensual",
+        "ar": "اشتراك شهري",
+        "phonetic": "a-BO-no men-SUAL",
+        "contextEs": "Renuevo mi abono mensual de metro."
+      },
+      {
+        "es": "Probador",
+        "ar": "غرفة القياس",
+        "phonetic": "pro-ba-DOR",
+        "contextEs": "¿Dónde están los probadores?"
+      },
+      {
+        "es": "Billete de ida y vuelta",
+        "ar": "تذكرة ذهاب وعودة",
+        "phonetic": "bi-YE-te de I-da i BUEL-ta",
+        "contextEs": "Quiero un billete de ida y vuelta a Valencia."
+      },
+      {
+        "es": "Ticket / Recibo",
+        "ar": "إيصال الدفع",
+        "phonetic": "re-SI-bo",
+        "contextEs": "Guarde el recibo para posibles cambios."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Cliente",
+        "es": "Perdone, ¿puedo pagar con tarjeta o solo en efectivo?",
+        "ar": "عفواً، هل يمكنني الدفع بالبطاقة أم نقداً فقط؟"
+      },
+      {
+        "speaker": "Vendedor",
+        "es": "Puede pagar con tarjeta sin problema. ¿Necesita bolsa?",
+        "ar": "يمكنك الدفع بالبطاقة دون مشكلة. هل تحتاج إلى كيس؟"
+      },
+      {
+        "speaker": "Cliente",
+        "es": "No, gracias, llevo mochila. ¿Qué plazo hay para cambiarla?",
+        "ar": "لا شكراً، معي حقيبة ظهر. ما المهلة المتاحة للاستبدال؟"
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "أكمل مقارنة المساواة مع صفة: El metro es ____ rápido ____ el tren.",
+        "answerEs": "tan ... como",
+        "hintAr": "نستخدم tan قبل الصفات والظروف"
+      },
+      {
+        "promptAr": "صحّح المقارنة: Este reloj es más bueno que el otro.",
+        "answerEs": "Este reloj es mejor que el otro.",
+        "hintAr": "الصيغة القياسية للمقارنة من bueno هي mejor"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ca2-2-q1",
+        "type": "mcq",
+        "questionEs": "En julio hay _____ turistas en la costa _____ en febrero.",
+        "questionAr": "اختر التركيب الصحيح للمقارنة بالأسماء:",
+        "options": [
+          "muy / de",
+          "tan / como",
+          "más / que",
+          "mucho / que"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "للمقارنة بالتفوق بين كميات الأسماء نستخدم más + اسم + que.",
+        "level": "A2"
+      },
+      {
+        "id": "ca2-2-q2",
+        "type": "mcq",
+        "questionEs": "Esta habitación no tiene _____ luz _____ el salón.",
+        "questionAr": "اختر التركيب الصحيح لمقارنة المساواة مع الاسم المؤنث luz:",
+        "options": [
+          "tan / como",
+          "tanto / como",
+          "tantas / que",
+          "tanta / como"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "كلمة luz اسم مؤنث مفرد، لذلك تتطابق معها أداة المساواة tanta ... como.",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "id": "cefr-b1-01",
+    "level": "B1",
+    "orderIndex": 5,
+    "subjectArea": "السرد المتكامل في الماضي",
+    "titleEs": "Combinar imperfecto e indefinido al narrar",
+    "titleAr": "الدمج بين الماضي المستمر والبسيط في السرد القصصي",
+    "objectiveAr": "أن تبني حكاية متماسكة تميّز فيها بين وصف الخلفية والعادات (Imperfecto) والأحداث المتتابعة القاطعة (Indefinido).",
+    "explanationAr": "السرد الإسباني يشبه لوحة سينمائية: الماضي الناقص (Imperfecto) يرسم الخلفية — الطقس، العمر، المشاعر، المكان، والأفعال التي كانت مستمرة حين وقع حدث آخر. أما الماضي البسيط (Indefinido) فيحرك الحبكة بأحداث محددة ومكتملة تقع الواحد تلو الآخر أو تقاطع الحدث الخلفي.",
+    "examples": [
+      {
+        "es": "Llovía intensamente cuando recibimos la llamada del aeropuerto.",
+        "ar": "كانت تمطر بغزارة عندما تلقينا مكالمة المطار."
+      },
+      {
+        "es": "De niño leía cómics todas las tardes antes de cenar.",
+        "ar": "في طفولتي كنت أقرأ القصص المصورة كل مساء قبل العشاء."
+      },
+      {
+        "es": "Se abrió la puerta, entró el jefe y empezó la presentación.",
+        "ar": "فُتح الباب، دخل المدير وبدأ العرض."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "De repente",
+        "ar": "فجأة",
+        "phonetic": "de re-PEN-te",
+        "contextEs": "De repente se apagó la luz del pasillo."
+      },
+      {
+        "es": "Mientras tanto",
+        "ar": "في هذه الأثناء",
+        "phonetic": "mien-tras TAN-to",
+        "contextEs": "Mientras tanto yo preparaba los apuntes."
+      },
+      {
+        "es": "Al cabo de un rato",
+        "ar": "بعد برهة",
+        "phonetic": "al KA-bo de un RA-to",
+        "contextEs": "Al cabo de un rato salió el sol."
+      },
+      {
+        "es": "Dar un paseo",
+        "ar": "يتنزه مشياً",
+        "phonetic": "dar un pa-SE-o",
+        "contextEs": "Dábamos un paseo junto al río."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Lina",
+        "es": "¿Cómo ocurrió el malentendido en la estación?",
+        "ar": "كيف وقع سوء الفهم في المحطة؟"
+      },
+      {
+        "speaker": "Javier",
+        "es": "Yo buscaba la vía seis y no oí el aviso por megafonía.",
+        "ar": "كنت أبحث عن الرصيف السادس ولم أسمع النداء عبر المكبر."
+      },
+      {
+        "speaker": "Lina",
+        "es": "Menos mal que un empleado te indicó el camino a tiempo.",
+        "ar": "الحمد لله أن موظفاً أرشدك إلى الطريق في الوقت المناسب."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "أكمل الحدث المستمر والقاطع: Cuando yo ____ (dormir), ____ (sonar) el teléfono.",
+        "answerEs": "dormía / sonó",
+        "hintAr": "النوم خلفية مستمرة ورنين الهاتف حدث قاطع"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cb1-1-q1",
+        "type": "mcq",
+        "questionEs": "Elige la combinación verbal correcta para la narración:",
+        "questionAr": "اختر الثنائي الفعلي الأدق لوصف الخلفية والحدث القاطع:",
+        "options": [
+          "Estudiaba en silencio cuando llamó mi hermano",
+          "Estudié en silencio cuando llamaba mi hermano",
+          "Estudiaba en silencio cuando llamaba mi hermano",
+          "Estudio en silencio cuando llamará mi hermano"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "الدراسة فعل خلفي مستمر (estudiaba) ومكالمة الأخ حدث مفاجئ قاطع (llamó).",
+        "level": "B1"
+      },
+      {
+        "id": "cb1-1-q2",
+        "type": "mcq",
+        "questionEs": "¿Qué tiempo verbal suele describir el tiempo atmosférico de fondo en el pasado?",
+        "questionAr": "أي زمن يُستخدم عادةً لوصف حالة الطقس كخلفية في الماضي؟",
+        "options": [
+          "El futuro compuesto",
+          "El pretérito imperfecto",
+          "El imperativo afirmativo",
+          "El presente habitual"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "وصف الطقس والجو العام في الماضي من الوظائف الكلاسيكية للماضي الناقص (Hacía frío / Llovía).",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-b1-02",
+    "level": "B1",
+    "orderIndex": 6,
+    "subjectArea": "مدخل إلى الصيغة التمنية (Subjuntivo)",
+    "titleEs": "Presente de subjuntivo para deseos y consejos",
+    "titleAr": "المضارع التمني للتعبير عن الرغبات والنصائح",
+    "objectiveAr": "أن تفهم متى يتحول الفعل إلى صيغة Subjuntivo عند التعبير عن الرغبة والرجاء والنصيحة والتأثير في الآخر.",
+    "explanationAr": "الصيغة التمنية (Subjuntivo) ليست زمناً جديداً بل (صيغة موقف). عندما نستخدم فعلاً يعبّر عن الرغبة أو الطلب أو التوصية أو الشعور متبوعاً بـ que وتغيّر الفاعل، يتحول الفعل الثاني إلى Subjuntivo: Quiero que vengas / Te aconsejo que leas más. لتكوينه بسهولة نقلب نهاية المضارع: أفعال -ar تأخذ -e، وأفعال -er/-ir تأخذ -a انطلاقاً من جذر الضمير yo.",
+    "examples": [
+      {
+        "es": "Te recomiendo que revises los apuntes antes del examen.",
+        "ar": "أنصحك بأن تراجع الملاحظات قبل الامتحان."
+      },
+      {
+        "es": "Espero que tengas una semana tranquila y productiva.",
+        "ar": "آمل أن تحظى بأسبوع هادئ ومثمر."
+      },
+      {
+        "es": "Es importante que practiquemos en voz alta cada día.",
+        "ar": "من المهم أن نتدرب بصوت مرتفع كل يوم."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Aconsejar",
+        "ar": "ينصح",
+        "phonetic": "a-kon-se-JAR",
+        "contextEs": "Me aconsejan que escriba un diario."
+      },
+      {
+        "es": "Convenir",
+        "ar": "يناسب / يُستحسن",
+        "phonetic": "kon-be-NIR",
+        "contextEs": "Conviene que salgas con tiempo."
+      },
+      {
+        "es": "Dudar",
+        "ar": "يشك",
+        "phonetic": "du-DAR",
+        "contextEs": "Dudo que llueva esta noche."
+      },
+      {
+        "es": "Alegrarse de que",
+        "ar": "يفرح بأن",
+        "phonetic": "a-le-GRAR-se de ke",
+        "contextEs": "Me alegro de que estés mejor."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Marta",
+        "es": "Quiero que me des un consejo para hablar con menos miedo.",
+        "ar": "أريد أن تعطيني نصيحة لأتحدث بخوف أقل."
+      },
+      {
+        "speaker": "Karim",
+        "es": "Te sugiero que grabes notas de voz breves y que no busques la perfección al principio.",
+        "ar": "أقترح عليك أن تسجلي ملاحظات صوتية قصيرة وألا تبحثي عن الكمال في البداية."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "صرّف الفعل hablar بعد Espero que tú _____:",
+        "answerEs": "hables",
+        "hintAr": "الفعل ينتهي بـ -ar فيأخذ -es مع tú"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cb1-2-q1",
+        "type": "mcq",
+        "questionEs": "Espero que mañana nosotros _____ terminar el proyecto a tiempo.",
+        "questionAr": "اختر صيغة Subjuntivo الصحيحة للفعل poder مع nosotros:",
+        "options": [
+          "podemos",
+          "podemos ya",
+          "podamos",
+          "podremos"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "بعد espero que مع تغير الفاعل نستخدم Subjuntivo: podamos.",
+        "level": "B1"
+      },
+      {
+        "id": "cb1-2-q2",
+        "type": "mcq",
+        "questionEs": "¿En qué caso NO usamos subjuntivo sino infinitivo?",
+        "questionAr": "في أي حالة نستخدم المصدر بدلاً من Subjuntivo؟",
+        "options": [
+          "Cuando hay dos sujetos distintos con que",
+          "Cuando negamos una opinión con no creo que",
+          "Cuando empieza la frase con la palabra ojalá",
+          "Cuando el sujeto de ambos verbos es el mismo"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "عندما يكون الفاعل واحداً للفعلين نستعمل المصدر مباشرة: Quiero viajar (لا Quiero que viaje).",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-b2-01",
+    "level": "B2",
+    "orderIndex": 7,
+    "subjectArea": "الخطاب غير المباشر والروابط المتقدمة",
+    "titleEs": "Estilo indirecto y conectores de contraste",
+    "titleAr": "نقل الكلام غير المباشر وروابط الاستدراك والتقابل",
+    "objectiveAr": "أن تنقل أقوال الآخرين بدقة زمنية وأن تربط أفكارك بروابط استدراكية متقدمة في النقاش والمقال.",
+    "explanationAr": "عند نقل كلام في الماضي (dijo que / afirmó que) نعيد الأفعال درجة زمنية إلى الخلف: المضارع يتحول إلى Imperfecto، المستقبل إلى Condicional، الماضي البسيط إلى Pluscuamperfecto. كما يتغير الإدراك المكاني والزماني (hoy → ese día، mañana → al día siguiente، aquí → allí). ومن أبرز روابط التقابل: aunque (+ indicativo لحقيقة معلومة أو + subjuntivo لاحتمال/تحفظ)، a pesar de que، sin embargo.",
+    "examples": [
+      {
+        "es": "Directo: «Mañana entregaré el borrador». → Indirecto: Dijo que al día siguiente entregaría el borrador.",
+        "ar": "قال إنه سيسلّم المسودة في اليوم التالي."
+      },
+      {
+        "es": "Aunque llueva mañana, celebraremos la charla en el salón interior.",
+        "ar": "حتى لو أمطرت غداً، سنقيم المحاضرة في القاعة الداخلية."
+      },
+      {
+        "es": "El presupuesto es reducido; sin embargo, el equipo logró resultados notables.",
+        "ar": "الميزانية محدودة؛ ومع ذلك حقق الفريق نتائج لافتة."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Borrador",
+        "ar": "مسودة",
+        "phonetic": "bo-rra-DOR",
+        "contextEs": "Envíame el borrador del informe."
+      },
+      {
+        "es": "Matizar",
+        "ar": "يدقّق المعنى / يوضح الفروق",
+        "phonetic": "ma-ti-SAR",
+        "contextEs": "Conviene matizar esa afirmación."
+      },
+      {
+        "es": "Al día siguiente",
+        "ar": "في اليوم التالي",
+        "phonetic": "al DI-a si-GIEN-te",
+        "contextEs": "Respondió al día siguiente."
+      },
+      {
+        "es": "Pese a que",
+        "ar": "رغم أن",
+        "phonetic": "PE-se a ke",
+        "contextEs": "Pese a que era tarde, atendió mi duda."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Director",
+        "es": "La clienta confirmó que necesitaría una semana más para revisar el contrato.",
+        "ar": "أكدت العميلة أنها ستحتاج أسبوعاً إضافياً لمراجعة العقد."
+      },
+      {
+        "speaker": "Analista",
+        "es": "Entendido. Aunque se retrase la firma, podemos adelantar la parte técnica.",
+        "ar": "مفهوم. حتى لو تأخر التوقيع، يمكننا تقديم الجانب التقني."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "حوّل إلى كلام غير مباشر: Ana dijo: «Vivo cerca del puerto».",
+        "answerEs": "Ana dijo que vivía cerca del puerto.",
+        "hintAr": "المضارع vivo يتحول إلى الماضي الناقص vivía"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cb2-1-q1",
+        "type": "mcq",
+        "questionEs": "Directo: «Iremos al congreso el lunes». → Indirecto: Prometieron que _____ al congreso el lunes.",
+        "questionAr": "اختر التحويل الزمني الصحيح للمستقبل داخل الكلام غير المباشر:",
+        "options": [
+          "irían",
+          "irán",
+          "fueron",
+          "vayan"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "مع فعل ناقل في الماضي (prometieron)، يتحول المستقبل البسيط (iremos) إلى Condicional (irían).",
+        "level": "B2"
+      },
+      {
+        "id": "cb2-1-q2",
+        "type": "mcq",
+        "questionEs": "_____ la dificultad del texto, logró resumirlo con precisión.",
+        "questionAr": "اختر الرابط الذي يتبعه اسم مفرد مباشرة بدون que:",
+        "options": [
+          "Aunque",
+          "A pesar de",
+          "Sin embargo",
+          "Puesto que"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "الرابط A pesar de يتبعه اسم أو مصدر مباشرة (a pesar de la dificultad).",
+        "level": "B2"
+      }
+    ]
+  },
+  {
+    "id": "cefr-b2-02",
+    "level": "B2",
+    "orderIndex": 8,
+    "subjectArea": "الشرط الافتراضي والمبني للمجهول",
+    "titleEs": "Oraciones condicionales y voz pasiva refleja",
+    "titleAr": "الجمل الشرطية الافتراضية وصيغة المجهول الانعكاسية",
+    "objectiveAr": "أن تعبّر عن الفرضيات المحتملة وغير الواقعية في الحاضر والماضي، وتصوغ الجمل الخبرية بصيغة المجهول الطبيعية.",
+    "explanationAr": "تتوزع الجمل الشرطية إلى ثلاثة أنماط: (1) محتملة: Si + presente + presente/futuro. (2) افتراضية في الحاضر: Si + imperfecto de subjuntivo + condicional simple. (3) افتراضية في الماضي (ندم/تخيل): Si + pluscuamperfecto de subjuntivo + condicional compuesto. وفي الخطاب اليومي والصحفي يفضّل الإسبان صيغة المجهول الانعكاسية بـ se (Se venden libros / Se busca diseñador).",
+    "examples": [
+      {
+        "es": "Si hubieras salido diez minutos antes, habrías alcanzado el tren.",
+        "ar": "لو كنت قد خرجت قبل عشر دقائق، لكنت قد لحقت بالقطار."
+      },
+      {
+        "es": "En esta academia se imparten clases prácticas de conversación.",
+        "ar": "في هذه الأكاديمية تُقدَّم دروس عملية للمحادثة."
+      },
+      {
+        "es": "Se espera que el informe se publique antes de fin de mes.",
+        "ar": "يُتوقع أن يُنشر التقرير قبل نهاية الشهر."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Impartir",
+        "ar": "يُلقي / يدرّس",
+        "phonetic": "im-par-TIR",
+        "contextEs": "Imparte talleres de escritura creativa."
+      },
+      {
+        "es": "Alcanzar",
+        "ar": "يدرك / يلحق بـ",
+        "phonetic": "al-kan-SAR",
+        "contextEs": "Alcanzamos el último autobús."
+      },
+      {
+        "es": "Solución viable",
+        "ar": "حل عملي قابل للتنفيذ",
+        "phonetic": "so-lu-SION bia-BLE",
+        "contextEs": "Propuso una solución viable."
+      },
+      {
+        "es": "Hipótesis",
+        "ar": "فرضية",
+        "phonetic": "i-PO-te-sis",
+        "contextEs": "Vamos a analizar esa hipótesis."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Nora",
+        "es": "Si tuvieras que elegir una ciudad española para estudiar, ¿cuál escogerías?",
+        "ar": "لو اضطررت لاختيار مدينة إسبانية للدراسة، أيهما ستختار؟"
+      },
+      {
+        "speaker": "Daniel",
+        "es": "Escogería Salamanca por su ambiente universitario y su patrimonio histórico.",
+        "ar": "سأختار سالامانكا لجوها الجامعي وتراثها التاريخي."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "صحّح التطابق في المجهول الانعكاسي: Se vende pisos nuevos en el centro.",
+        "answerEs": "Se venden pisos nuevos en el centro.",
+        "hintAr": "الفاعل pisos جمع فيتطلب venden"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cb2-2-q1",
+        "type": "mcq",
+        "questionEs": "Si _____ el mapa con atención, no nos habríamos perdido.",
+        "questionAr": "اختر صيغة الشرط الافتراضي في الماضي:",
+        "options": [
+          "leíamos",
+          "hemos leído",
+          "hubiéramos leído",
+          "leeríamos"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "وجود habríamos perdido في جواب الشرط يفرض Pluscuamperfecto de Subjuntivo في جملة si.",
+        "level": "B2"
+      },
+      {
+        "id": "cb2-2-q2",
+        "type": "mcq",
+        "questionEs": "Señala la oración con pasiva refleja correcta:",
+        "questionAr": "أي جملة تستخدم صيغة المجهول الانعكاسية بتطابق سليم؟",
+        "options": [
+          "Se necesita dos técnicos cualificados",
+          "Se necesitarán un técnico cualificado",
+          "Se necesitó dos técnicos cualificados",
+          "Se necesitan dos técnicos cualificados"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "الاسم الجمع dos técnicos يفرض تصريف الفعل في الجمع: se necesitan.",
+        "level": "B2"
+      }
+    ]
+  },
+  {
+    "id": "cefr-c1-01",
+    "level": "C1",
+    "orderIndex": 9,
+    "subjectArea": "النحو الأكاديمي والحجاج",
+    "titleEs": "Estructuras concesivas avanzadas y registro formal",
+    "titleAr": "بنيات الاستدراك المتقدمة والسجل الأكاديمي الرسمي",
+    "objectiveAr": "أن توظف تراكيب متقدمة مثل por mucho que و aun cuando و no obstante لتصوغ حججاً دقيقة ومتماسكة.",
+    "explanationAr": "في مستوى C1 يتجاوز المتعلم الروابط البسيطة إلى صياغات بلاغية راقية: تركيب Por más/mucho que + subjuntivo (مهما بلغ)، وتركيب aun cuando (+ subjuntivo للتحفظ الافتراضي)، وعبارة a pesar de lo + صفة + que. كذلك يُستخدم الرابط الرسمي no obstante في بداية الجملة الاعتراضية أو بين فاصلتين منقوطتين لتخفيف حدة الاعتراض.",
+    "examples": [
+      {
+        "es": "Por mucho que insista en esa postura, carece de respaldo documental.",
+        "ar": "مهما أصرّ على ذلك الموقف، فإنه يفتقر إلى سند وثائقي."
+      },
+      {
+        "es": "Aun cuando los datos parezcan concluyentes, conviene contrastar la muestra.",
+        "ar": "حتى وإن بدت البيانات حاسمة، يُستحسن التحقق من العيّنة."
+      },
+      {
+        "es": "El planteamiento resulta riguroso; no obstante, exige mayor claridad expositiva.",
+        "ar": "الطرح يبدو رصيناً؛ غير أنه يتطلب وضوحاً أكبر في العرض."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Respaldo documental",
+        "ar": "سند وثائقي",
+        "phonetic": "res-PAL-do do-ku-men-TAL",
+        "contextEs": "La tesis carece de respaldo documental."
+      },
+      {
+        "es": "Concluyente",
+        "ar": "حاسم / قاطع",
+        "phonetic": "kon-klu-YEN-te",
+        "contextEs": "No hay pruebas concluyentes todavía."
+      },
+      {
+        "es": "Contrastar fuentes",
+        "ar": "مقارنة المصادر وتدقيقها",
+        "phonetic": "kon-tras-TAR FUEN-tes",
+        "contextEs": "Es imprescindible contrastar fuentes."
+      },
+      {
+        "es": "Expositivo",
+        "ar": "توضيحي / عرضي",
+        "phonetic": "eks-po-si-TI-bo",
+        "contextEs": "Mejora el orden expositivo del texto."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Moderadora",
+        "es": "Cabe preguntarse si la digitalización garantiza por sí sola una mejor comprensión.",
+        "ar": "يحق لنا أن نتساءل إن كانت الرقمنة تضمن وحدها فهماً أفضل."
+      },
+      {
+        "speaker": "Investigador",
+        "es": "Por avanzada que sea la herramienta, la lectura crítica sigue siendo insustituible.",
+        "ar": "مهما بلغ تطور الأداة، تبقى القراءة النقدية أمراً لا غنى عنه."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "أعد الصياغة باستعمال Por + صفة + que: Aunque sea difícil, lo terminaremos.",
+        "answerEs": "Por difícil que sea, lo terminaremos.",
+        "hintAr": "ضع الصفة مباشرة بين Por و que"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cc1-1-q1",
+        "type": "mcq",
+        "questionEs": "Por _____ que parezca la normativa, es preciso aplicarla con equidad.",
+        "questionAr": "اختر الكلمة الصحيحة داخل التركيب الاستدراكي Por + صفة + que:",
+        "options": [
+          "compleja",
+          "complejidad",
+          "complejamente",
+          "complejo de"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "التركيب القياسي Por + صفة مطابقة للموصوف (la normativa مؤنث) + que يقتضي الصفة compleja.",
+        "level": "C1"
+      },
+      {
+        "id": "cc1-1-q2",
+        "type": "mcq",
+        "questionEs": "¿Qué conector eleva el registro formal con sentido equivalente a «sin embargo»?",
+        "questionAr": "أي رابط يرفع مستوى السجل الرسمي بمعنى (مع ذلك)؟",
+        "options": [
+          "Por si acaso",
+          "No obstante",
+          "Enseguida",
+          "Así pues"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "no obstante هو المعادل الأكاديمي والرسمي المباشر للرابط sin embargo.",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-c1-02",
+    "level": "C1",
+    "orderIndex": 10,
+    "subjectArea": "الدقة المعجمية والتحليل النصي",
+    "titleEs": "Perífrasis verbales, matices y cohesión textual",
+    "titleAr": "المركبات الفعلية والفروق الدلالية والتماسك النصي",
+    "objectiveAr": "أن تميّز الفروق الدقيقة بين المركبات الفعلية مثل dejar de و volver a و llegar a و venir a لتعبّر بدقة عن قصدك.",
+    "explanationAr": "المركبات الفعلية (Perífrasis verbales) تمنح المتحدث بطلاقة إسبانية مرونة استثنائية: dejar de + مصدر (التوقف عن عادة)، llegar a + مصدر (الوصول إلى حد غير متوقع)، acabar por + مصدر (انتهى به الأمر إلى)، venir a + مصدر (يقارب/يعادل في التقدير)، llevar + مشارك ماضٍ (الإنجاز المتراكم: llevo leídas tres obras).",
+    "examples": [
+      {
+        "es": "El proyecto acabó por convertirse en una referencia educativa.",
+        "ar": "انتهى المطاف بالمشروع إلى أن يصبح مرجعاً تعليمياً."
+      },
+      {
+        "es": "Esa reforma viene a costar unos cuarenta mil euros.",
+        "ar": "يكلف ذلك الترميم نحو أربعين ألف يورو تقريباً."
+      },
+      {
+        "es": "Llevo redactados cinco informes desde el lunes.",
+        "ar": "أنجزت تحرير خمسة تقارير منذ يوم الإثنين."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Acabar por",
+        "ar": "ينتهي به الأمر إلى",
+        "phonetic": "a-ka-BAR por",
+        "contextEs": "Acabó por aceptar la propuesta."
+      },
+      {
+        "es": "Venir a",
+        "ar": "يُقدَّر بنحو / يعني تقريباً",
+        "phonetic": "be-NIR a",
+        "contextEs": "Eso viene a ser lo mismo."
+      },
+      {
+        "es": "Tildar de",
+        "ar": "يصف بـ (بنبرة نقدية)",
+        "phonetic": "til-DAR de",
+        "contextEs": "Tildó la medida de precipitada."
+      },
+      {
+        "es": "Ahondar en",
+        "ar": "يتعمق في",
+        "phonetic": "a-on-DAR en",
+        "contextEs": "Conviene ahondar en las causas."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Profesora",
+        "es": "¿Cuántos ensayos llevas corregidos esta mañana?",
+        "ar": "كم مقالاً أنجزت تصحيحه هذا الصباح؟"
+      },
+      {
+        "speaker": "Asistente",
+        "es": "Llevo corregidos doce; solo me faltan tres para concluir.",
+        "ar": "أنجزت تصحيح اثني عشر؛ ولم يتبقَّ لي سوى ثلاثة لأنتهي."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "استبدل ما بين القوسين بمركب فعلي دقيق: (Al final) aceptó nuestras condiciones.",
+        "answerEs": "Acabó por aceptar nuestras condiciones.",
+        "hintAr": "استعمل acabar por + مصدر"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cc1-2-q1",
+        "type": "mcq",
+        "questionEs": "La reparación _____ a costar alrededor de trescientos euros.",
+        "questionAr": "اختر الفعل المركّب الذي يفيد القيمة التقريبية:",
+        "options": [
+          "suele",
+          "deja",
+          "viene",
+          "vuelve"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "المركب venir a + مصدر يُستعمل لإعطاء تقدير تقريبي أو تلخيص معنى قريب.",
+        "level": "C1"
+      },
+      {
+        "id": "cc1-2-q2",
+        "type": "mcq",
+        "questionEs": "Elige la concordancia correcta: «_____ redactadas tres actas oficiales».",
+        "questionAr": "اختر المركب الفعلي الصحيح مع تطابق اسم المفعول المؤنث الجمع redactadas:",
+        "options": [
+          "He",
+          "Puedo",
+          "Voy",
+          "Llevo"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "التركيب llevar + participio يتطابق فيه اسم المفعول مع المفعول به جنساً وعدداً (tres actas → redactadas).",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "id": "cefr-c2-01",
+    "level": "C2",
+    "orderIndex": 11,
+    "subjectArea": "البلاغة والأسلوب الرفيع",
+    "titleEs": "Matices léxicos, ironía y precisión retórica",
+    "titleAr": "الفروق المعجمية الدقيقة والبلاغة والإتقان الأسلوبي",
+    "objectiveAr": "أن تتحكم في التلازمات اللفظية (colocaciones) والبنيات الحصرية والبلاغية الفصيحة في النصوص النقدية والأدبية.",
+    "explanationAr": "يتميز الإتقان الكامل (C2) بسلامة التلازم اللفظي واختيار الفعل الدقيق بدل الفعل العام (incurrir en un error بدل hacer un error، و esgrimir un argumento بدل usar un argumento، و zanjar una polémica بدل terminar una pelea). كما تبرز بنيات بلاغية مثل no hacer sino + مصدر (لم يفعل سوى) و lejos de + مصدر (فضلاً عن / بعيداً عن أن).",
+    "examples": [
+      {
+        "es": "Lejos de resolver la controversia, aquel comunicado la reavivó.",
+        "ar": "بعيداً عن أن يحلّ ذلك البيانُ الجدلَ، فقد أجّجه من جديد."
+      },
+      {
+        "es": "Supo esgrimir un argumento impecable sin recurrir a descalificaciones.",
+        "ar": "أحسن طرح حجة رصينة دون اللجوء إلى التجريح."
+      },
+      {
+        "es": "No hizo sino confirmar la prudencia con la que debemos obrar.",
+        "ar": "لم يفعل سوى تأكيد الحصافة التي ينبغي أن نتحلى بها."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Esgrimir",
+        "ar": "يُشهر / يطرح (حجة)",
+        "phonetic": "es-gri-MIR",
+        "contextEs": "Esgrimió datos verificables."
+      },
+      {
+        "es": "Zanjar",
+        "ar": "يحسم (خلافاً أو جدلاً)",
+        "phonetic": "san-JAR",
+        "contextEs": "El acuerdo zanjó el debate."
+      },
+      {
+        "es": "Reavivar",
+        "ar": "يؤجّج / يحيي",
+        "phonetic": "re-a-bi-BAR",
+        "contextEs": "La noticia reavivó la discusión."
+      },
+      {
+        "es": "Huelga decir",
+        "ar": "غني عن القول",
+        "phonetic": "UEL-ga de-SIR",
+        "contextEs": "Huelga decir que respetaremos el plazo."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Crítica",
+        "es": "El ensayo cautiva por su prosa; con todo, adolece de cierta dispersión temática.",
+        "ar": "المقال يأسُر بنثره، ومع ذلك يعاني من شيء من التشتت الموضوعي."
+      },
+      {
+        "speaker": "Editor",
+        "es": "Comparto tu diagnóstico: bastaría con depurar el tercer capítulo para zanjar esa carencia.",
+        "ar": "أشاركك التشخيص؛ يكفي تهذيب الفصل الثالث لتجاوز هذا النقص."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "استبدل الفعل العام بفعل تلازمي رفيع: (terminar) una polémica antigua.",
+        "answerEs": "zanjar una polémica antigua",
+        "hintAr": "الفعل الاصطلاحي لحسم الجدل هو zanjar"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cc2-1-q1",
+        "type": "mcq",
+        "questionEs": "La autora _____ un argumento sólido basado en fuentes primarias.",
+        "questionAr": "اختر الفعل التلازمي الأدق مع كلمة argumento:",
+        "options": [
+          "esgrimió",
+          "asomó",
+          "desató",
+          "acató"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "التلازم الفصيح في الإسبانية الرفيعة هو esgrimir un argumento (طرح حجة قوية).",
+        "level": "C2"
+      },
+      {
+        "id": "cc2-1-q2",
+        "type": "mcq",
+        "questionEs": "_____ de aclarar el asunto, su nota generó más confusión.",
+        "questionAr": "اختر التعبير الذي يفيد التناقض غير المتوقع قبل المصدر:",
+        "options": [
+          "Cerca",
+          "Lejos",
+          "Dentro",
+          "Fuera"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "التركيب Lejos de + infinitivo يعني (بدلاً من أن / بعيداً عن أن).",
+        "level": "C2"
+      }
+    ]
+  },
+  {
+    "id": "cefr-c2-02",
+    "level": "C2",
+    "orderIndex": 12,
+    "subjectArea": "النصوص المعقدة والتركيبة الفكرية",
+    "titleEs": "Subordinación fina, concordancia y estilo editorial",
+    "titleAr": "التبعية النحوية الدقيقة والتحرير الصحفي الرفيع",
+    "objectiveAr": "أن تميز الاستخدام الدقيق لأفعال التلازم السلبي (adolecer de / carecer de) والتراكيب الشرطية الأدبية مثل de no + infinitivo.",
+    "explanationAr": "في التحرير الأكاديمي والقانوني يُستخدم التركيب de + مصدر (De cumplirse los plazos / De no mediar imprevistos) بديلاً موجزاً لـ si، ويجب تفادي الأخطاء الشائعة حتى بين المتحدثين الأصليين مثل الخلط بين dequeísmo (قول creo de que) و queísmo (حذف de في me acuerdo que). فالصواب: Creo que... و Me acuerdo de que...",
+    "examples": [
+      {
+        "es": "De no surgir contratiempos, inauguraremos la sala el martes próximo.",
+        "ar": "ما لم تطرأ معوقات، سنفتتح القاعة الثلاثاء القادم."
+      },
+      {
+        "es": "Conviene asegurarse de que las cifras coincidan con el anexo.",
+        "ar": "يُستحسن التأكد من مطابقة الأرقام للملحق."
+      },
+      {
+        "es": "La propuesta adolece de concreción en su calendario de ejecución.",
+        "ar": "يفتقر المقترح إلى التحديد الدقيق في جدوله التنفيذي."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Adolecer de",
+        "ar": "يعاني من نقص أو عيب في",
+        "phonetic": "a-do-le-SER de",
+        "contextEs": "El texto adolece de rigor."
+      },
+      {
+        "es": "Contratiempo",
+        "ar": "عارض / عائق غير متوقع",
+        "phonetic": "kon-tra-TIEM-po",
+        "contextEs": "Llegamos sin ningún contratiempo."
+      },
+      {
+        "es": "Anexo",
+        "ar": "ملحق وثيقة",
+        "phonetic": "a-NEK-so",
+        "contextEs": "Consulte la tabla del anexo."
+      },
+      {
+        "es": "Acatar",
+        "ar": "يمتثل لـ (قرار أو قاعدة)",
+        "phonetic": "a-ka-TAR",
+        "contextEs": "Acató la decisión de inmediato."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Revisor",
+        "es": "Evita decir «pienso de que»: el verbo pensar se construye sin preposición.",
+        "ar": "تجنب قول pienso de que؛ الفعل pensar يُبنى بدون حرف الجر de."
+      },
+      {
+        "speaker": "Autor",
+        "es": "Gracias por la observación; también revisaré «me alegro de que» para no caer en queísmo.",
+        "ar": "شكراً على الملاحظة؛ وسأراجع أيضاً me alegro de que لتجنب حذف de."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "صحّح الجملة التالية: Estoy seguro que aprobarás si sigues practicando.",
+        "answerEs": "Estoy seguro de que aprobarás si sigues practicando.",
+        "hintAr": "الصفة seguro تتطلب حرف الجر de قبل que"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cc2-2-q1",
+        "type": "mcq",
+        "questionEs": "Identifica la oración libre de queísmo y dequeísmo:",
+        "questionAr": "اختر الجملة الخالية تماماً من خطأ زيادة أو حذف حرف الجر de:",
+        "options": [
+          "Creo de que debemos revisar el plan",
+          "Me alegro que hayas llegado puntual",
+          "Estoy convencido de que merece la pena",
+          "Pienso de que el texto es claro"
+        ],
+        "correctIndex": 2,
+        "explanationAr": "التعبير estar convencido يقتضي حرف الجر de قبل que، بينما pensar و creer يرفضانه.",
+        "level": "C2"
+      },
+      {
+        "id": "cc2-2-q2",
+        "type": "mcq",
+        "questionEs": "_____ mediar un acuerdo previo, el proyecto no podrá iniciarse.",
+        "questionAr": "اختر الصيغة الأدبية الموجزة المكافئة لـ Si no media un acuerdo:",
+        "options": [
+          "Por no",
+          "A no",
+          "En no",
+          "De no"
+        ],
+        "correctIndex": 3,
+        "explanationAr": "التركيب De (no) + مصدر يعمل كجملة شرطية راقية في السجل الرسمي والقانوني.",
+        "level": "C2"
+      }
+    ]
+  },
+  {
+    "id": "master-01",
+    "level": "MASTER",
+    "orderIndex": 13,
+    "subjectArea": "منطقة الإتقان والمراجعة الشاملة",
+    "titleEs": "Síntesis magistral: errores sutiles de dominio",
+    "titleAr": "مراجعة الإتقان الشامل: تصحيح الفروق الخفية",
+    "objectiveAr": "أن توحد معرفتك عبر المستويات الستة (A1–C2) من خلال مراجعة نقدية دقيقة لأكثر الأخطاء التداخلية شيوعاً بين المتعلمين المتقدمين.",
+    "explanationAr": "هذه المنطقة المخصصة لما بعد C2 ليست مستوى رسمياً جديداً في الإطار الأوروبي، بل ساحة للمراجعة الرفيعة وصقل الأداء اللغوي. نراجع فيها الفروق بين: sino و si no، التطابق مع haber غير الشخصي (había muchas personas لا habían)، واستعمال العطف البديل مع أدوات النفي والاستدراك الدقيقة.",
+    "examples": [
+      {
+        "es": "No busco memorizar reglas aisladas, sino comprender el sentido real de cada frase.",
+        "ar": "لا أسعى لحفظ قواعد معزولة، بل لفهم المعنى الحقيقي لكل جملة."
+      },
+      {
+        "es": "Si no revisas tus textos, difícilmente detectarás las erratas.",
+        "ar": "إن لم تراجع نصوصك، فسيصعب عليك اكتشاف الأخطاء المطبعية."
+      },
+      {
+        "es": "Había varias opciones interesantes sobre la mesa.",
+        "ar": "كانت توجد عدة خيارات شيّقة مطروحة على الطاولة."
+      }
+    ],
+    "vocabulary": [
+      {
+        "es": "Errata",
+        "ar": "خطأ مطبعي أو إملائي",
+        "phonetic": "e-RRA-ta",
+        "contextEs": "Corregí una errata en el título."
+      },
+      {
+        "es": "Depurar",
+        "ar": "يهذّب / ينقّح نصاً",
+        "phonetic": "de-pu-RAR",
+        "contextEs": "Debemos depurar el estilo del resumen."
+      },
+      {
+        "es": "Matiz",
+        "ar": "فارق دلالي دقيق",
+        "phonetic": "ma-TIS",
+        "contextEs": "Captó el matiz de cada expresión."
+      },
+      {
+        "es": "Dominio activo",
+        "ar": "إتقان فعّال ونشط",
+        "phonetic": "do-MI-nio ak-TI-bo",
+        "contextEs": "Buscamos un dominio activo del idioma."
+      }
+    ],
+    "dialogue": [
+      {
+        "speaker": "Mentor",
+        "es": "Recuerda: «había» en sentido existencial nunca se pluraliza, aunque siga un sustantivo en plural.",
+        "ar": "تذكّر: الفعل había للدلالة على الوجود لا يُجمع أبداً، حتى لو تبعه اسم جمع."
+      },
+      {
+        "speaker": "Alumno",
+        "es": "Cierto: se dice «hubo muchos avances», no «hubieron muchos avances».",
+        "ar": "صحيح: نقول hubo muchos avances وليس hubieron muchos avances."
+      }
+    ],
+    "guidedExercises": [
+      {
+        "promptAr": "ميّز بين sino و si no: No iré hoy, ____ mañana por la mañana.",
+        "answerEs": "sino",
+        "hintAr": "هنا استدراك وتصحيح بعد نفي لا شرط"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cm-1-q1",
+        "type": "mcq",
+        "questionEs": "Señala la única oración impecable en el uso de haber existencial:",
+        "questionAr": "اختر الجملة الوحيدة الصحيحة في استعمال الفعل الوجودي haber:",
+        "options": [
+          "Había numerosos ejemplos bien explicados",
+          "Habían tres preguntas sin responder todavía",
+          "Hubieron varios errores en la primera copia",
+          "Han habido cambios inesperados en la lista"
+        ],
+        "correctIndex": 0,
+        "explanationAr": "الفعل الوجودي haber غير شخصي ويلزم صيغة المفرد الغائب دائماً: había / hubo / ha habido.",
+        "level": "MASTER"
+      },
+      {
+        "id": "cm-1-q2",
+        "type": "mcq",
+        "questionEs": "_____ practicas en voz alta, te costará ganar fluidez natural.",
+        "questionAr": "اختر التهجئة الصحيحة للشرط المنفي (إذا لم):",
+        "options": [
+          "Sino",
+          "Si no",
+          "Sinó",
+          "Si nó"
+        ],
+        "correctIndex": 1,
+        "explanationAr": "الشرط المنفي يُكتب منفصلاً (si no)، بينما حرف الاستدراك (بل) يُكتب متصلاً (sino).",
+        "level": "MASTER"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+<resources>
+    <color name="royal_emerald">#0B2E1F</color>
+    <color name="royal_emerald_dark">#123B2A</color>
+    <color name="royal_navy">#0A1F4D</color>
+    <color name="royal_gold">#D4AF37</color>
+    <color name="royal_cream">#FFF8E7</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

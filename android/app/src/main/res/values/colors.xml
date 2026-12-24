@@ -1,9 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="royal_emerald">#0B2E1F</color>
-    <color name="royal_emerald_dark">#123B2A</color>
-    <color name="royal_navy">#0A1F4D</color>
-    <color name="royal_gold">#D4AF37</color>
-    <color name="royal_cream">#FFF8E7</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="academy_navy_deep">#0A1628</color>
+    <color name="academy_navy_mid">#122645</color>
+    <color name="academy_navy_light">#1D3A66</color>
+    <color name="academy_gold_primary">#C9A227</color>
+    <color name="academy_gold_bright">#E8C85E</color>
+    <color name="academy_turquoise">#1F8A8C</color>
+    <color name="academy_cream_bg">#F4F6FA</color>
+    <color name="hablamos_dark_green">#0A1628</color>
+    <color name="hablamos_gold">#C9A227</color>
+    <color name="hablamos_cream">#F4F6FA</color>
 </resources>
